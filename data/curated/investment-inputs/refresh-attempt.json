@@ -1,0 +1,17 @@
+{
+  "attemptedAt": "2026-12-03T09:23:38.911Z",
+  "failedSources": [
+    {
+      "id": "tif",
+      "file": "tif_projects.csv",
+      "error": "TIF refresh rejected: 3 invalid district label(s): annual-report:T-T-011:2018:2:1=\"ERROR: #N/A\", annual-report:T-T-138:2018:1:1=\"ERROR: #N/A\", annual-report:T-T-138:2018:2:1=\"ERROR: #N/A\"; 39 existing RDA/IGA source identity/identities disappeared (rda-iga:1015, rda-iga:1584, rda-iga:1756, rda-iga:1757, rda-iga:1772, rda-iga:1783, rda-iga:10900, rda-iga:11041, rda-iga:11047, rda-iga:11049, rda-iga:11064, rda-iga:11065, rda-iga:11069, rda-iga:11073, rda-iga:11075, rda-iga:11079, rda-iga:11086, rda-iga:11452, rda-iga:11562, rda-iga:12378, rda-iga:12411, rda-iga:12413, rda-iga:12414, rda-iga:12415, rda-iga:12419, rda-iga:14179, rda-iga:14226, rda-iga:15252, rda-iga:16040, rda-iga:16574, rda-iga:16662, rda-iga:16947, rda-iga:16986, rda-iga:17044, rda-iga:17453, rda-iga:18067, rda-iga:19275, rda-iga:500242, rda-iga:500442); human review is required before accepting historical-record removals, even if the net count grew. Committed TIF input retained."
+    }
+  ],
+  "okSources": [
+    "nof-small",
+    "nof-large",
+    "sbif",
+    "chicago-cares",
+    "hud"
+  ]
+}
