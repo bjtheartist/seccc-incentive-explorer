@@ -218,27 +218,77 @@ const CDN_HEADERS = {
   "Cache-Control": "public, s-maxage=300, stale-while-revalidate=300",
 };
 
-/** Fetch with retry and exponential backoff. */
+/**
+ * Wall-clock budget for ALL CookViewer work in one request (12s).
+ *
+ * Each attempt already had a 10s timeout, but three attempts plus backoff is
+ * 33s for a single query — longer than this route's own 30s `maxDuration` —
+ * and a searched address runs two queries back to back (point, then buffer).
+ * When the County server stopped answering in December 2026, production
+ * returned a platform 504 at 30s on every lookup and the report page sat on
+ * it; off the platform the same request took 66s. A per-attempt timeout
+ * bounds an attempt, not the request, so the request gets its own bound.
+ *
+ * A healthy or fast-failing County never notices: answers arrive in well
+ * under a second and a quick 5xx still gets all its retries and its buffer
+ * search. Only a server that HANGS runs out of budget, and then the remaining
+ * hops are skipped and the caller gets the ordinary "no parcel" answer.
+ */
+const COOK_VIEWER_BUDGET_MS = 12_000;
+/** Per-attempt ceiling, unchanged. */
+const COOK_VIEWER_ATTEMPT_TIMEOUT_MS = 10_000;
+/** Not worth opening a connection for less than this. */
+const COOK_VIEWER_MIN_ATTEMPT_MS = 500;
+
+/** Epoch ms after which no further CookViewer work may start. */
+type Deadline = number;
+
+const cookViewerDeadline = (): Deadline => Date.now() + COOK_VIEWER_BUDGET_MS;
+
+/**
+ * Fetch with retry and exponential backoff, inside a shared deadline: no
+ * attempt outlives it, and no attempt or backoff starts that cannot fit.
+ */
 async function fetchWithRetry(
   url: string,
   options: RequestInit,
+  deadline: Deadline,
   retries = 2,
   baseDelay = 1000
 ): Promise<Response> {
   let lastError: unknown;
   for (let attempt = 0; attempt <= retries; attempt++) {
+    const remaining = deadline - Date.now();
+    if (remaining < COOK_VIEWER_MIN_ATTEMPT_MS) break;
+
+    const controller = new AbortController();
+    const timer = setTimeout(
+      () => controller.abort(new DOMException("The operation timed out", "TimeoutError")),
+      Math.min(COOK_VIEWER_ATTEMPT_TIMEOUT_MS, remaining),
+    );
+    // Never the reason a function instance stays alive.
+    (timer as { unref?: () => void }).unref?.();
     try {
-      const res = await fetch(url, {
-        ...options,
-        signal: AbortSignal.timeout(10000),
-      });
+      const res = await fetch(url, { ...options, signal: controller.signal });
+      // The timer stays armed on a returned response: it bounds the body
+      // read too, exactly as the AbortSignal.timeout it replaces did.
       if (res.ok) return res;
       if (res.status >= 400 && res.status < 500) return res;
+      // A 5xx is thrown away unread. Abort it rather than just dropping it:
+      // a server that sent error headers and then stalled on the body would
+      // otherwise keep the connection open past the deadline, one more per
+      // retry.
+      clearTimeout(timer);
+      controller.abort();
     } catch (err) {
+      clearTimeout(timer);
       lastError = err;
     }
+
     if (attempt < retries) {
-      await new Promise((r) => setTimeout(r, baseDelay * Math.pow(2, attempt)));
+      const delay = baseDelay * Math.pow(2, attempt);
+      if (deadline - Date.now() - delay < COOK_VIEWER_MIN_ATTEMPT_MS) break;
+      await new Promise((r) => setTimeout(r, delay));
     }
   }
   throw lastError || new Error("fetchWithRetry exhausted");
@@ -255,6 +305,7 @@ interface CookViewerFeature {
 /** Run one CookViewer parcel query; throws on transport or ArcGIS-level error. */
 async function cookViewerQuery(
   params: Record<string, string>,
+  deadline: Deadline,
 ): Promise<CookViewerFeature[]> {
   const url = new URL(COOK_COUNTY_CURRENT_PARCELS_QUERY_URL);
   for (const [key, value] of Object.entries(params)) {
@@ -262,7 +313,7 @@ async function cookViewerQuery(
   }
   url.searchParams.set("outFields", COOK_VIEWER_OUT_FIELDS);
   url.searchParams.set("f", "json");
-  const res = await fetchWithRetry(url.toString(), {});
+  const res = await fetchWithRetry(url.toString(), {}, deadline);
   if (!res.ok) throw new Error(`CookViewer HTTP ${res.status}`);
   const data = await res.json();
   // ArcGIS reports query errors inside a 200 body.
@@ -384,6 +435,10 @@ async function resolveByPoint(
 ): Promise<ResolvedParcel | null> {
   const stored = await dbParcel(lat, lon, null);
 
+  // One budget for both County hops below: a server that hangs on the point
+  // query is not given a second 33s to hang on the buffer query.
+  const deadline = cookViewerDeadline();
+
   let containing: ParcelData | null = null;
   try {
     const features = await cookViewerQuery({
@@ -391,7 +446,7 @@ async function resolveByPoint(
       geometryType: "esriGeometryPoint",
       spatialRel: "esriSpatialRelIntersects",
       returnGeometry: "false",
-    });
+    }, deadline);
     if (features.length > 0) containing = parcelFromCookViewer(features[0].attributes);
   } catch (err) {
     logSourceFailure("cookviewer-point", err);
@@ -426,7 +481,7 @@ async function resolveByPoint(
       inSR: "4326",
       returnGeometry: "true",
       outSR: "4326",
-    });
+    }, deadline);
     const matches = features
       .map((feature) => ({
         feature,
@@ -453,7 +508,7 @@ async function resolveByPin(pin: string): Promise<ResolvedParcel | null> {
     const features = await cookViewerQuery({
       where: `PIN14='${pin}'`,
       returnGeometry: "false",
-    });
+    }, cookViewerDeadline());
     if (features.length > 0) {
       return { parcel: parcelFromCookViewer(features[0].attributes), addressMatch: "pin" };
     }
