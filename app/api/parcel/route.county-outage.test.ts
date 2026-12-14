@@ -145,4 +145,24 @@ describe("GET /api/parcel when the County server fails fast", () => {
     expect(calls.filter((call) => !isBufferQuery(call))).toHaveLength(3);
     expect(calls.filter(isBufferQuery)).toHaveLength(3);
   });
+
+  it("aborts every 5xx response it throws away, so a stalled error body cannot linger", async () => {
+    // A server can send 503 headers and then stall on the body. The route
+    // never reads that body, so nothing but an abort releases the connection;
+    // without one, each retry during an outage leaves another socket open
+    // past the deadline.
+    const signals: AbortSignal[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+        if (init?.signal) signals.push(init.signal);
+        return { ok: false, status: 503, json: async () => ({}) } as Response;
+      }),
+    );
+
+    await timeRequest(SAMPLE_REPORT_PARCEL_URL);
+
+    expect(signals).toHaveLength(6);
+    expect(signals.every((signal) => signal.aborted)).toBe(true);
+  });
 });

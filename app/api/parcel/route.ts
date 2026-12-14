@@ -274,7 +274,12 @@ async function fetchWithRetry(
       // read too, exactly as the AbortSignal.timeout it replaces did.
       if (res.ok) return res;
       if (res.status >= 400 && res.status < 500) return res;
+      // A 5xx is thrown away unread. Abort it rather than just dropping it:
+      // a server that sent error headers and then stalled on the body would
+      // otherwise keep the connection open past the deadline, one more per
+      // retry.
       clearTimeout(timer);
+      controller.abort();
     } catch (err) {
       clearTimeout(timer);
       lastError = err;
