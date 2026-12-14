@@ -117,6 +117,18 @@ jobs:
             NEEDS_ATTENTION=true
           fi
 
+          # GitHub rejects a pull request body over 65,536 characters, and a
+          # rejected body means no review PR at all — the December 2026 run
+          # failed a source, failed verification, and then could not raise the
+          # "[NEEDS ATTENTION]" PR that exists for exactly that case. Each log
+          # section gets a byte budget (bytes >= characters, so this errs
+          # short) and the finished body is capped as a last resort.
+          BODY_LIMIT=60000
+          LOG_BUDGET=20000
+          # A byte cut can land mid-character; drop the fragment rather than
+          # hand GitHub invalid UTF-8.
+          clean_utf8() { iconv -f UTF-8 -t UTF-8 -c 2>/dev/null || true; }
+
           {
             echo "Automated monthly refresh of the LIVE-API Community Investment inputs."
             echo
@@ -135,8 +147,20 @@ jobs:
                 echo "<details><summary>Failure excerpt</summary>"
                 echo
                 echo '```'
+                # Excerpt to a file, then cut. Piping grep straight into
+                # `head -c` breaks under pipefail: head closes the pipe once it
+                # has its bytes, grep dies on the broken pipe, the pipeline
+                # "fails", and a `|| tail` fallback appends the log tail on top
+                # of the excerpt — doubling the section it was meant to bound.
                 grep -E -i -A 12 "FAIL|✖|error( TS[0-9]+)?:|Failed to compile|✗" "$RUNNER_TEMP/verify.log" \
-                  | head -c 40000 || tail -c 40000 "$RUNNER_TEMP/verify.log"
+                  > "$RUNNER_TEMP/verify-excerpt.txt" || true
+                if [ -s "$RUNNER_TEMP/verify-excerpt.txt" ]; then
+                  head -c "$LOG_BUDGET" "$RUNNER_TEMP/verify-excerpt.txt" | clean_utf8
+                else
+                  tail -c "$LOG_BUDGET" "$RUNNER_TEMP/verify.log" | clean_utf8
+                fi
+                # The cut may end mid-line; the closing fence needs its own line.
+                echo
                 echo '```'
                 echo
                 echo "</details>"
@@ -173,11 +197,37 @@ jobs:
             echo "<details><summary>Full refresh log</summary>"
             echo
             echo '```'
-            tail -c 40000 "$RUNNER_TEMP/refresh.log"
+            tail -c "$LOG_BUDGET" "$RUNNER_TEMP/refresh.log" | clean_utf8
+            echo
             echo '```'
             echo
             echo "</details>"
           } > "$RUNNER_TEMP/pr-body.md"
+
+          # Last resort: a section with no budget of its own (the delta table
+          # is written by the refresh script) can still push the body over.
+          # Cut it, close whatever the cut left open, and say so — a truncated
+          # review PR beats no review PR.
+          if [ "$(wc -c < "$RUNNER_TEMP/pr-body.md")" -gt "$BODY_LIMIT" ]; then
+            head -c "$BODY_LIMIT" "$RUNNER_TEMP/pr-body.md" | clean_utf8 > "$RUNNER_TEMP/pr-body.cut"
+            FENCES="$(grep -c '^```' "$RUNNER_TEMP/pr-body.cut" || true)"
+            OPENED="$({ grep -o '<details>' "$RUNNER_TEMP/pr-body.cut" || true; } | wc -l)"
+            CLOSED="$({ grep -o '</details>' "$RUNNER_TEMP/pr-body.cut" || true; } | wc -l)"
+            {
+              cat "$RUNNER_TEMP/pr-body.cut"
+              echo
+              if [ $(( FENCES % 2 )) -eq 1 ]; then
+                echo '```'
+              fi
+              if [ "$OPENED" -gt "$CLOSED" ]; then
+                echo
+                echo "</details>"
+              fi
+              echo
+              echo "> **Truncated.** This description was truncated to fit GitHub's pull request body limit."
+              echo "> Full logs: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            } > "$RUNNER_TEMP/pr-body.md"
+          fi
 
           # A same-day re-run should update the open PR rather than error out on
           # "a pull request already exists".
