@@ -1,729 +1,1697 @@
 {
   "schemaVersion": 1,
   "sourceUrl": "https://gisapps.chicago.gov/arcgis/rest/services/ExternalApps/Zoning_update/MapServer/16",
-  "comparedFromFeatureCount": 18509,
-  "comparedThroughFeatureCount": 18566,
+  "comparedFromFeatureCount": 18566,
+  "comparedThroughFeatureCount": 18681,
   "counts": {
-    "added": 61,
-    "removed": 4,
+    "added": 134,
+    "removed": 19,
     "attributesChanged": 0,
     "geometryChanged": 0
   },
   "changes": [
     {
-      "globalId": "{004FF049-B448-486D-B1F5-F9B6934A1CE9}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "298-26-Z",
-        "caseType": "variation",
-        "address": "3244 N. WHIPPLE ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
       "globalId": "{016EF227-9C46-4810-ABA3-B55149AE71B5}",
-      "change": "added",
-      "before": null,
-      "after": {
+      "change": "removed",
+      "before": {
         "caseReference": "286-26-Z",
         "caseType": "variation",
         "address": "1844 N. FREMONT ST.",
         "judgment": "CONT TO SEP"
-      }
+      },
+      "after": null
     },
     {
-      "globalId": "{0AB32475-35FD-4C41-9A40-E8F95B442DD7}",
+      "globalId": "{0259B227-73FE-4676-B79E-771FE0F04B21}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "306-26-Z",
+        "caseReference": "355-26-S",
+        "caseType": "special_use",
+        "address": "5136 S. HALSTED ST.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{08437146-C908-4B3C-AA6A-3335F71358C9}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "320-26-Z",
         "caseType": "variation",
-        "address": "1865 N. FREMONT ST.",
+        "address": "9108 S. ASHLAND AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{08F36998-3A79-4F3C-B75B-B191CCC20065}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "392-26-Z",
+        "caseType": "variation",
+        "address": "3650 W. SCHOOL ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{0AD58D45-A83A-4865-9156-4A534D92644A}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "402-26-S",
+        "caseType": "special_use",
+        "address": "2700-12 W. FOSTER AVE.",
         "judgment": "GRANTED"
       }
     },
     {
       "globalId": "{0C0C7268-F7EE-4C12-9B1F-D0617B276024}",
-      "change": "added",
-      "before": null,
-      "after": {
+      "change": "removed",
+      "before": {
         "caseReference": "205-26-S",
         "caseType": "special_use",
         "address": "11946 S. HALSTED ST.",
         "judgment": "CONT TO OCT"
-      }
-    },
-    {
-      "globalId": "{2332B590-D17B-44DB-A059-B05F16847A4A}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "287-26-Z",
-        "caseType": "variation",
-        "address": "948 N. MASSASOIT AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{25D323E1-64F9-4AA4-A7A5-6AD6C8F4847B}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "278-26-Z",
-        "caseType": "variation",
-        "address": "2912 N. WOODARD ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{2675247F-33D3-45CD-9967-36C654B3ACDE}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "309-26-S",
-        "caseType": "special_use",
-        "address": "4139 N. PULASKI RD.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{26DB0A0D-4347-4CEE-A066-FCDE17F83CED}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "311-26-Z",
-        "caseType": "variation",
-        "address": "604 S. WESTERN AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{2945982C-256D-421E-A6C5-4A8B68C68DD7}",
-      "change": "removed",
-      "before": {
-        "caseReference": "116-26-S",
-        "caseType": "special_use",
-        "address": "7508 S. LAFAYETTE AVE.",
-        "judgment": "CONT TO AUG"
       },
       "after": null
     },
     {
-      "globalId": "{2EEF6387-24F0-4D5B-837C-B8FBC01D0436}",
+      "globalId": "{0E66638D-555A-4C38-95C3-8732DC1D3C5D}",
+      "change": "removed",
+      "before": {
+        "caseReference": "127-26-S",
+        "caseType": "special_use",
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{0F067AB5-1228-4EF0-B5D5-2456B3FF9F2D}",
       "change": "added",
       "before": null,
       "after": {
+        "caseReference": "377-26-Z",
+        "caseType": "variation",
+        "address": "1849 N. MOZART ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{114DBF2C-CCE3-4154-AA8F-8BC5564AAAC5}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "401-26-S",
+        "caseType": "special_use",
+        "address": "2735-37 W. NORTH AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{11EE6FEC-A0EC-450D-875B-744BC9660F72}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "321-26-Z",
+        "caseType": "variation",
+        "address": "3007 S. CANAL ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{129BDEB8-81F6-4941-9B48-1C7727CD01C8}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "254-26-S",
+        "caseType": "special_use",
+        "address": "5659 S. WOODLAWN AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{136B811E-F0D0-48B9-ABE3-2A6D29DF3A86}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "340-26-S",
+        "caseType": "special_use",
+        "address": "1163 N. CHERRY AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{1618062D-6E0B-4470-9D2B-A2BBADDB5678}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "379-26-Z",
+        "caseType": "variation",
+        "address": "5502 N. PIONEER AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{1B067D76-63A9-49F1-8EFD-A80C3777A5F7}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "327-26-Z",
+        "caseType": "variation",
+        "address": "5133 S. HOMAN AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{1B53F724-97AE-4FF5-A3E3-68C4928F91D1}",
+      "change": "removed",
+      "before": {
+        "caseReference": "254-26-S",
+        "caseType": "special_use",
+        "address": "5659 S. WOODLAWN AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{1BBAEF5B-16D6-48FE-9F2B-A4C6E8213573}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "332-26-S",
+        "caseType": "special_use",
+        "address": "2234-36 W. 23RD PL.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{1EFDD9DB-ED17-4887-932E-E3717864E49D}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "394-26-Z",
+        "caseType": "variation",
+        "address": "3401 W. ROOSEVELT AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{1FB52792-86B0-4A39-AAA4-50C059D2FD82}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "370-26-Z",
+        "caseType": "variation",
+        "address": "1430-32 W. BELMONT AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{206C0655-0183-497A-ADD4-59A5D124C5E3}",
+      "change": "removed",
+      "before": {
+        "caseReference": "130-26-Z",
+        "caseType": "variation",
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{207BC309-102F-4958-A862-B57AC8CB2FF0}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "368-26-Z",
+        "caseType": "variation",
+        "address": "8710 S. BUFFALO AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{21930897-32CC-4D1D-B8DE-8A70D7D1177C}",
+      "change": "removed",
+      "before": {
+        "caseReference": "128-26-Z",
+        "caseType": "variation",
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{21947F4C-A7B5-42DF-9F5A-008C0174C358}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "387-26-Z",
+        "caseType": "variation",
+        "address": "1422 N. CAMPBELL AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{22F215EC-F155-4414-977D-E066A4561001}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "329-26-Z",
+        "caseType": "variation",
+        "address": "2702 W. 25TH ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{299B6B85-1F61-40F6-9320-BC7028DA4AFC}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "403-26-S",
+        "caseType": "special_use",
+        "address": "5214-20 N. WASHTENAW AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{2A0C15A7-76FD-4277-B256-18C5AB67B4A3}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "382-26-Z",
+        "caseType": "variation",
+        "address": "2723 N. MARSHFIELD AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{2CF05014-4CD7-4136-8D59-6215648F8825}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "322-26-Z",
+        "caseType": "variation",
+        "address": "3007 S. CANAL ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{2EEF6387-24F0-4D5B-837C-B8FBC01D0436}",
+      "change": "removed",
+      "before": {
         "caseReference": "279-26-S",
         "caseType": "special_use",
         "address": "5853 W. NORTH AVE.",
         "judgment": "CONT TO OCT"
-      }
-    },
-    {
-      "globalId": "{2F0E98A1-539C-48D0-A777-A0A1213CA854}",
-      "change": "removed",
-      "before": {
-        "caseReference": "240-26-S",
-        "caseType": "special_use",
-        "address": "129-39 S. HALSTED ST.",
-        "judgment": "CONT TO AUG"
       },
       "after": null
     },
     {
-      "globalId": "{33075ABF-A6B9-42AA-A35E-3480D6EA6AF1}",
+      "globalId": "{3167CFDF-3E60-4CA4-B4E0-99C1CCCD5F18}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "281-26-Z",
-        "caseType": "variation",
-        "address": "2214 W. MEDILL AVE.",
+        "caseReference": "393-26-S",
+        "caseType": "special_use",
+        "address": "3401 W. ROOSEVELT AVE.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{35B63C3B-23FC-41A8-AA4C-B4CD16BC97A8}",
+      "globalId": "{31D60517-B152-4A1D-AA0A-4350A3F70C86}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "240-26-S",
+        "caseReference": "418-26-Z",
+        "caseType": "variation",
+        "address": "3449-55 N. LINCOLN AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{31F8616E-0787-4043-9C0B-87B97B4E4934}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "381-26-Z",
+        "caseType": "variation",
+        "address": "2723 N. MARSHFIELD AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{321868E9-BCAD-432A-A2A7-4A755E84CA16}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "326-26-S",
         "caseType": "special_use",
-        "address": "129-39 S. HALSTED ST.",
+        "address": "2142 W. CHICAGO AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{32EF33CD-3251-480D-BF13-10C7FFB46A4D}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "348-26-Z",
+        "caseType": "variation",
+        "address": "1056 N. ASHLAND AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{35E27FA8-ED1B-4D37-92F3-7DC52180529A}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "417-26-Z",
+        "caseType": "variation",
+        "address": "3449-55 N. LINCOLN AVE.",
         "judgment": "GRANTED"
       }
     },
     {
       "globalId": "{3758D5E5-D9E7-4D5D-871A-405C07F1486F}",
-      "change": "added",
-      "before": null,
-      "after": {
+      "change": "removed",
+      "before": {
         "caseReference": "290-26-Z",
         "caseType": "variation",
         "address": "1638 S. THROOP ST.",
         "judgment": "CONT TO NOV"
-      }
+      },
+      "after": null
     },
     {
-      "globalId": "{376A6203-3CE2-4E47-85F2-153E2FBE579B}",
+      "globalId": "{37E32ACE-2FA5-4D92-B6F6-833511797690}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "270-26-Z",
+        "caseReference": "390-26-Z",
         "caseType": "variation",
-        "address": "6122 S. VERNON AVE.",
+        "address": "4850 N. KENMORE AVE.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{395E83B1-658C-461B-9B1C-C43D7CB55DC2}",
+      "globalId": "{390D6E1A-96BA-4DF1-97FB-F64D47BF20CA}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "305-26-Z",
+        "caseReference": "129-26-Z",
         "caseType": "variation",
-        "address": "825 W. WINDSOR AVE.",
-        "judgment": "GRANTED"
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "WITHDRAWN"
       }
     },
     {
-      "globalId": "{3A1FBAF0-7B1D-4A11-868F-B0A022483215}",
+      "globalId": "{3D46A355-9B3B-48D0-8826-79B3647DD754}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "282-26-S",
+        "caseReference": "231-26-Z",
+        "caseType": "variation",
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "WITHDRAWN"
+      }
+    },
+    {
+      "globalId": "{3F5FDC1B-C209-4318-8678-FC75FA460A0A}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "116-26-S",
         "caseType": "special_use",
-        "address": "1324 W. WRIGHTWOOD AVE.",
-        "judgment": "GRANTED"
+        "address": "7508 S. LAFAYETTE AVE.",
+        "judgment": "GRANTED WITH CONDITIONS"
       }
     },
     {
-      "globalId": "{3B7A867C-C6C0-4BC0-BBE2-A357807B3271}",
+      "globalId": "{412AF6D2-39FE-4F6C-9D48-5D3807303160}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "304-26-Z",
+        "caseReference": "333-26-Z",
         "caseType": "variation",
-        "address": "2429 W. CONGRESS PARKWAY",
+        "address": "2234-36 W. 23RD PL.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{40414E16-4429-4176-BE18-ED5BF83FB276}",
+      "globalId": "{41BF0A18-1CBB-4560-A7AB-CF441199E1B6}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "269-26-S",
+        "caseReference": "388-26-S",
         "caseType": "special_use",
-        "address": "3315-17 N. CLARK ST.",
+        "address": "151-183 N. MICHIGAN AVE.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{4A6A8375-7729-4A16-8149-1E0E2EA99453}",
+      "globalId": "{4303AC28-6EFD-48FF-BB59-1F49CA008920}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "272-26-Z",
+        "caseReference": "398-26-Z",
         "caseType": "variation",
-        "address": "830-32 W. 37TH ST.",
+        "address": "601 S. LASALLE ST.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{50EAA1BA-1CD8-4FB5-9FD2-F7B05DFACD19}",
+      "globalId": "{44006437-54B4-4E57-8C4D-A8AF8CCB9D5C}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "273-26-S",
-        "caseType": "special_use",
-        "address": "4280 S. ARCHER AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{536BD85C-E7ED-4773-9BCE-369FF7791CFF}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "268-26-S",
-        "caseType": "special_use",
-        "address": "1861 N. MILWAUKEE AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{56454BE1-9033-4942-88C3-8C6EE907C6F0}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "292-26-Z",
+        "caseReference": "373-26-Z",
         "caseType": "variation",
-        "address": "4242 N. ELSTON AVE.",
+        "address": "1323 N. OAKLEY BLVD.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{67CB6F5B-DC9B-4360-BA91-5E5F004A63CE}",
+      "globalId": "{45E26AB2-969A-42C5-8147-F3D9F7FE7290}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "265-26-Z",
+        "caseReference": "419-26-Z",
         "caseType": "variation",
-        "address": "3952 S. WELLS ST.",
+        "address": "3449-55 N. LINCOLN AVE.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{6A7FA349-A129-4260-B186-EA6A537749F5}",
+      "globalId": "{4789A5AE-EC47-4C0C-8BD8-B35A4CEF829D}",
       "change": "added",
       "before": null,
       "after": {
         "caseReference": "291-26-Z",
         "caseType": "variation",
         "address": "1638 S. THROOP ST.",
-        "judgment": "CONT TO NOV"
+        "judgment": "DENIED"
       }
     },
     {
-      "globalId": "{6FF97B87-C350-436F-89D3-BF3969A588F9}",
+      "globalId": "{480382C2-F2DC-4F09-B1C7-8E0E51E07674}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "288-26-S",
+        "caseReference": "400-26-S",
         "caseType": "special_use",
-        "address": "3734 N. SOUTHPORT AVE.",
+        "address": "1607 W. 87TH ST.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{76E697F1-BFBC-4B00-99F3-1CF98D3549B2}",
+      "globalId": "{4A08D6BF-D64D-4E80-9C0B-7C456CA676F2}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "299-26-Z",
-        "caseType": "variation",
-        "address": "665 W. WELLINGTON AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{866D497E-593C-4508-973A-314AB3DF74EF}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "276-26-Z",
-        "caseType": "variation",
-        "address": "2912 N. WOODARD ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{8789A117-165C-4DA5-80F3-0FC3472A955A}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "314-26-S",
+        "caseReference": "319-26-S",
         "caseType": "special_use",
-        "address": "5510 W. MONTROSE AVE.",
+        "address": "7019 W. HIGGINS AVE",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{8C9C129C-7167-4B4B-86D8-B4AC9664A84F}",
+      "globalId": "{4BC1FBEE-DF6E-4AD9-A25D-F3F66A5A4217}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "267-26-Z",
-        "caseType": "variation",
-        "address": "2701 W. DIVISION ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{928849C0-A563-4C11-9A14-A62C6BDFEB07}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "310-26-S",
+        "caseReference": "127-26-S",
         "caseType": "special_use",
-        "address": "604 S. WESTERN AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{9432700C-FB1D-451A-A6D4-CC05DC85F1C5}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "224-26-Z",
-        "caseType": "variation",
-        "address": "7807 S. EAST END AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{9723BC4E-C99C-4FE6-A406-5835CF82FB37}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "271-26-S",
-        "caseType": "special_use",
-        "address": "5827 W. IRVING PARK RD.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{9B0C624C-B90E-4762-A3C0-9322E89F778F}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "275-26-S",
-        "caseType": "special_use",
-        "address": "5051 N. CLARK ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{9F9F21EC-88A1-4BB2-97E1-9081CFCCDACD}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "316-26-Z",
-        "caseType": "variation",
-        "address": "6805 S. MAPLEWOOD AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{A22A6728-CA2C-49C1-8517-411BAD75CFE7}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "284-26-Z",
-        "caseType": "variation",
-        "address": "1324 W. WRIGHTWOOD AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{A240219E-9267-4CC6-BB3A-1750815B0690}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "296-26-Z",
-        "caseType": "variation",
-        "address": "4305 N. WOLCOTT AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{A447BE86-37B0-4240-8651-1BFA3055EBE6}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "301-26-Z",
-        "caseType": "variation",
-        "address": "6558 N. FRANCISCO AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{A6DE2FDE-75CC-42CD-8D95-B5222B657745}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "293-26-Z",
-        "caseType": "variation",
-        "address": "3005 N. SAWYER AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{AB26D068-870F-43B7-BC6E-93DAB38D3948}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "313-26-S",
-        "caseType": "special_use",
-        "address": "1201-1219 W. KINZIE ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{ACC95BCD-837D-4D8A-A87B-70060CDD6BA4}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "341-25-S",
-        "caseType": "special_use",
-        "address": "7756 S. MORGAN ST.",
-        "judgment": "GRANTED; EXTENSION GRANTED 8/21/26"
-      }
-    },
-    {
-      "globalId": "{AF7CE42F-9D63-45A2-9B84-0DA1A14ECBEC}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "285-26-Z",
-        "caseType": "variation",
-        "address": "6141 S. GREENWOOD AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{B5A63003-1EC6-4C04-89E9-8D3323FC3EE8}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "264-26-Z",
-        "caseType": "variation",
-        "address": "924 S. BISHOP ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{B748FC5A-EE7E-42C5-A46B-336E9B21949E}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "295-26-Z",
-        "caseType": "variation",
-        "address": "4305 N. WOLCOTT AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{BF7FD3BE-3BC0-4BBD-AB06-9FEB3AE6093E}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "283-26-Z",
-        "caseType": "variation",
-        "address": "1324 W. WRIGHTWOOD AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{C2E4B127-487E-474D-BF07-D7A40668081C}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "263-26-Z",
-        "caseType": "variation",
-        "address": "924 S. BISHOP ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{C42C64F5-261D-4B11-BFD8-00BEA3A2BA86}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "294-26-S",
-        "caseType": "special_use",
-        "address": "1532 W. FULLERTON AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{C7FC9B07-1613-4C92-9CA2-97151BCA00D9}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "274-26-S",
-        "caseType": "special_use",
-        "address": "1544 W. NORTH AVE.",
-        "judgment": "CONT TO NOV"
-      }
-    },
-    {
-      "globalId": "{CFCB420C-0321-4B16-9FC9-17F54ABA9CCA}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "300-26-Z",
-        "caseType": "variation",
-        "address": "665 W. WELLINGTON AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{D20A0FEE-7EFE-4915-9084-BCBE8CCCA2A6}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "266-26-Z",
-        "caseType": "variation",
-        "address": "3952 S. WELLS ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{D29CDE6E-29A6-474F-98C9-F5F01DF55CA4}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "297-26-S",
-        "caseType": "special_use",
-        "address": "2730 N. CLARK ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{D4058623-6255-4FFC-A8DA-8DF69461A958}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "303-26-Z",
-        "caseType": "variation",
-        "address": "1022 N. CALIFORNIA AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{DE98FA41-3294-4886-9C0E-1DA9957DBBA5}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "312-26-S",
-        "caseType": "special_use",
-        "address": "2513 N. CALIFORNIA AVE.",
-        "judgment": "CONT TO NOV"
-      }
-    },
-    {
-      "globalId": "{DF4DC771-83AB-4150-B6DB-13A1B782352C}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "280-26-Z",
-        "caseType": "variation",
-        "address": "2214 W. MEDILL AVE.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{E56776B9-AFCB-42D4-A966-F0C6A1EBB7C2}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "277-26-Z",
-        "caseType": "variation",
-        "address": "2912 N. WOODARD ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{E6CF6C0B-A9B3-4606-B0E3-B6EE6CF46474}",
-      "change": "removed",
-      "before": {
-        "caseReference": "205-26-S",
-        "caseType": "special_use",
-        "address": "11946 S. HALSTED ST.",
-        "judgment": "CONT TO AUG"
-      },
-      "after": null
-    },
-    {
-      "globalId": "{E7DA04AD-88E5-45D7-A676-40642F1B26FD}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "116-26-S",
-        "caseType": "special_use",
-        "address": "7508 S. LAFAYETTE AVE.",
-        "judgment": "CONT TO NOV"
-      }
-    },
-    {
-      "globalId": "{E854AE19-D16F-43E5-BAD8-7359DF6779B8}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "307-26-Z",
-        "caseType": "variation",
-        "address": "1865 N. FREMONT ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{EC877FCE-5223-4EF3-9B76-F05CFA069AF6}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "318-26-Z",
-        "caseType": "variation",
-        "address": "129-39 S. HALSTED ST.",
-        "judgment": "GRANTED"
-      }
-    },
-    {
-      "globalId": "{ED0FAA1C-10CC-43F5-AF5E-FA2502FD6A37}",
-      "change": "removed",
-      "before": {
-        "caseReference": "224-26-Z",
-        "caseType": "variation",
-        "address": "7807 S. EAST END AVE.",
-        "judgment": "CONT TO AUG"
-      },
-      "after": null
-    },
-    {
-      "globalId": "{F1226941-8D38-483F-860D-62ED7803D0C0}",
-      "change": "added",
-      "before": null,
-      "after": {
-        "caseReference": "289-26-S",
-        "caseType": "special_use",
-        "address": "2525 N. MILWAUKEE AVE.",
+        "address": "2343 W. GRAND AVE.",
         "judgment": "WITHDRAWN"
       }
     },
     {
-      "globalId": "{F3207A95-7B93-480C-B7EF-46B19AB4A2BC}",
+      "globalId": "{4BC3898F-4943-44C2-A7AF-50BE998C86BE}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "317-26-Z",
-        "caseType": "variation",
-        "address": "2315-17 W. CHICAGO AVE.",
+        "caseReference": "344-26-S",
+        "caseType": "special_use",
+        "address": "5135 N. CLARK ST.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{F4F2F415-5F31-45DA-A83C-D3125A224E8D}",
+      "globalId": "{4DF60879-B260-4FD5-B2F8-CFAB1712C891}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "308-26-Z",
-        "caseType": "variation",
-        "address": "2225 N. WAYNE AVE.",
+        "caseReference": "431-26-S",
+        "caseType": "special_use",
+        "address": "750 N. FRANKLIN ST.",
         "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{F9B12D7A-E531-4FE7-B24D-4EC6F0B1DF77}",
+      "globalId": "{4E0B0B02-4AFC-429A-A219-DC47C79AE339}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "328-26-Z",
+        "caseType": "variation",
+        "address": "2556-58 W. DIVISION ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{51774D1E-4443-4C52-9700-19876C143860}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "352-26-Z",
+        "caseType": "variation",
+        "address": "5955 N. KENNETH AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{51D70BFC-CD11-4ACB-945A-728E76269D2E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "360-26-Z",
+        "caseType": "variation",
+        "address": "10301 S. CHRISTIANA AVE.",
+        "judgment": "CONT TO DEC"
+      }
+    },
+    {
+      "globalId": "{53C75EB9-3D3D-4326-B80E-7A56D66A5E69}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "386-26-S",
+        "caseType": "special_use",
+        "address": "2811 N. PINE GROVE AVE",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{53D2952E-51A5-43F5-A048-87EB41D10EAD}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "376-26-Z",
+        "caseType": "variation",
+        "address": "2445 W. 24TH ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{54EB0B12-ABF4-405C-AABC-212947E8E112}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "279-26-S",
+        "caseType": "special_use",
+        "address": "5853 W. NORTH AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{5587AE74-363B-4267-9F8C-7094317D8E0E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "397-26-S",
+        "caseType": "special_use",
+        "address": "601 S. LASALLE ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{5723E93B-AC3F-4036-B391-78A9AB4D68D0}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "205-26-S",
+        "caseType": "special_use",
+        "address": "11946 S. HALSTED ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{57B553F3-21A4-4796-8A3A-401C48A2C1D4}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "342-26-S",
+        "caseType": "special_use",
+        "address": "11200 S. NORMAL AVE.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{5A950627-CA0F-4DAC-BBD6-D291FAE1A1BC}",
       "change": "added",
       "before": null,
       "after": {
         "caseReference": "315-26-Z",
         "caseType": "variation",
         "address": "10810 S. AVENUE H",
-        "judgment": "CONT TO OCT"
+        "judgment": "GRANTED"
       }
     },
     {
-      "globalId": "{FAD3883E-A306-447C-B8E0-53702F0E5710}",
+      "globalId": "{5C0C01A5-3E10-45C4-B1C9-FD5A3FC9920F}",
       "change": "added",
       "before": null,
       "after": {
-        "caseReference": "302-26-S",
-        "caseType": "special_use",
-        "address": "1022 N. CALIFORNIA AVE.",
+        "caseReference": "406-26-Z",
+        "caseType": "variation",
+        "address": "1862 N. DAYTON ST.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{5FDAF8B3-3991-4E5B-A2E3-B54ADAD61B1E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "389-26-Z",
+        "caseType": "variation",
+        "address": "2241 N. FREMONT ST.",
         "judgment": "GRANTED"
       }
+    },
+    {
+      "globalId": "{609865F2-70A6-4C31-B13D-7E77A5EF0BBB}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "374-26-Z",
+        "caseType": "variation",
+        "address": "225 W. DIVISION ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{6160C5B5-9E1F-4B37-8254-48DB405547CE}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "339-26-Z",
+        "caseType": "variation",
+        "address": "3259 S. EMERALD AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{618623FA-E648-4E09-BFA1-C331A4CACE88}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "432-26-S",
+        "caseType": "special_use",
+        "address": "2415-25 W. PETERSON AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{625DD2D3-55AE-4FB3-862A-83175DEB58DA}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "428-26-S",
+        "caseType": "special_use",
+        "address": "4615 N. CLIFTON AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{68344884-96A1-4D62-A63F-D1EA981693FB}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "375-26-Z",
+        "caseType": "variation",
+        "address": "225 W. DIVISION ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{683CBC85-242E-42E0-B721-615DA8B32F38}",
+      "change": "removed",
+      "before": {
+        "caseReference": "244-26-S",
+        "caseType": "special_use",
+        "address": "5401 N. HARLEM AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{69A18596-8F5D-4B1C-8158-86BF1F048006}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "425-26-Z",
+        "caseType": "variation",
+        "address": "7100 S. RACINE AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{6A7FA349-A129-4260-B186-EA6A537749F5}",
+      "change": "removed",
+      "before": {
+        "caseReference": "291-26-Z",
+        "caseType": "variation",
+        "address": "1638 S. THROOP ST.",
+        "judgment": "CONT TO NOV"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{709976F4-CDFB-4804-BA3E-242460095D02}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "349-26-Z",
+        "caseType": "variation",
+        "address": "1056 N. ASHLAND AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{709A3958-CE98-4935-A6FA-477A7FE83726}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "361-26-S",
+        "caseType": "special_use",
+        "address": "1621 E. 55TH ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{71B2C2E2-FFD4-481B-993A-B22446424DB8}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "346-26-Z",
+        "caseType": "variation",
+        "address": "2136 S. HALSTED ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{7409CC16-B8D1-4E42-89E7-9444A791583D}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "358-26-S",
+        "caseType": "special_use",
+        "address": "2301 W. NORTH AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{745C8423-55D1-4CD1-97FE-C5C6778CB874}",
+      "change": "removed",
+      "before": {
+        "caseReference": "247-26-Z",
+        "caseType": "variation",
+        "address": "2852 W. FLOURNOY ST.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{74786C23-621B-4340-9456-D4564FEB568B}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "383-26-Z",
+        "caseType": "variation",
+        "address": "2723 N. MARSHFIELD AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{75B997CC-F281-4C21-B11D-E97A5D3C90BE}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "408-26-Z",
+        "caseType": "variation",
+        "address": "2637 N. RACINE AVE.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{787FB443-AACA-486B-BD45-1F4398DCC71B}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "325-26-S",
+        "caseType": "special_use",
+        "address": "2711 W. 51ST ST.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{7F609384-FD58-4FD6-BE99-D556CD5A775C}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "407-26-Z",
+        "caseType": "variation",
+        "address": "2637 N. RACINE AVE.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{809BF649-59BB-4C57-95B7-EDD9CFD60228}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "380-26-S",
+        "caseType": "special_use",
+        "address": "3256 W. BRYN MAWR",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{80A3BC6B-7654-4639-9556-24FF9184C728}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "412-26-Z",
+        "caseType": "variation",
+        "address": "1947-1949 W. DICKENS AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{8243309F-ED8C-4AB4-94D7-509412C24C26}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "345-26-Z",
+        "caseType": "variation",
+        "address": "2643 N. MILDRED AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{84AC0675-A124-41A4-821C-73A2D4B7C29E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "245-26-Z",
+        "caseType": "variation",
+        "address": "5401 N. HARLEM AVE.",
+        "judgment": "CONT TO DEC"
+      }
+    },
+    {
+      "globalId": "{85571C89-7F29-408A-9013-4CDFDBFFDAD1}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "286-26-Z",
+        "caseType": "variation",
+        "address": "1844 N. FREMONT ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{8752A141-DC71-446A-9629-90C8010A513D}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "337-26-Z",
+        "caseType": "variation",
+        "address": "2801 W. JACKSON BLVD.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{8A0744A4-3D54-4320-BFA1-04C85F7329D3}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "369-26-S",
+        "caseType": "special_use",
+        "address": "1430-32 W. BELMONT AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{8BE58E4B-4B28-43C6-9C3A-11D7B8F3A7F9}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "414-26-Z",
+        "caseType": "variation",
+        "address": "1945 W. DICKENS AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{8FB8A733-3BE6-409F-B6D4-8B9B8F12DB7D}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "128-26-Z",
+        "caseType": "variation",
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "WITHDRAWN"
+      }
+    },
+    {
+      "globalId": "{90130625-DC8A-49EB-BF43-EEB1F3AD3C0B}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "430-26-Z",
+        "caseType": "variation",
+        "address": "225 W. RANDOLPH ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{911F4D27-FA92-4FE4-B98C-BA35DD73AB6E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "413-26-Z",
+        "caseType": "variation",
+        "address": "1945 W. DICKENS AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{934B3A78-AD88-4F86-90FE-839F89AE234E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "409-26-S",
+        "caseType": "special_use",
+        "address": "3045 N. ROCKWELL ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{943F9542-114C-4AA8-B491-FA6351F89477}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "365-26-S",
+        "caseType": "special_use",
+        "address": "2405 W. BERENICE AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{959EA3CE-7FA1-4747-9BE4-BBE3A818E2F1}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "330-26-Z",
+        "caseType": "variation",
+        "address": "1656-60 N. BURLING ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{95A93D13-538B-4B7F-BA2B-93CCE499E96E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "247-26-Z",
+        "caseType": "variation",
+        "address": "2852 W. FLOURNOY ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{97BB20CC-FDFC-4176-952F-BA48EE028DA0}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "395-26-S",
+        "caseType": "special_use",
+        "address": "3053 W. GRAND AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{986DA9DA-DDCC-4F8A-9E46-0A8D189FAA6E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "396-26-Z",
+        "caseType": "variation",
+        "address": "2515 N. RACINE AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{98FADB9B-DBE3-40E4-91FF-310553C4DAE5}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "290-26-Z",
+        "caseType": "variation",
+        "address": "1638 S. THROOP ST.",
+        "judgment": "DENIED"
+      }
+    },
+    {
+      "globalId": "{9943B9D0-F83F-49B6-BD14-21AED5523539}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "347-26-Z",
+        "caseType": "variation",
+        "address": "2136 S. HALSTED ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{99538C77-CEB2-4FEE-9420-824B0E691005}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "246-26-Z",
+        "caseType": "variation",
+        "address": "5401 N. HARLEM AVE.",
+        "judgment": "CONT TO DEC"
+      }
+    },
+    {
+      "globalId": "{A11181BE-73F1-41E3-A53F-D774CB0D33F3}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "364-26-Z",
+        "caseType": "variation",
+        "address": "3614 S. BLAKE ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{A1240E65-3A4C-4EF3-8DC5-F0049AADF3E3}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "350-26-S",
+        "caseType": "special_use",
+        "address": "4743 S. TALMAN AVE.",
+        "judgment": "WITHDRAWN"
+      }
+    },
+    {
+      "globalId": "{A16BCF1E-8F8E-41AA-B9AC-4A1934582874}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "331-26-S",
+        "caseType": "special_use",
+        "address": "1513 N. WELLS ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{A24A1821-5C54-4AA1-AF75-20A36663934A}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "405-26-Z",
+        "caseType": "variation",
+        "address": "901 N. LAWNDALE AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{A2BD27D4-EB87-4170-B33E-64B6C43B9886}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "341-26-S",
+        "caseType": "special_use",
+        "address": "2034 N. DAMEN AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{A3A65CB5-49C8-4A8C-8141-37363D781DAA}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "367-26-S",
+        "caseType": "special_use",
+        "address": "3020 N. CICERO AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{A4BE6B1B-A7A3-470F-BBC2-AA87968BE407}",
+      "change": "removed",
+      "before": {
+        "caseReference": "129-26-Z",
+        "caseType": "variation",
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{AADC445C-AC2A-4993-9D6E-2CDDEC2DD217}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "423-26-Z",
+        "caseType": "variation",
+        "address": "4826 S. LAWNDALE AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{AE7095A1-2A72-49D8-AD28-DA4A9CC3382A}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "366-26-S",
+        "caseType": "special_use",
+        "address": "2409 W. BERENICE AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{B1577E80-19E3-4442-A7F4-BA70085B2154}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "338-26-S",
+        "caseType": "special_use",
+        "address": "3514-22 N. HALSTED ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{B2521D4C-5C79-42A6-800E-F299B6A0B1FA}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "359-26-S",
+        "caseType": "special_use",
+        "address": "2035 W. HOWARD ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{B37B5D0E-AC22-4D10-93EB-B5C75AEBDE9B}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "429-26-S",
+        "caseType": "special_use",
+        "address": "225 W. RANDOLPH ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{B5D40C08-2AA3-48B7-8B68-13D3076537E6}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "324-26-S",
+        "caseType": "special_use",
+        "address": "6260 W. ADDISON ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{B65A412D-25B1-4CA3-A47A-38A88343A3AA}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "420-26-Z",
+        "caseType": "variation",
+        "address": "3449-55 N. LINCOLN AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{B99CE405-1FC4-433F-A3FA-B9769ECEE86E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "356-26-Z",
+        "caseType": "variation",
+        "address": "2852 W. FLOURNOY ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{BA02E6B5-777B-43C1-8004-F6EAEB9AD372}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "391-26-S",
+        "caseType": "special_use",
+        "address": "1022 N. MENARD",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{BBFF866E-CFB9-448B-AC08-ABC9029E3770}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "323-26-S",
+        "caseType": "special_use",
+        "address": "5913 W. MONTROSE AVE",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{BC149ABD-0E12-4566-868C-1FC2F989AF9D}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "343-26-Z",
+        "caseType": "variation",
+        "address": "2727 N. KENMORE AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{BCA90098-3108-49F4-8B83-CD2C971A0469}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "378-26-Z",
+        "caseType": "variation",
+        "address": "3059 N. OLEANDER AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{BDC36228-39F9-43AE-BDF7-9E6C47DC9240}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "427-26-Z",
+        "caseType": "variation",
+        "address": "5349 W. CARMEN AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{C11FF0BA-23B2-4043-B89D-97A49B8491B7}",
+      "change": "removed",
+      "before": {
+        "caseReference": "377-25-S",
+        "caseType": "special_use",
+        "address": "1802-56 W. Lake St.",
+        "judgment": "GRANTED"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{C28B4350-02DE-461D-8BEC-9243C00EBDF0}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "399-26-Z",
+        "caseType": "variation",
+        "address": "5142 W. STRONG ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{C558CF86-EEB0-4C9D-8E5D-F5FF9E8EB886}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "244-26-S",
+        "caseType": "special_use",
+        "address": "5401 N. HARLEM AVE.",
+        "judgment": "CONT TO DEC"
+      }
+    },
+    {
+      "globalId": "{C83E06A2-5F78-42BE-83B4-C027937358DF}",
+      "change": "removed",
+      "before": {
+        "caseReference": "231-26-Z",
+        "caseType": "variation",
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{C8AA2810-0F28-408A-A4DA-5E73079F3790}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "426-26-S",
+        "caseType": "special_use",
+        "address": "3309 W. IRVING PARK RD.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{C96E043E-5F27-4B49-9422-BBCC897BB769}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "384-26-Z",
+        "caseType": "variation",
+        "address": "1113-15 W. WRIGHTWOOD AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{CB95FD4D-19E8-4BEC-B44E-F510572EC058}",
+      "change": "removed",
+      "before": {
+        "caseReference": "246-26-Z",
+        "caseType": "variation",
+        "address": "5401 N. HARLEM AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{CC5DB2B3-E1A0-4DC5-8A2A-F9E5350B6CBE}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "130-26-Z",
+        "caseType": "variation",
+        "address": "2343 W. GRAND AVE.",
+        "judgment": "WITHDRAWN"
+      }
+    },
+    {
+      "globalId": "{CFAB8904-579A-4512-8937-E18B69B18379}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "334-26-Z",
+        "caseType": "variation",
+        "address": "4403 S. OAKENWALD AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{D1ECDD96-13EC-496E-92EB-D11F11D6A83A}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "357-26-S",
+        "caseType": "special_use",
+        "address": "1414 N. ASHLAND AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{D2942490-4786-4EFE-B24A-4113E11238A1}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "335-26-S",
+        "caseType": "special_use",
+        "address": "2801 W. JACKSON BLVD.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{D5900F77-7A7E-4EB1-A666-B9EF2D06AA54}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "421-26-Z",
+        "caseType": "variation",
+        "address": "3651 N. WILTON AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{D635867B-207B-4CF2-A09E-BCDA60286D52}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "336-26-Z",
+        "caseType": "variation",
+        "address": "2801 W. JACKSON BLVD.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{D663D5D5-1345-4EE2-97A3-D71CA122E648}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "372-26-Z",
+        "caseType": "variation",
+        "address": "1430-32 W. BELMONT AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{D8E4795A-F4F3-4617-A782-E12A82DE00C7}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "404-26-S",
+        "caseType": "special_use",
+        "address": "7807 S. CICERO AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{DCF3E859-2F52-40F3-B76E-269923941044}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "353-26-Z",
+        "caseType": "variation",
+        "address": "1842 W. WABANSIA AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{DE98FA41-3294-4886-9C0E-1DA9957DBBA5}",
+      "change": "removed",
+      "before": {
+        "caseReference": "312-26-S",
+        "caseType": "special_use",
+        "address": "2513 N. CALIFORNIA AVE.",
+        "judgment": "CONT TO NOV"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{E2D6811D-C586-4DF9-B29E-3A363D1BC3D3}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "415-26-Z",
+        "caseType": "variation",
+        "address": "5422 S. INGLESIDE AVE.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{E58DD0EE-0684-453B-9307-DA97C43FB804}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "351-26-Z",
+        "caseType": "variation",
+        "address": "4743 S. TALMAN AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{E7DA04AD-88E5-45D7-A676-40642F1B26FD}",
+      "change": "removed",
+      "before": {
+        "caseReference": "116-26-S",
+        "caseType": "special_use",
+        "address": "7508 S. LAFAYETTE AVE.",
+        "judgment": "CONT TO NOV"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{EA3F1328-2C04-4E18-8982-F1093D639E61}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "422-26-Z",
+        "caseType": "variation",
+        "address": "3651 N. WILTON AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{EA54E377-3289-49DE-9E21-214C155115CB}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "363-26-Z",
+        "caseType": "variation",
+        "address": "3614 S. BLAKE ST.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{EB2EAA02-1F96-411D-8B2B-251BBB165712}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "411-26-Z",
+        "caseType": "variation",
+        "address": "1947-1949 W. DICKENS AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{EC0271F2-4354-493A-99A2-CAC4D07EF63F}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "385-26-S",
+        "caseType": "special_use",
+        "address": "6804 W. NORTH AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{ECD40CE8-9604-444B-BFBA-722C8A61CCB9}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "354-26-S",
+        "caseType": "special_use",
+        "address": "5136 S. HALSTED ST.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{EDA1DF5D-F445-43F0-AF39-4B8D51BEFC15}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "424-26-S",
+        "caseType": "special_use",
+        "address": "1030 W. 21ST ST.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{EEABF055-06B6-488D-BF15-B2DF23AB8C6F}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "312-26-S",
+        "caseType": "special_use",
+        "address": "2513 N. CALIFORNIA AVE.",
+        "judgment": "CONT TO FEB"
+      }
+    },
+    {
+      "globalId": "{EF831D9B-75D6-4CB0-9405-C065238B83DA}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "416-26-Z",
+        "caseType": "variation",
+        "address": "3449-55 N. LINCOLN AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{F00E796F-2F13-47AE-AF60-378AC3C2CB73}",
+      "change": "removed",
+      "before": {
+        "caseReference": "245-26-Z",
+        "caseType": "variation",
+        "address": "5401 N. HARLEM AVE.",
+        "judgment": "CONT TO SEP"
+      },
+      "after": null
+    },
+    {
+      "globalId": "{F0C5FF00-C654-46E5-9F60-A59CB459E46E}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "377-25-S",
+        "caseType": "special_use",
+        "address": "1802-56 W. LAKE ST.",
+        "judgment": "GRANTED; EXTENSION GRANTED 10/16/26"
+      }
+    },
+    {
+      "globalId": "{F303DACB-8095-48E0-B8C8-8F418D5956CD}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "362-26-Z",
+        "caseType": "variation",
+        "address": "2542 W. CULLOM AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{F7E49F10-8838-4F0C-84C8-4C83FFF386E9}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "410-26-S",
+        "caseType": "special_use",
+        "address": "1947-1949 W. DICKENS AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{F92E4097-FD8C-4CFD-8949-B8771D1DEC8F}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "371-26-Z",
+        "caseType": "variation",
+        "address": "1430-32 W. BELMONT AVE.",
+        "judgment": "GRANTED"
+      }
+    },
+    {
+      "globalId": "{F9952752-08A3-4DFF-9C96-DDC96840108A}",
+      "change": "added",
+      "before": null,
+      "after": {
+        "caseReference": "274-26-S",
+        "caseType": "special_use",
+        "address": "1544 W. NORTH AVE.",
+        "judgment": "CONT TO JAN"
+      }
+    },
+    {
+      "globalId": "{F9B12D7A-E531-4FE7-B24D-4EC6F0B1DF77}",
+      "change": "removed",
+      "before": {
+        "caseReference": "315-26-Z",
+        "caseType": "variation",
+        "address": "10810 S. AVENUE H",
+        "judgment": "CONT TO OCT"
+      },
+      "after": null
     }
   ]
 }
