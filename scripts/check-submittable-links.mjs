@@ -84,6 +84,13 @@ async function ping(url) {
 // retried — a server that answered has told us what it has to say.
 const RETRY_DELAY_MS = 5000;
 
+/**
+ * @typedef {{ ok: boolean, status: number, finalUrl?: string | null, error?: string | null }} PingResult
+ * @param {string} url
+ * @param {(url: string) => Promise<PingResult>} [pingFn]
+ * @param {number} [delayMs]
+ * @returns {Promise<PingResult>}
+ */
 export async function pingWithRetry(url, pingFn = ping, delayMs = RETRY_DELAY_MS) {
   const first = await pingFn(url);
   if (first.status !== 0) return first;
