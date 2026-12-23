@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-17T20:19:28.706Z",
-  "catalogRevision": "7b6059d38cc0164ad7d13f3b2ef3b92846b7bb5a8c02a55376c2a6af08f212d6",
+  "generatedAt": "2026-12-23T14:13:31.665Z",
+  "catalogRevision": "3941805be2a268f6038087d5ea3791746631bcb53f59d96738c81de9cd3499c0",
   "programs": [
     {
       "id": "tif",
@@ -1582,7 +1582,7 @@
       },
       "links": {
         "url": "https://dceo.illinois.gov/whyillinois/innovation-vouchers.html",
-        "sourceUrl": "https://innovate-illinois.com/dceo-incentives/",
+        "sourceUrl": "https://dceo.illinois.gov/aboutdceo/grantopportunities/3126-4346.html",
         "administeringAgency": "Illinois DCEO"
       },
       "personas": [

@@ -3362,14 +3362,14 @@
     ],
     "contact": "Illinois DCEO: (217) 782-7500",
     "url": "https://dceo.illinois.gov/whyillinois/innovation-vouchers.html",
-    "sourceUrl": "https://innovate-illinois.com/dceo-incentives/",
+    "sourceUrl": "https://dceo.illinois.gov/aboutdceo/grantopportunities/3126-4346.html",
     "status": "active",
     "contacts": [
       {
         "agency": "Illinois DCEO",
         "abbreviation": "DCEO",
         "phone": "(217) 782-7500",
-        "url": "https://innovate-illinois.com/dceo-incentives/"
+        "url": "https://dceo.illinois.gov/whyillinois/innovation-vouchers.html"
       }
     ],
     "eligibilityRules": [
@@ -3388,7 +3388,7 @@
     ],
     "lastVerifiedAt": "2026-08-09",
     "benefitRange": "Up to $75,000 (75% reimbursement)",
-    "fastestConfirmingStep": "Visit innovate-illinois.com/dceo-incentives for next round timing",
+    "fastestConfirmingStep": "Check the DCEO Innovation Vouchers grant opportunity listing for next round timing",
     "personas": [
       "supporter",
       "starting",
