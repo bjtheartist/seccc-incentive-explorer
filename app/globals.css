@@ -874,3 +874,17 @@ body.printing-brief #brief-overlay {
 @media (prefers-reduced-motion: reduce) {
   .facade-hero-map, .facade-hero-spot { animation: none; }
 }
+.facade-band { position: relative; overflow: hidden; background: #0C1B33; }
+.facade-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 27, 51, 0.55), #0C1B33 46%),
+    url('/facade/hero.webp') 0 34% / cover;
+}
+.facade-status { display: inline-flex; align-items: baseline; gap: 8px; font-size: 14px; color: #0C1B33; }
+.facade-status::before { content: ""; width: 8px; height: 8px; flex: none; background: #9aa3b2; }
+.facade-status.open::before { background: #15915F; }
+.facade-status.pending::before { background: #C98A12; }
+.facade-status.caution { color: #4F5B70; }
