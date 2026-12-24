@@ -156,7 +156,7 @@ export function PersonaGuidepostBand({ part }: { part: 1 | 2 | 3 }) {
       className="mb-2 mt-11 flex scroll-mt-20 items-baseline justify-between gap-4 border-b border-[#0C1B33] pb-3.5"
     >
       <span className="font-editorial text-[32px] leading-tight text-[#0C1B33]">{label}</span>
-      <span className="font-mono-bureau text-[12px] tracking-[0.06em] text-[#4F5B70]">
+      <span className="shrink-0 font-mono-bureau text-[12px] tracking-[0.06em] text-[#4F5B70]">
         PART {String(part).padStart(2, "0")}
       </span>
     </div>
