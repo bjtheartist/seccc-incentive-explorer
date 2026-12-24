@@ -766,35 +766,6 @@ body.printing-brief #brief-overlay {
   background: 50% 100% / auto 101% no-repeat;
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
-.facade-hero-map {
-  position: absolute;
-  inset: 0;
-  background: url('/facade/hero.webp') 0 40% / cover;
-  animation: facade-arrive 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.facade-hero-map::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 46% 74% at 53% 46%, rgba(12, 27, 51, 0.9), rgba(12, 27, 51, 0.3) 78%),
-    linear-gradient(transparent 62%, #0C1B33);
-}
-.facade-hero-spot {
-  position: absolute;
-  left: 14.5%;
-  top: 57%;
-  width: 15px;
-  height: 15px;
-  background: #fff;
-  box-shadow: 0 0 0 5px rgba(143, 178, 245, 0.35), 0 0 46px 14px rgba(143, 178, 245, 0.75);
-  animation: facade-lit 1.2s 2s both;
-}
-@keyframes facade-arrive {
-  from { clip-path: inset(0 76% 0 0); opacity: 0.2; }
-  to { clip-path: inset(0); opacity: 1; }
-}
-@keyframes facade-lit { from { opacity: 0; transform: scale(0.3); } }
 .facade-streets {
   position: absolute;
   inset: 0 0 clamp(210px, 33vw, 440px) -150px;
@@ -804,6 +775,8 @@ body.printing-brief #brief-overlay {
     linear-gradient(90deg, #000 calc(50% - 560px), rgba(0, 0, 0, 0.14) calc(50% - 440px));
   mask-composite: intersect;
 }
+/* The homepage opening has no dome under it, so the streets run full height. */
+.facade-streets-full { bottom: 0; }
 .facade-footer-pic { position: relative; height: 150px; overflow: hidden; }
 .facade-footer-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
 .facade-footer-pic::after {
@@ -819,16 +792,6 @@ body.printing-brief #brief-overlay {
     mask-image: linear-gradient(#000 40%, transparent 80%);
     mask-composite: add;
   }
-}
-@media (max-width: 760px) {
-  .facade-hero-spot { display: none; }
-  .facade-hero-map { background-position: 0 30%; }
-  .facade-hero-map::after {
-    background: linear-gradient(rgba(12, 27, 51, 0.72), rgba(12, 27, 51, 0.86) 60%, #0C1B33);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .facade-hero-map, .facade-hero-spot { animation: none; }
 }
 .facade-band { position: relative; overflow: hidden; background: #0C1B33; }
 .facade-band::before {

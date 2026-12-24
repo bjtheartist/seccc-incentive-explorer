@@ -29,7 +29,7 @@ test.describe("Firefox public smoke", () => {
     await expect(guide).toBeVisible();
     await guide.getByRole("button", { name: "Explore on my own" }).click();
     await expect(guide).toHaveCount(0);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Find Chicago Incentives");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("What could your address unlock?");
     await expect(page.locator('[data-tour="address-search"] input')).toBeVisible();
   });
 

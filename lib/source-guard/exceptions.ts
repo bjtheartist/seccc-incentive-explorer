@@ -141,10 +141,10 @@ export const SOURCE_GUARD_EXCEPTIONS: SourceGuardException[] = [
     id: "start-headline-question-unlock",
     text: "unlock?",
     textHash: "0ff31c6ff4cde58f9f7d3112489c9f4ad7b6e27a25a0fe8af3648858a95d44f1",
-    filePath: "components/start/StartPageClient.tsx",
-    context: "StartPageClient()<main><section><h1>",
+    filePath: "components/start/AddressOpening.tsx",
+    context: "AddressOpening()<section><h1>",
     rationale:
-      "Location: the h1 on /start, last words of the question 'What could your address unlock?'. This IS rendered to the user. It is a question about what an address could lead to, not a statement that any program is unlocked for the reader or their address, and the paragraph under it says the result is a location snapshot. The site owner chose this headline on 2026-12-23 as part of the site redesign.",
+      "Location: the h1 on the homepage and /start, last words of the question 'What could your address unlock?'. This IS rendered to the user. It is a question about what an address could lead to, not a statement that any program is unlocked for the reader or their address, and the paragraph under it says the result is a location snapshot. The site owner chose this headline on 2026-12-23 as part of the site redesign, and on 2026-12-24 asked for the homepage to match.",
     owner: "new-facade",
     expiresOn: "2027-06-23",
   },
