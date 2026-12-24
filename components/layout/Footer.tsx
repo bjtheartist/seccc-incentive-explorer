@@ -1,40 +1,58 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { BrandMark } from "@/components/brand/BrandMark";
+import { LakefrontSlider } from "@/components/brand/LakefrontSlider";
 import { SiteTourButton } from "@/components/onboarding/SiteTourButton";
 import { AnalyticsChoicesButton } from "@/components/privacy/AnalyticsChoicesBanner";
 
-export function Footer() {
+const QUICK_LINKS = [
+  { href: "/report", label: "Generate Report" },
+  { href: "/programs", label: "Incentive Programs" },
+  { href: "/map", label: "Map" },
+  { href: "/locate", label: "Find Location by Sector" },
+  { href: "/report?wv=2&rt=df", label: "Vacancy Report" },
+  { href: "/faq", label: "FAQ" },
+];
+
+/** One full footer on one ground. The homepage stacks two of these. */
+function FooterPanel({ era }: { era: "past" | "today" }) {
+  const today = era === "today";
+  const soft = today ? "text-[#C3CFE6]" : "text-[#4F5B70]";
+  const line = today ? "border-white/20" : "border-[#0C1B33]/15";
+  const linkClass = `transition-colors ${soft} ${today ? "hover:text-white" : "hover:text-[#2563EB]"}`;
   return (
-    <footer className="border-t border-[#0C1B33]/10 bg-[#0C1B33] text-white">
-      <div className="container mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div className={`h-full ${today ? "bg-[#0C1B33] text-white" : "bg-[#FAF9F6] text-[#0C1B33]"}`}>
+      <div className="facade-footer-pic">
+        {/* Decorative strips, already compressed; next/image adds nothing here. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={today ? "/facade/lakefront-today.webp" : "/facade/lakefront-1909.webp"}
+          alt={today ? "" : "1909 plan drawing of the Chicago lakefront, in blue ink"}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div className="mx-auto max-w-[1168px] px-6 pb-24 pt-7">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
           <div>
-            <div className="font-mono-bureau text-[10px] tracking-[0.3em] uppercase text-white/50 border border-white/20 px-2 py-1 inline-block mb-4">
-              CSIM
+            <div className="flex items-center gap-3 font-editorial text-xl">
+              <BrandMark />
+              Chicago Incentive Explorer
             </div>
-            <p className="text-sm text-white/40 leading-relaxed">
+            <p className={`mt-4 max-w-[42ch] text-[15px] leading-relaxed ${soft}`}>
               Helping Chicago businesses discover and access economic
               incentives — from TIF districts and Opportunity Zones to
               Enterprise Zones and beyond.
             </p>
           </div>
           <div>
-            <h3 className="font-mono-bureau text-[10px] tracking-[0.2em] uppercase text-white/60 mb-4">
-              Quick Links
-            </h3>
-            <ul className="space-y-3">
-              {[
-                { href: "/report", label: "Generate Report" },
-                { href: "/programs", label: "Incentive Programs" },
-                { href: "/map", label: "Map" },
-                { href: "/locate", label: "Find Location by Sector" },
-                { href: "/report?wv=2&rt=df", label: "Vacancy Report" },
-                { href: "/faq", label: "FAQ" },
-              ].map((link) => (
+            <h3 className="mb-2 text-sm font-medium">Quick Links</h3>
+            <ul className="text-[15px] leading-[2.1]">
+              {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/30 hover:text-white/80 transition-colors font-mono-bureau text-[11px] tracking-wide"
-                  >
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
@@ -42,59 +60,52 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="font-mono-bureau text-[10px] tracking-[0.2em] uppercase text-white/60 mb-4">
-              Get in Touch
-            </h3>
-            <ul className="space-y-3 text-sm text-white/40">
+            <h3 className="mb-2 text-sm font-medium">Get in Touch</h3>
+            <ul className={`text-[15px] leading-[2.1] ${soft}`}>
               <li>
-                <a
-                  href="tel:7737211999"
-                  className="inline-flex items-center gap-2 hover:text-white/80 transition-colors font-mono-bureau text-[11px] tracking-wide"
-                >
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                  </svg>
+                <a href="tel:7737211999" className={linkClass}>
                   (773) 721-1999
                 </a>
               </li>
-              <li className="font-mono-bureau text-[11px] tracking-wide text-white/30">
-                Southeast Chicago Chamber of Commerce
-              </li>
+              <li>Southeast Chicago Chamber of Commerce</li>
             </ul>
           </div>
         </div>
-        <div className="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent mt-10 mb-6" />
-        <div className="font-mono-bureau text-[12px] tracking-[0.05em] text-white/70 text-center">
-          Built by <span className="text-white">Billy Ndizeye</span>, in collaboration with the Southeast Chicago Chamber of Commerce
-        </div>
-        <div className="font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-white/20 text-center mt-4">
-          Chicago Incentive Explorer &middot;
-          Data sourced from public city, county, state, and federal program
-          references
-        </div>
-        <div className="font-mono-bureau text-[8px] tracking-[0.1em] text-white/15 text-center mt-2">
-          Program details change over time &middot; verify with administrators
-        </div>
-        <div className="text-center mt-4">
-          <SiteTourButton />
-          <span className="mx-3 text-white/15" aria-hidden="true">&middot;</span>
-          <Link
-            href="/privacy"
-            className="font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-white/20 hover:text-white/60 transition-colors"
-          >
-            Privacy
-          </Link>
-          <span className="mx-3 text-white/15" aria-hidden="true">&middot;</span>
-          <AnalyticsChoicesButton />
-          <span className="mx-3 text-white/15" aria-hidden="true">&middot;</span>
-          <Link
-            href="/login?callbackUrl=/workspace"
-            className="font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-white/20 hover:text-white/60 transition-colors"
-          >
-            Partner &amp; Admin Sign In
-          </Link>
+        <div className={`mt-9 grid gap-1.5 border-t pt-6 text-[13px] ${line} ${soft}`}>
+          <p className={`text-[15px] ${today ? "text-white" : "text-[#0C1B33]"}`}>
+            Built by Billy Ndizeye, in collaboration with the Southeast Chicago Chamber of Commerce
+          </p>
+          <p>
+            Chicago Incentive Explorer &middot; Data sourced from public city,
+            county, state, and federal program references
+          </p>
+          <p>Program details change over time &middot; verify with administrators</p>
+          <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+            <SiteTourButton className={linkClass} />
+            <Link href="/privacy" className={linkClass}>
+              Privacy
+            </Link>
+            <AnalyticsChoicesButton className={linkClass} />
+            <Link href="/login?callbackUrl=/workspace" className={linkClass}>
+              Partner &amp; Admin Sign In
+            </Link>
+            <span>Map &copy; OpenStreetMap contributors</span>
+          </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+export function Footer() {
+  const pathname = usePathname();
+  return (
+    <footer className="border-t border-[#0C1B33]/15">
+      {pathname === "/" ? (
+        <LakefrontSlider past={<FooterPanel era="past" />} today={<FooterPanel era="today" />} />
+      ) : (
+        <FooterPanel era="past" />
+      )}
     </footer>
   );
 }

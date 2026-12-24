@@ -62,11 +62,15 @@ const LOADING_MESSAGES = [
 export function AddressSearch({
   source = "address_search",
   campaign = null,
+  tone = "dark",
 }: {
   source?: string;
   /** QR/campaign attribution parsed by the launching page (e.g. /start's utm_campaign). */
   campaign?: string | null;
+  /** The ground the search sits on; the box itself is always white. */
+  tone?: "dark" | "light";
 }) {
+  const light = tone === "light";
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
@@ -224,25 +228,26 @@ export function AddressSearch({
   );
 
   return (
-    <div className="w-full max-w-[600px] mx-auto">
+    <div className="w-full max-w-[680px] mx-auto">
       {/* Search Form */}
       <div className="relative">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-black/60 sm:bg-black/40 backdrop-blur-2xl border border-white/25 sm:border-white/20 rounded-2xl px-4 sm:px-5 py-3 sm:py-1.5 focus-within:border-[#2563EB]/50 focus-within:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all">
-          <div className="flex min-w-0 flex-1 items-center gap-3 w-full">
-            <Search className="w-[18px] h-[18px] text-white/40 shrink-0" />
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-white border border-[#0C1B33] p-2 sm:pl-5 text-left shadow-[0_30px_60px_-24px_rgba(12,27,51,0.6)] focus-within:border-[#2563EB] focus-within:ring-[3px] focus-within:ring-[#8FB2F5] transition-shadow">
+          <div className="flex min-w-0 flex-1 items-center gap-3 w-full px-2 sm:px-0">
+            <Search className="w-[18px] h-[18px] text-[#4F5B70] shrink-0" aria-hidden="true" />
             <input
               type="text"
+              aria-label="Chicago address or business name"
               placeholder="Enter a Chicago address..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleLookup()}
-              className="flex-1 min-w-0 h-12 bg-transparent text-white text-[15px] placeholder:text-white/45 sm:placeholder:text-white/30 focus:outline-none font-[inherit]"
+              className="flex-1 min-w-0 h-12 bg-transparent text-[#0C1B33] text-base placeholder:text-[#677287] focus:outline-none font-[inherit]"
             />
           </div>
           <button
             onClick={() => handleLookup()}
             disabled={loading || !query.trim()}
-            className="min-h-10 w-full sm:w-auto px-4 sm:px-5 py-3 sm:py-0 bg-[#2563EB] text-white font-mono-bureau text-[10px] sm:text-[11px] leading-tight tracking-[0.08em] sm:tracking-[0.1em] uppercase rounded-xl hover:bg-[#1d4ed8] disabled:opacity-45 sm:disabled:opacity-30 disabled:cursor-not-allowed transition-all shrink-0 whitespace-normal"
+            className="min-h-12 w-full sm:w-auto px-5 bg-[#2563EB] text-white font-mono-bureau text-[12px] leading-tight tracking-[0.09em] uppercase hover:bg-[#1d4ed8] disabled:cursor-not-allowed transition-all shrink-0 whitespace-normal"
           >
             <span className="sm:hidden">Generate Snapshot</span>
             <span className="hidden sm:inline">Generate Free Location Snapshot</span>
@@ -251,8 +256,8 @@ export function AddressSearch({
 
         {/* Sample Search Prompts */}
         {!query && !loading && (
-          <div className="flex flex-wrap gap-2 mt-3 justify-center">
-            <span className="font-mono-bureau text-[10px] tracking-[0.1em] uppercase text-white/30 self-center mr-1">
+          <div className="flex flex-wrap gap-x-[18px] gap-y-1 mt-4 justify-center text-sm">
+            <span className={`self-center ${light ? "text-[#4F5B70]" : "text-[#A9B7D1]"}`}>
               Try:
             </span>
             {SAMPLE_PROMPTS.map((prompt) => (
@@ -262,7 +267,7 @@ export function AddressSearch({
                   setQuery(prompt.label);
                   handleLookup(prompt.label);
                 }}
-                className="px-3 py-1.5 text-[11px] font-mono-bureau tracking-wide text-white/50 bg-white/8 border border-white/10 rounded-full hover:bg-white/15 hover:text-white/70 hover:border-white/20 transition-all cursor-pointer"
+                className={`border-b py-1 transition-colors cursor-pointer ${light ? "border-[#2563EB]/45 text-[#0C1B33] hover:text-[#2563EB]" : "border-[#8FB2F5]/45 text-[#E3EAF8] hover:border-white hover:text-white"}`}
               >
                 {prompt.label}
               </button>
@@ -295,7 +300,7 @@ export function AddressSearch({
       {/* Loading State — Claude-style thinking */}
       {loading && (
         <div className="mt-6">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm px-5 py-4">
+          <div className={`relative overflow-hidden border px-5 py-4 ${light ? "border-[#0C1B33]/15 bg-white" : "border-white/20 bg-[#0C1B33]/80"}`}>
             {/* Shimmer gradient */}
             <div
               className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite]"
@@ -315,7 +320,7 @@ export function AddressSearch({
                   key={loadingMsg}
                   className="animate-[fadeSlideIn_0.4s_ease-out]"
                 >
-                  <span className="font-mono-bureau text-[11px] tracking-wide text-white/50">
+                  <span className={`font-mono-bureau text-[12px] tracking-wide ${light ? "text-[#4F5B70]" : "text-[#CDD6E8]"}`}>
                     {loadingMsg}
                   </span>
                 </div>
@@ -327,7 +332,7 @@ export function AddressSearch({
 
       {/* Error */}
       {error && (
-        <div className="mt-6 p-4 border border-red-400/30 bg-red-500/10 text-red-300 text-sm font-mono-bureau">
+        <div role="alert" className={`mt-6 p-4 border text-sm ${light ? "border-red-700/40 bg-red-50 text-red-800" : "border-red-300/50 bg-[#3a1420] text-red-100"}`}>
           {error}
         </div>
       )}
