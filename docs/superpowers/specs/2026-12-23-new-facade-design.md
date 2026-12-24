@@ -11,12 +11,12 @@ Make the site feel elevated without changing what it is, and retire the CSIM nam
 **Everywhere**
 - The CSIM box in the header and footer becomes the lit-block mark beside "Chicago Incentive Explorer".
 - New lit-block icon for browser tabs, plus an iPhone home-screen version, which the site lacks today.
-- The footer gets the blue-ink 1909 lakefront. On the homepage it is the 1909-to-today slider; on other pages it is a still image, so the slider stays special and pages stay light.
+- The footer gets the blue-ink 1909 lakefront as a still image. The homepage footer has the dome instead (changed 2026-12-24 at the owner's request; it replaced a 1909-to-today slider).
 
 **Homepage**
 - Styling from the homepage mockup, section by section, in the same order as today.
 - **The new "What could your address unlock?" video is required.** It replaces both old video files. The page currently offers a second format (`howto.webm`) first, so replacing only the mp4 would leave the old video playing for most visitors.
-- The dome sits in the middle, with the coverage numbers.
+- The dome is the image at the bottom, in the footer.
 - The main headline stays "Find Chicago Incentives by Address". The new headline appears in the video.
 
 **Start page**
@@ -54,22 +54,21 @@ Make the site feel elevated without changing what it is, and retire the CSIM nam
 ## Constraints
 
 - Work on a separate branch from the current live code. The main project folder has unsaved zoning work that stays untouched.
-- The slider must work by touch, mouse and keyboard.
 - The video stays silent, shows a still image first, and does not autoplay for people who ask for less motion.
 - The Start page stops loading the 3.8 MB map image.
 - Map credit to OpenStreetMap stays visible wherever its map appears.
 
 ## Done means
 
-1. Existing automated tests and the production build pass, with tests added for the slider, the new mark and the video.
+1. Existing automated tests and the production build pass, with tests added for the footer, the new mark and the video.
 2. Every current section, link and button on the five pages is accounted for against the live site.
-3. Checked at phone, tablet and desktop sizes, with the slider tried by touch in the iPhone simulator.
+3. Checked at phone, tablet and desktop sizes.
 4. No visible "CSIM" on any page in this release.
 5. You review a preview link before anything goes live.
 6. After your go-ahead: automated checks pass, the deploy succeeds, and the live site is tested.
 
 ## My calls, easy to change
 
-- Slider on the homepage only.
+- Dome footer on the homepage only.
 - Navy version of the lit-block icon with the window-light accent.
 - The old homepage headline stays, because it says plainly what the site does and matches how people search.

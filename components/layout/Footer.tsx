@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/brand/BrandMark";
-import { LakefrontSlider } from "@/components/brand/LakefrontSlider";
+import { DomeDrawing } from "@/components/brand/DomeDrawing";
 import { SiteTourButton } from "@/components/onboarding/SiteTourButton";
 import { AnalyticsChoicesButton } from "@/components/privacy/AnalyticsChoicesBanner";
 
@@ -16,25 +16,34 @@ const QUICK_LINKS = [
   { href: "/faq", label: "FAQ" },
 ];
 
-/** One full footer on one ground. The homepage stacks two of these. */
-function FooterPanel({ era }: { era: "past" | "today" }) {
-  const today = era === "today";
-  const soft = today ? "text-[#C3CFE6]" : "text-[#4F5B70]";
-  const line = today ? "border-white/20" : "border-[#0C1B33]/15";
-  const linkClass = `transition-colors ${soft} ${today ? "hover:text-white" : "hover:text-[#2563EB]"}`;
+/** The homepage closes on the 1909 dome over navy; every other page gets a light lakefront strip. */
+export function Footer() {
+  const home = usePathname() === "/";
+  const soft = home ? "text-[#C3CFE6]" : "text-[#4F5B70]";
+  const line = home ? "border-white/20" : "border-[#0C1B33]/15";
+  const linkClass = `transition-colors ${soft} ${home ? "hover:text-white" : "hover:text-[#2563EB]"}`;
   return (
-    <div className={`h-full ${today ? "bg-[#0C1B33] text-white" : "bg-[#FAF9F6] text-[#0C1B33]"}`}>
-      <div className="facade-footer-pic">
-        {/* Decorative strips, already compressed; next/image adds nothing here. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={today ? "/facade/lakefront-today.webp" : "/facade/lakefront-1909.webp"}
-          alt={today ? "" : "1909 plan drawing of the Chicago lakefront, in blue ink"}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div className="mx-auto max-w-[1168px] pb-24 pl-6 pr-12 pt-7 md:pr-6">
+    <footer className={home ? "overflow-hidden bg-[#0C1B33] text-white" : "border-t border-[#0C1B33]/15 bg-[#FAF9F6] text-[#0C1B33]"}>
+      {home ? (
+        <>
+          <DomeDrawing tone="navy" />
+          <p className="px-6 pt-4 text-center text-[13px] text-[#93A3C1]">
+            Civic center proposed in the 1909 Plan of Chicago, never built
+          </p>
+        </>
+      ) : (
+        <div className="facade-footer-pic">
+          {/* Decorative strip, already compressed; next/image adds nothing here. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/facade/lakefront-1909.webp"
+            alt="1909 plan drawing of the Chicago lakefront, in blue ink"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )}
+      <div className="mx-auto max-w-[1168px] px-6 pb-24 pt-7">
         <div className="grid grid-cols-1 gap-7 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
           <div>
             <div className="flex items-center gap-3 font-editorial text-xl">
@@ -72,7 +81,7 @@ function FooterPanel({ era }: { era: "past" | "today" }) {
           </div>
         </div>
         <div className={`mt-9 grid gap-1.5 border-t pt-6 text-[13px] ${line} ${soft}`}>
-          <p className={`text-[15px] ${today ? "text-white" : "text-[#0C1B33]"}`}>
+          <p className={`text-[15px] ${home ? "text-white" : "text-[#0C1B33]"}`}>
             Built by Billy Ndizeye, in collaboration with the Southeast Chicago Chamber of Commerce
           </p>
           <p>
@@ -93,19 +102,6 @@ function FooterPanel({ era }: { era: "past" | "today" }) {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-export function Footer() {
-  const pathname = usePathname();
-  return (
-    <footer className="border-t border-[#0C1B33]/15">
-      {pathname === "/" ? (
-        <LakefrontSlider past={<FooterPanel era="past" />} today={<FooterPanel era="today" />} />
-      ) : (
-        <FooterPanel era="past" />
-      )}
     </footer>
   );
 }

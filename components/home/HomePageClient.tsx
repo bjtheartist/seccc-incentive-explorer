@@ -1,7 +1,6 @@
 "use client";
 
 import { AddressSearch } from "@/components/lookup/AddressSearch";
-import { DomeDrawing } from "@/components/brand/DomeDrawing";
 import { HowItWorksVideo } from "@/components/home/HowItWorksVideo";
 import { trackEvent } from "@/lib/analytics-events";
 import { motion } from "framer-motion";
@@ -477,10 +476,7 @@ export function HomePageClient({
         <div className="mx-auto max-w-[1120px] px-6">
           <SectionMark n="02" label="Coverage" dark />
         </div>
-        <div className="pt-2">
-          <DomeDrawing tone="navy" />
-        </div>
-        <div className="mx-auto max-w-[1120px] px-6">
+        <div className="mx-auto mt-10 max-w-[1120px] px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#42537a] border border-[#8796b8]">
             {[
               [String(stats.programs), "Incentive programs", "/programs"],
@@ -504,9 +500,6 @@ export function HomePageClient({
           </div>
           <p className={`${EYEBROW} mt-7 text-center text-[#DCE6FB]`}>
             Four levels of government · one front door
-          </p>
-          <p className="mt-2 text-center text-[13px] text-[#93A3C1]">
-            Civic center proposed in the 1909 Plan of Chicago, never built
           </p>
         </div>
       </section>
