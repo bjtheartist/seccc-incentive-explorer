@@ -34,7 +34,7 @@ function FooterPanel({ era }: { era: "past" | "today" }) {
           decoding="async"
         />
       </div>
-      <div className="mx-auto max-w-[1168px] px-6 pb-24 pt-7">
+      <div className="mx-auto max-w-[1168px] pb-24 pl-6 pr-12 pt-7 md:pr-6">
         <div className="grid grid-cols-1 gap-7 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
           <div>
             <div className="flex items-center gap-3 font-editorial text-xl">

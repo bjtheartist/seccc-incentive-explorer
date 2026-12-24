@@ -57,6 +57,15 @@ describe("ProgramsCatalog — status-aware public rendering", () => {
     );
   });
 
+  it("lists every program in the directory, whatever its level", () => {
+    const html = renderCatalog("2026-08-13T12:00:00.000Z");
+    // The cheat sheet repeats some names, so count the expandable directory rows.
+    const rows = new Set(
+      [...html.matchAll(/aria-controls="program-([^"]+)"/g)].map((match) => match[1]),
+    );
+    expect([...rows].sort()).toEqual(getAllPrograms().map((p) => p.id).sort());
+  });
+
   it("shows a status label next to a lapsed program's name in the printable matrix", () => {
     const html = renderCatalog("2026-08-13T12:00:00.000Z");
     const lapsed = program("catalystGrant");

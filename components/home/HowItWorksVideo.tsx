@@ -56,7 +56,7 @@ export function HowItWorksVideo() {
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause video" : "Play video"}
-        className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center bg-[#0C1B33]/85 text-white transition-colors hover:bg-[#2563EB]"
+        className="absolute bottom-3 left-3 grid h-11 w-11 place-items-center bg-[#0C1B33]/85 text-white transition-colors hover:bg-[#2563EB]"
       >
         {playing ? (
           <Pause className="h-4 w-4" aria-hidden="true" />

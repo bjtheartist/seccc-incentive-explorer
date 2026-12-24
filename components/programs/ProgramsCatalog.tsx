@@ -40,7 +40,16 @@ import { useLiveNow } from "@/components/programs/useLiveNow";
 // bundle. See docs/eligibility-claims-acceptance.md's S1 resolution note.
 import programsPublicData from "@/public/data/programs-public.json";
 
-const LEVELS = ["All", "Federal", "State", "County", "City", "Utility"] as const;
+// The list is grouped by these, so a level missing here would hide its programs.
+const LEVELS: readonly string[] = [
+  "All",
+  "Federal",
+  "State",
+  "County",
+  "City",
+  "Utility",
+  "Nonprofit / CDFI",
+];
 const INITIAL_PROGRAMS = programsPublicData.programs as unknown as PublicProgramView[];
 
 const OPEN_INTAKE_STATES = new Set(["open", "rolling"]);
