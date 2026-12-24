@@ -74,8 +74,13 @@ import {
 } from "@/components/report/PreparationCostBadge";
 import { REPORT_PARTS } from "@/components/report/PersonaReportChrome";
 import { PersonaChips } from "@/components/report/PersonaChips";
-import { applyPersonaLens, guidepostPartForSection, type GuidepostPart } from "@/lib/report-personas";
+import { applyPersonaLens, guidepostPartForSection, visiblePersonaProgramItems, type GuidepostPart } from "@/lib/report-personas";
+import { startHereActionsInOrder } from "@/lib/start-here";
 import { ContactSheet } from "@/components/report/ContactSheet";
+import { DocumentsToGather } from "@/components/report/DocumentsToGather";
+import { SiteStandingFacts } from "@/components/report/SiteStandingFacts";
+import { buildContactSheetRows } from "@/lib/report-contact-sheet";
+import { buildProgramLinkedDocumentsToGather } from "@/lib/report-documents-to-gather";
 import { ContactSheetPointerRow } from "@/components/report/ContactSheetPointerRow";
 import { ProgramCardExtras } from "@/components/report/ProgramCardExtras";
 import { ProgramRoutingCard, ProgramRoutingViewNote } from "@/components/report/ProgramRoutingCard";
@@ -89,7 +94,9 @@ import {
   isRealPersona,
   PersonaAlsoAtAddress,
   PersonaGoalProgram,
-  PersonaExecutiveSummary,
+  PersonaDisclosure,
+  PersonaProgramNames,
+  PersonaSummaryNumbers,
   PersonaGuidepostBand,
   PersonaReportFooter,
   PersonaReportHeader,
@@ -97,8 +104,6 @@ import {
 import {
   PersonaNeighborhoodSupplement,
   PersonaProgramSupplements,
-  personaContactSectionNumber,
-  personaProgramSupplementCount,
 } from "@/components/report/PersonaSectionSupplements";
 import { BriefStageAsk } from "@/components/report/BriefStageAsk";
 import { BriefPage } from "@/components/report/BriefPage";
@@ -457,12 +462,29 @@ export function ReportDisplay({
   );
   const boardPersona = showPersonaLens && isRealPersona(persona) ? persona : null;
   const showPersonaView = boardPersona !== null;
+  // The band leads with the first step this reader's board can back up: one
+  // about a program the lens filtered out would contradict the list below it.
+  const bandReport = useMemo(() => {
+    if (!boardPersona || boardPersona === "looking" || !lensed.startHere) return null;
+    const visible = new Set(visiblePersonaProgramItems(lensed).map((item) => item.programId));
+    const primary = startHereActionsInOrder(lensed.startHere).find(
+      (action) => !action.programId || visible.has(action.programId),
+    );
+    return primary ? { ...lensed, startHere: { ...lensed.startHere, primary } } : null;
+  }, [boardPersona, lensed]);
+  const showStartHereBand = bandReport !== null;
+  const showsDocuments =
+    boardPersona !== null &&
+    boardPersona !== "looking" &&
+    boardPersona !== "developer" &&
+    buildProgramLinkedDocumentsToGather(lensed).length > 0;
+  const startHereHelper = useMemo(() => {
+    const row = buildContactSheetRows(lensed, persona).find((entry) => entry.kind === "organization" && entry.phone);
+    return row?.phone ? { name: row.name, phone: row.phone } : undefined;
+  }, [lensed, persona]);
   // Tracks the last guidepost PART band emitted by the section-render loop
   // below — see the live fork (app/report/page.tsx) for the full rationale.
   let guidepostBandTracker: GuidepostPart | null = boardPersona === "looking" ? 1 : null;
-  // Running count of NUMBERED sections/mounts the persona board has actually
-  // rendered — see the live fork (app/report/page.tsx) for the full rationale.
-  let personaSectionCounter = boardPersona === "looking" ? 1 : 0;
 
   // ── TOC ──
   // Gate finding 19: id-first (see app/report/page.tsx's fuller rationale)
@@ -480,23 +502,25 @@ export function ReportDisplay({
    *  `lensed.sections`). Identical to sectionToAnchor since gate finding
    *  19 (both are id-first); kept as a separate name for readability. */
   const sectionStateKey = (section: ReportSection) => sectionToAnchor(section);
-  const personaProgramsAnchor =
-    lensed.sections?.find(
-      (section) => !section.collapsedByPersona && section.guidepostBucket === "programs",
-    )
-      ? sectionToAnchor(
-          lensed.sections.find(
-            (section) => !section.collapsedByPersona && section.guidepostBucket === "programs",
-          )!,
-        )
-      : "";
 
   // Guidepost band (spec v2 visual law) — see the live fork
   // (app/report/page.tsx) for the full rationale.
-  // Filled as bands render, so the rail only links to parts that exist.
+  // Mirrors the bands the section loop below renders, so the section links
+  // (drawn first, in the rail) only point at parts that exist.
   const shownGuidepostParts = new Set<GuidepostPart>();
+  if (boardPersona) {
+    shownGuidepostParts.add(3);
+    if (boardPersona === "looking") {
+      shownGuidepostParts.add(1);
+      shownGuidepostParts.add(2);
+    }
+    for (const section of lensed.sections ?? []) {
+      if (section.collapsedByPersona || isSupportOrganizationSectionTitle(section.title)) continue;
+      const part = guidepostPartForSection(section, persona);
+      if (part !== null) shownGuidepostParts.add(part);
+    }
+  }
   const renderGuidepostBand = (part: GuidepostPart) => {
-    shownGuidepostParts.add(part);
     return <PersonaGuidepostBand key={`guidepost-part-${part}`} part={part} />;
   };
 
@@ -915,10 +939,10 @@ export function ReportDisplay({
   return (
     <motion.div {...fadeIn}>
       {/* ── Outer wrapper: off-white background ── */}
-      <div className={`report-document ${compact ? "bg-transparent py-0 px-0" : "bg-[#EDF0F4] py-4 sm:py-10 px-2 sm:px-6"} print:bg-white print:p-0`}>
+      <div className={`report-document ${compact ? "bg-transparent py-0 px-0" : "bg-[#EDF0F4] py-4 px-0 min-[721px]:py-10 min-[721px]:px-6"} print:bg-white print:p-0`}>
         <div className={compact ? "" : "mx-auto flex max-w-[850px] flex-col gap-4 lg:grid lg:max-w-[1172px] lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-9 print:block print:max-w-none"}>
         {/* ── Action rail (outside the document). First in reading order, right column on desktop. ── */}
-        <div className={`report-actions min-w-0 print:hidden lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1 ${compact ? "hidden" : ""}`}>
+        <div className={`report-actions min-w-0 px-4 print:hidden min-[721px]:px-0 lg:sticky lg:top-[92px] lg:col-start-2 lg:row-start-1 ${compact ? "hidden" : ""}`}>
           <div className="facade-rail">
             <ReportActionButtons
               report={report}
@@ -954,11 +978,9 @@ export function ReportDisplay({
                 </>
               )}
               afterEmail={<VacancySpreadsheetCsvCtaButton vacancy={vacancy} />}
-            />
-            {/* The Brief (gate finding 8, spec v2 item 5): a one-page,
-                forwardable summary — only offered on a real persona lens.
-                Matches app/report/page.tsx's own button exactly. */}
-            {showPersonaLens && persona !== DEFAULT_PERSONA && reportWizardState && (
+              // The Brief: a one-page, forwardable summary, on a real persona lens only.
+              afterShare={
+                showPersonaLens && persona !== DEFAULT_PERSONA && reportWizardState && (
               <button
                 onClick={() => setBriefState((prev) => ({ ...prev, askOpen: true }))}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
@@ -966,7 +988,9 @@ export function ReportDisplay({
                 <FileText className="w-3.5 h-3.5" />
                 Build My Brief
               </button>
-            )}
+            )
+              }
+            />
             {!compact && onCompare && !compareMode && (
               <button
                 onClick={onCompare}
@@ -991,10 +1015,15 @@ export function ReportDisplay({
 
           {shownGuidepostParts.size > 0 && (
             <nav aria-label="Report sections" className="mt-5 hidden border-t border-[#0C1B33]/15 lg:block">
-              {REPORT_PARTS.filter(({ part }) => shownGuidepostParts.has(part)).map(({ part, label }) => (
+              {[
+                ...(showStartHereBand ? [{ href: "#start-here", label: "Start here" }] : []),
+                ...REPORT_PARTS.filter(({ part }) => part < 3 && shownGuidepostParts.has(part)).map(({ part, label }) => ({ href: `#report-part-${part}`, label })),
+                ...(showsDocuments ? [{ href: "#document-readiness", label: "Document readiness" }] : []),
+                ...REPORT_PARTS.filter(({ part }) => part === 3 && shownGuidepostParts.has(part)).map(({ part, label }) => ({ href: `#report-part-${part}`, label })),
+              ].map(({ href, label }) => (
                 <a
-                  key={part}
-                  href={`#report-part-${part}`}
+                  key={href}
+                  href={href}
                   className="block border-b border-[#0C1B33]/15 py-2.5 text-[15px] text-[#0C1B33] transition-colors hover:text-[#2563EB]"
                 >
                   {label}
@@ -1106,6 +1135,13 @@ export function ReportDisplay({
             )}
             <div className="w-10 h-[3px] bg-white/30" />
           </div>
+          )}
+
+          {boardPersona && (
+            <PersonaSummaryNumbers report={boardPersona === "looking" ? report : lensed} compact={compact} />
+          )}
+          {bandReport && (
+            <StartHereCard report={bandReport} source={analyticsSource} band supportContact={startHereHelper} />
           )}
 
           <DrawnAreaScopeUnavailableBanner scope={vacancySpreadsheetScope} />
@@ -1347,16 +1383,9 @@ export function ReportDisplay({
           )}
 
           {/* ── Report Body ── */}
-          <div className={`report-body ${compact ? "px-4 py-8" : "px-5 sm:px-11 py-14"}`}>
-            {showPersonaView && boardPersona && (
-              <>
-                {boardPersona === "looking" && renderGuidepostBand(1)}
-                <PersonaExecutiveSummary
-                  report={boardPersona === "looking" ? report : lensed}
-                  programsAnchor={personaProgramsAnchor}
-                  sectionNumber={boardPersona === "looking" ? "01" : undefined}
-                />
-              </>
+          <div className={`report-body ${compact ? "px-4 py-8" : showPersonaView ? "px-5 pb-11 sm:px-11" : "px-5 sm:px-11 py-14"}`}>
+            {boardPersona === "looking" && (
+              renderGuidepostBand(1)
             )}
             {/* ── Start Here (Phase B of the startHere consolidation): the
                 canonical one-action card, first content block in the body.
@@ -1453,9 +1482,7 @@ export function ReportDisplay({
                 }
                 if (showPersonaView && section.collapsedByPersona) return [];
 
-                const sectionNumber = showPersonaView
-                  ? String(++personaSectionCounter).padStart(2, "0")
-                  : String(sectionIdx + sectionOffset + 1).padStart(2, "0");
+                const sectionNumber = String(sectionIdx + sectionOffset + 1).padStart(2, "0");
                 const sectionKey = sectionStateKey(section);
                 const guidepostPart = showPersonaView
                   ? guidepostPartForSection(section, persona)
@@ -1499,16 +1526,21 @@ export function ReportDisplay({
                 // one thing that genuinely differs between the surfaces —
                 // whether the head is an interactive control — is the only
                 // thing that is written twice.
-                const sectionHeading = (
+                const sectionHeading = showPersonaView ? (
+                  <h3 className="font-editorial text-[22px] leading-tight text-[#0C1B33]">{section.title}</h3>
+                ) : (
                   <>
-                    <span className={showPersonaView ? "font-mono-bureau text-[12px] text-[#2563EB]" : "font-editorial text-[28px] sm:text-[40px] leading-none text-[#0C1B33]/8"}>
+                    <span className="font-editorial text-[28px] sm:text-[40px] leading-none text-[#0C1B33]/8">
                       {sectionNumber}
                     </span>
-                    <h2 className={showPersonaView ? "font-editorial text-[22px] leading-snug text-[#0C1B33]" : "font-editorial text-[26px] leading-tight text-[#0C1B33] sm:text-[32px]"}>
+                    <h2 className="font-editorial text-[26px] leading-tight text-[#0C1B33] sm:text-[32px]">
                       {section.title}
                     </h2>
                   </>
                 );
+                // The part heading right above already names these.
+                const hidePersonaHeading =
+                  showPersonaView && (isPersonaProgramSection || section.guidepostBucket === "siteFacts");
 
                 const sectionElement = (
                   <div
@@ -1517,17 +1549,18 @@ export function ReportDisplay({
                     data-persona-section-open={showPersonaView ? sectionOpen : undefined}
                     className={`report-section ${
                       showPersonaView
-                        ? "mb-0 border-b border-[#D8DDE6] py-4"
+                        ? hidePersonaHeading ? "" : "pb-2 pt-6"
                         : sectionOpen
                           ? "mb-14"
                           : "report-section-collapsed mb-6"
                     }`}
                   >
-                    {progressiveDisclosure ? (
+                    {hidePersonaHeading ? null : showPersonaView ? (
+                      <div className="mb-3">{sectionHeading}</div>
+                    ) : progressiveDisclosure ? (
                       <button
                         type="button"
                         onClick={() => {
-                          if (showPersonaView) return;
                           setExpandedSections((prev) => ({
                             ...prev,
                             [sectionKey]: !sectionOpen,
@@ -1544,21 +1577,21 @@ export function ReportDisplay({
                           });
                         }}
                         aria-expanded={sectionOpen}
-                        className={`section-head group mb-4 flex w-full items-baseline text-left ${showPersonaView ? "gap-2.5 cursor-default" : "gap-4 cursor-pointer print:cursor-auto"}`}
+                        className="section-head group mb-4 flex w-full items-baseline gap-4 text-left cursor-pointer print:cursor-auto"
                       >
                         {sectionHeading}
-                        {!showPersonaView && <span className="ml-auto font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] group-hover:text-[#2563EB] transition-colors print:hidden">
+                        <span className="ml-auto font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] group-hover:text-[#2563EB] transition-colors print:hidden">
                           {sectionOpen
                             ? "Collapse"
                             : `Expand${section.items?.length ? ` · ${section.items.length}` : ""}`}
-                        </span>}
+                        </span>
                       </button>
                     ) : (
                       <>
-                        <div className={`flex items-baseline mb-4 ${showPersonaView ? "gap-2.5" : "gap-4"}`}>
+                        <div className="mb-4 flex items-baseline gap-4">
                           {sectionHeading}
                         </div>
-                        {!showPersonaView && <hr className="border-[#0C1B33]/8 mb-5" />}
+                        <hr className="border-[#0C1B33]/8 mb-5" />
                       </>
                     )}
 	                    {!showPersonaView && section.description && (
@@ -1570,7 +1603,7 @@ export function ReportDisplay({
                       isPersonaProgramSection &&
                       visibleSectionItems(section).length === 0 &&
                       section.description && (
-                        <p className="mb-4 max-w-prose text-[15px] leading-relaxed text-[#4F5B70]">
+                        <p className="mb-4 mt-4 max-w-prose text-[15px] leading-relaxed text-[#4F5B70]">
                           {section.description}
                         </p>
                       )}
@@ -1738,7 +1771,10 @@ export function ReportDisplay({
                     {isRoutingProgramSection && visibleSectionItems(section).length > 0 && (
                       <ProgramRoutingViewNote />
                     )}
-                    {visibleSectionItems(section).length > 0 && (
+                    {showPersonaView && section.guidepostBucket === "siteFacts" && (
+                      <SiteStandingFacts report={report} title={section.title} items={visibleSectionItems(section)} />
+                    )}
+                    {visibleSectionItems(section).length > 0 && !(showPersonaView && section.guidepostBucket === "siteFacts") && (
                       <div className={isPersonaFactSection ? "grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3" : "space-y-0 divide-y divide-[#0C1B33]/5"}>
                         {visibleSectionItems(section).map((item, itemIdx) => {
                           const reportItem = item as ReportNavigationItem;
@@ -1755,10 +1791,8 @@ export function ReportDisplay({
                           // card. `programId` is set on every ReportItem
                           // programReportItem() builds, regardless of section.
                           const isProgramCardItem = Boolean(item.programId);
-                          const isPersonaProgramSibling =
-                            isPersonaProgramSection && itemIdx > 0;
-                          if (isPersonaProgramSibling && item.programId && !isRoutingProgramSection) {
-                            return <PersonaGoalProgram key={item.programId} item={item} />;
+                          if (isPersonaProgramSection && item.programId && !isRoutingProgramSection) {
+                            return <PersonaGoalProgram key={item.programId} item={item} defaultOpen={itemIdx === 0} />;
                           }
                           // review7 S20 (MEDIUM): the itemProgram/programById
                           // fallback removed — see ReportNavigationLinks.tsx's
@@ -1917,6 +1951,7 @@ export function ReportDisplay({
                     {isPersonaProgramSection && personaAlsoSection && (
                       <PersonaAlsoAtAddress items={personaAlsoSection.items} />
                     )}
+                    {isPersonaProgramSection && <PersonaDisclosure />}
                     {sectionMatchesIdOrTitle(section, SECTION_IDS.zoningUseStartingPoint, "Zoning & Use Starting Point") && report.metadata?.zoneClass && (
                       <>
                         {/* Owner ruling A2: every view — the kitchen sink AND
@@ -1964,17 +1999,9 @@ export function ReportDisplay({
                           report={report}
                           lensedReport={lensed}
                           persona={boardPersona}
-                          firstSectionNumber={personaSectionCounter + 1}
                         />
                       )
                     : null;
-                if (isPersonaProgramSection && boardPersona) {
-                  personaSectionCounter += personaProgramSupplementCount(
-                    report,
-                    lensed,
-                    boardPersona,
-                  );
-                }
                 return [band, sectionElement, whoToCall, supplements].filter(Boolean);
               });
             })()}
@@ -1982,25 +2009,23 @@ export function ReportDisplay({
             {boardPersona === "looking" && (
               <>
                 {renderGuidepostBand(2)}
-                <WhatsNotablePanel report={report} sectionNumber="03" />
+                <PersonaProgramNames report={report} />
+                <PersonaDisclosure />
+                <WhatsNotablePanel report={report} />
                 {renderGuidepostBand(3)}
                 <ExploreByInterestPanel
                   report={report}
                   onSelectPersona={handlePersonaSelect}
-                  sectionNumber="04"
-                  fullPictureSectionNumber="05"
                 />
               </>
             )}
 
             {boardPersona && boardPersona !== "looking" && (
               <>
+                {!shownGuidepostParts.has(2) && <PersonaDisclosure />}
+                {showsDocuments && <DocumentsToGather report={lensed} />}
                 {renderGuidepostBand(3)}
-                <ContactSheet
-                  report={lensed}
-                  persona={boardPersona}
-                  sectionNumber={personaContactSectionNumber(personaSectionCounter)}
-                />
+                <ContactSheet report={lensed} persona={boardPersona} />
               </>
             )}
 

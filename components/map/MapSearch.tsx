@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import { Search, X, MapPin } from "lucide-react";
+import { X, MapPin } from "lucide-react";
 
 interface SearchResult {
   lat: number;
@@ -146,10 +146,8 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
           onKeyDown={handleKeyDown}
           onFocus={() => results.length > 0 && setOpen(true)}
           placeholder="Enter an address to explore incentives…"
-          className="w-full h-12 bg-white border border-[#0C1B33]/20 text-[#0C1B33] text-base pl-11 pr-10 shadow-lg md:shadow-none placeholder:text-[#677287] focus:outline-none focus:ring-[3px] focus:ring-[#8FB2F5] focus:border-[#2563EB] transition-shadow"
+          className="w-full h-12 bg-white border border-[#0C1B33]/20 text-[#0C1B33] text-base pl-4 pr-[132px] shadow-lg md:shadow-none placeholder:text-[#677287] focus:outline-none focus:ring-[3px] focus:ring-[#8FB2F5] focus:border-[#2563EB] transition-shadow"
         />
-        <Search className="absolute left-4 top-4 w-4 h-4 text-[#4F5B70]" />
-
         {query && (
           <button
             type="button"
@@ -160,14 +158,26 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
               setResults([]);
               setOpen(false);
             }}
-            className="absolute right-0 top-0 grid h-12 w-11 place-items-center text-[#4F5B70] hover:text-[#0C1B33]"
+            className="absolute right-[84px] top-0 grid h-12 w-11 place-items-center text-[#4F5B70] hover:text-[#0C1B33]"
           >
             <X className="w-4 h-4" />
           </button>
         )}
 
+        <button
+          type="button"
+          onClick={() => {
+            if (results.length > 0) handleSelect(results[0]);
+            else if (query.trim()) void doSearch(query);
+            else inputRef.current?.focus();
+          }}
+          className="absolute right-0 top-0 h-12 w-[84px] bg-[#2563EB] font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#1d4ed8]"
+        >
+          Search
+        </button>
+
         {loading && (
-          <div className="absolute right-11 top-[22px] flex gap-0.5">
+          <div className="absolute right-[126px] top-[22px] flex gap-0.5">
             {[0, 1, 2].map((i) => (
               <span
                 key={i}

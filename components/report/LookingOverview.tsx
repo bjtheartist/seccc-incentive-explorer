@@ -81,10 +81,8 @@ export function LocationSnapshotPanel({ report: lensed }: { report: GeneratedRep
 /** PART 02 — "What's notable": up to 3 real highlighted facts. */
 export function WhatsNotablePanel({
   report: lensed,
-  sectionNumber,
 }: {
   report: GeneratedReport;
-  sectionNumber?: string;
 }) {
   // The looking board may draw notable facts from the canonical report, but
   // it must obey the same three-program summary boundary as the rest of the
@@ -117,25 +115,17 @@ export function WhatsNotablePanel({
       ))}
     </div>
   );
-  return sectionNumber ? (
-    <PersonaReportSection number={sectionNumber} title="What’s notable">
-      {content}
-    </PersonaReportSection>
-  ) : content;
+  return <PersonaReportSection title="What’s notable">{content}</PersonaReportSection>;
 }
 
 /** PART 03 — "Explore by interest" + the full-picture line. */
 export function ExploreByInterestPanel({
   report,
   onSelectPersona,
-  sectionNumber,
-  fullPictureSectionNumber,
 }: {
   report: GeneratedReport;
   /** Same handler the PersonaChips row uses — an in-page lens change. */
   onSelectPersona: (next: PersonaId) => void;
-  sectionNumber?: string;
-  fullPictureSectionNumber?: string;
 }) {
   const interests = (
     <div data-testid="explore-by-interest" className="mt-3">
@@ -164,15 +154,12 @@ export function ExploreByInterestPanel({
         Every program, zone, and detail at this address
       </button>
   );
-  if (!sectionNumber || !fullPictureSectionNumber) {
-    return <div className="space-y-4">{interests}{fullPicture}</div>;
-  }
   return (
     <>
-      <PersonaReportSection number={sectionNumber} title="Explore by interest">
+      <PersonaReportSection title="Explore by interest">
         {interests}
       </PersonaReportSection>
-      <PersonaReportSection number={fullPictureSectionNumber} title="The full picture">
+      <PersonaReportSection title="The full picture">
         {fullPicture}
       </PersonaReportSection>
     </>

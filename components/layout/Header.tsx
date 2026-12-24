@@ -125,7 +125,7 @@ function DesktopNavGroup({
   };
 
   const tone = active
-    ? "text-[#2563EB] ring-2 ring-[#2563EB]/30 ring-offset-1"
+    ? "text-[#2563EB]"
     : open
       ? "text-[#4F5B70]"
       : "text-[#4F5B70] hover:text-[#2563EB]";
@@ -351,16 +351,16 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#0C1B33]/10 bg-white/95 backdrop-blur-md">
-      <div className="container mx-auto px-6 h-14 flex items-center justify-between">
+      <div className="mx-auto flex h-[68px] max-w-[1280px] px-6 items-center justify-between">
         <Link href="/" prefetch={pathname === "/map" ? false : null} aria-label="Chicago Incentive Explorer home" className="flex items-center gap-3 group">
           <BrandMark />
-          <span className="font-editorial text-[17px] leading-tight text-[#0C1B33] transition-colors group-hover:text-[#2563EB] sm:text-lg md:hidden lg:inline lg:text-xl">
+          <span className="font-editorial text-[17px] leading-tight text-[#0C1B33] transition-colors group-hover:text-[#2563EB] sm:text-xl md:hidden lg:inline">
             Chicago Incentive Explorer
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav ref={navRef} aria-label="Primary" className="hidden md:flex items-center gap-1">
+        <nav ref={navRef} aria-label="Primary" className="hidden md:flex items-center">
           {NAV_GROUPS.map((group) => (
             <DesktopNavGroup
               key={group.id}
@@ -394,7 +394,7 @@ export function Header() {
               href="/workspace"
               className={`px-3.5 py-2 text-[14px] font-medium transition-colors ${
                 matchesHref(pathname, "/workspace")
-                  ? "text-[#2563EB] ring-2 ring-[#2563EB]/30 ring-offset-1"
+                  ? "text-[#2563EB]"
                   : "text-[#4F5B70] hover:text-[#2563EB]"
               }`}
             >
@@ -420,9 +420,8 @@ export function Header() {
             // sheet, and a tour stop pointing at a zero-box element is worse
             // than a skipped one.
             data-tour="nav-report"
-            className={`ml-2 px-4 py-2.5 font-mono-bureau text-[12px] tracking-[0.09em] uppercase transition-colors bg-[#2563EB] text-white hover:bg-[#1d4ed8] ${
-              primaryActive ? "ring-2 ring-[#2563EB]/30 ring-offset-1" : ""
-            }`}
+            aria-current={primaryActive ? "page" : undefined}
+            className="ml-3.5 inline-flex min-h-[42px] items-center bg-[#2563EB] px-5 font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#1d4ed8]"
           >
             {PRIMARY_ITEM.label}
           </Link>

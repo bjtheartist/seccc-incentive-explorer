@@ -4,7 +4,6 @@ import { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ExternalLink,
-  ChevronDown,
   AlertTriangle,
   ArrowRight,
   Printer,
@@ -206,7 +205,7 @@ function ProgramsContent({ initialNowIso }: { initialNowIso: string }) {
         </div>
       </div>
 
-      <div className="border-b border-[#0C1B33] bg-[#FAF9F6] md:sticky md:top-14 md:z-20">
+      <div className="border-b border-[#0C1B33] bg-[#FAF9F6] md:sticky md:top-[68px] md:z-20">
         <div className="mx-auto flex max-w-[1168px] flex-wrap items-center gap-x-[22px] gap-y-2.5 px-6 pt-3.5">
           <input
             type="search"
@@ -241,9 +240,9 @@ function ProgramsContent({ initialNowIso }: { initialNowIso: string }) {
           <button
             type="button"
             onClick={printCheatSheet}
-            className="inline-flex min-h-11 items-center gap-2 border border-[#0C1B33]/30 px-4 font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-[#0C1B33] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+            className="inline-flex min-h-11 items-center border border-[#0C1B33]/30 bg-white px-4 text-[15px] text-[#0C1B33] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
           >
-            <Printer className="h-4 w-4" aria-hidden="true" /> Print / Save as PDF
+            Print / Save as PDF
           </button>
           <div className="flex w-full gap-1 overflow-x-auto" role="group" aria-label="Filter by level">
             {LEVELS.map((level) => {
@@ -282,7 +281,7 @@ function ProgramsContent({ initialNowIso }: { initialNowIso: string }) {
               className="grid gap-2.5 pt-11 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8"
             >
               <div>
-                <h2 className="font-editorial text-[32px] leading-tight text-[#0C1B33] lg:sticky lg:top-[212px]">
+                <h2 className="font-editorial text-[32px] leading-tight text-[#0C1B33] lg:sticky lg:top-[224px]">
                   {level}
                   <span className="ml-2 text-lg text-[#4F5B70]">{atLevel.length}</span>
                 </h2>
@@ -382,6 +381,10 @@ const DEFINITION_HEADING =
 function ProgramRow({ program }: { program: PublicProgramView }) {
   const [expanded, setExpanded] = useState(false);
   const status = statusLabel(program);
+  // An open program leads with what it offers. Every other intake state keeps
+  // its binding qualifier, so a past round never reads as current money.
+  const rowBenefit =
+    (OPEN_INTAKE_STATES.has(program.intake.status) && program.benefit.summary) || program.benefit.qualifier;
   const panelId = `program-${program.id}`;
   const criteriaFrame = program.links.administeringAgency
     ? `Published criteria — confirm with ${program.links.administeringAgency}`
@@ -393,7 +396,7 @@ function ProgramRow({ program }: { program: PublicProgramView }) {
         type="button"
         aria-expanded={expanded}
         aria-controls={panelId}
-        className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3.5 gap-y-1 py-[17px] text-left md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_104px_18px] md:gap-x-6"
+        className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3.5 gap-y-1 py-[17px] text-left md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_92px_18px] md:gap-x-6"
         onClick={() => setExpanded(!expanded)}
       >
         <span className="font-editorial text-[19px] leading-snug text-[#0C1B33] transition-colors group-hover:text-[#2563EB]">
@@ -401,12 +404,14 @@ function ProgramRow({ program }: { program: PublicProgramView }) {
         </span>
         <span className={`facade-status md:order-3 ${status.tone}`}>{status.text}</span>
         <span className="col-span-2 text-[15px] leading-relaxed text-[#4F5B70] md:order-2 md:col-span-1">
-          {program.benefit.qualifier}
+          {rowBenefit}
         </span>
-        <ChevronDown
+        <span
           aria-hidden="true"
-          className={`order-4 hidden h-4 w-4 self-center text-[#4F5B70] transition-transform md:block ${expanded ? "rotate-180" : ""}`}
-        />
+          className={`order-4 hidden text-[#4F5B70] transition-[transform,color] group-hover:text-[#2563EB] md:block ${expanded ? "rotate-90" : ""}`}
+        >
+          →
+        </span>
       </button>
 
       {expanded && (

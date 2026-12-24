@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
 import { findBusinessByAddress, findBusinessByName } from "@/lib/business-lookup";
 import type { Business } from "@/lib/types";
 import { cachedFetch } from "@/lib/fetch-cache";
@@ -230,12 +229,11 @@ export function AddressSearch({
   );
 
   return (
-    <div className="w-full max-w-[680px] mx-auto">
+    <div className="w-full max-w-[700px] mx-auto">
       {/* Search Form */}
       <div className="relative">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-white border border-[#0C1B33] p-2 sm:pl-5 text-left shadow-[0_30px_60px_-24px_rgba(12,27,51,0.6)] focus-within:border-[#2563EB] focus-within:ring-[3px] focus-within:ring-[#8FB2F5] transition-shadow">
+        <div className={`flex flex-col sm:flex-row sm:items-center gap-2 bg-white border border-[#0C1B33] p-2 sm:pl-5 text-left ${light ? "" : "shadow-[0_30px_60px_-24px_rgba(12,27,51,0.6)]"} focus-within:border-[#2563EB] focus-within:ring-[3px] focus-within:ring-[#8FB2F5] transition-shadow`}>
           <div className="flex min-w-0 flex-1 items-center gap-3 w-full px-2 sm:px-0">
-            <Search className="w-[18px] h-[18px] text-[#4F5B70] shrink-0" aria-hidden="true" />
             <input
               ref={inputRef}
               type="text"
@@ -259,7 +257,7 @@ export function AddressSearch({
 
         {/* Sample Search Prompts */}
         {!query && !loading && (
-          <div className="flex flex-wrap gap-x-[18px] gap-y-1 mt-4 justify-center text-sm">
+          <div className="flex flex-wrap gap-x-[18px] gap-y-1 mt-4 justify-center text-sm lg:-mx-28">
             <span className={`self-center ${light ? "text-[#4F5B70]" : "text-[#A9B7D1]"}`}>
               Try:
             </span>

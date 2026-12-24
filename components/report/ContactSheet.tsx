@@ -7,93 +7,97 @@
 // structurally-derived why-relevant line. Printable — no interaction
 // required to read it.
 
-import { ExternalLink } from "lucide-react";
 import { trackEvent } from "@/lib/analytics-events";
 import { buildContactSheetRows } from "@/lib/report-contact-sheet";
 import type { GeneratedReport } from "@/lib/report-engine";
 import type { PersonaId } from "@/lib/personas";
-import { PersonaReportSection } from "@/components/report/PersonaReportChrome";
 
 const CONTACT_GROUPS = [
+  { kind: "organization", title: "Community resources" },
   { kind: "financing", title: "Financial resources" },
   { kind: "program", title: "Program resources" },
-  { kind: "organization", title: "Community resources" },
 ] as const;
 
 /** In-page anchor for the Contact Sheet section, so PART 02 can point at it
  *  without adding a second source of truth for where the sheet lives. */
 export const CONTACT_SHEET_ANCHOR = "contact-sheet";
 
+/** Short, readable form of a link: the host, without "www." */
+function linkHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+const CONTACT_LINK = "text-[#2563EB] hover:underline print-url [overflow-wrap:anywhere]";
+
 export function ContactSheet({
   report: lensed,
   persona,
-  sectionNumber = "",
 }: {
   /** The already-lensed report (persona reorder + hard filter applied). */
   report: GeneratedReport;
   persona: PersonaId;
-  sectionNumber?: string;
 }) {
   const rows = buildContactSheetRows(lensed, persona);
 
   return (
-    <PersonaReportSection
-      number={sectionNumber}
-      title="Contact sheet"
-      testId="contact-sheet"
-      id={CONTACT_SHEET_ANCHOR}
-    >
+    <section id={CONTACT_SHEET_ANCHOR} data-testid="contact-sheet" className="scroll-mt-24">
       {rows.length === 0 ? (
-        <p className="text-[15px] leading-relaxed text-[#4F5B70]">
+        <p className="pt-4 text-[15px] leading-relaxed text-[#4F5B70]">
           No direct contact was published in this report. Switch to All for the full public record and source links.
         </p>
       ) : (
-        <div className="space-y-5">
-          {CONTACT_GROUPS.map((group) => {
-            const groupRows = rows.filter((row) => row.kind === group.kind);
-            if (groupRows.length === 0) return null;
-            return (
-              <section key={group.kind} data-testid={`contact-sheet-${group.kind}`}>
-                <h3 className="border-b border-[#0C1B33] pb-1.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33]">
-                  {group.title}
-                </h3>
-                <ul className="divide-y divide-[#0C1B33]/8">
-                  {groupRows.map((row, index) => (
-                    <li key={`${row.kind}-${row.name}-${index}`} className="py-3">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <span className="text-[15px] font-medium text-[#0C1B33]">{row.name}</span>
-                        {row.detail && (
-                          <span className="font-mono-bureau text-[12px] text-[#4F5B70]">{row.detail}</span>
+        CONTACT_GROUPS.map((group) => {
+          const groupRows = rows.filter((row) => row.kind === group.kind);
+          if (groupRows.length === 0) return null;
+          return (
+            <section key={group.kind} data-testid={`contact-sheet-${group.kind}`} className="border-b border-[#0C1B33]/15 pb-2 pt-5 last:border-b-0">
+              <h3 className="text-sm font-semibold text-[#0C1B33]">{group.title}</h3>
+              <ul className="grid gap-x-8 md:grid-cols-3">
+                {groupRows.map((row) => {
+                  const onLink = () =>
+                    trackEvent("support_resource_clicked", {
+                      reportType: lensed.reportType,
+                      source: "contact_sheet",
+                      address: lensed.metadata?.address || null,
+                      metadata: { contactName: row.name, contactKind: row.kind, persona },
+                    });
+                  return (
+                    <li key={`${row.kind}-${row.name}`} className="flex min-w-0 flex-col gap-1.5 py-4">
+                      <span className="font-editorial text-[21px] leading-tight text-[#0C1B33]">{row.name}</span>
+                      <p className="text-sm leading-relaxed text-[#4F5B70]">{row.services ?? row.whyLine}</p>
+                      {!row.phone && !row.services && row.detail && (
+                        <p className="text-sm text-[#4F5B70]">{row.detail}</p>
+                      )}
+                      <div className="mt-auto flex flex-col">
+                        {row.phone && (
+                          <a href={`tel:${row.phone.replace(/[^\d+]/g, "")}`} onClick={onLink} className={`text-xl font-medium ${CONTACT_LINK}`}>
+                            {row.phone}
+                          </a>
+                        )}
+                        {row.url && (
+                          <a
+                            href={row.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={onLink}
+                            className={`${row.phone ? "text-sm" : "text-xl font-medium"} ${CONTACT_LINK}`}
+                          >
+                            {linkHost(row.url)}
+                          </a>
                         )}
                       </div>
-                      <p className="mt-0.5 text-[14px] text-[#4F5B70] leading-relaxed">{row.whyLine}</p>
-                      {row.url && (
-                        <a
-                          href={row.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() =>
-                            trackEvent("support_resource_clicked", {
-                              reportType: lensed.reportType,
-                              source: "contact_sheet",
-                              address: lensed.metadata?.address || null,
-                              metadata: { contactName: row.name, contactKind: row.kind, persona },
-                            })
-                          }
-                          className="mt-1 inline-flex items-center gap-1 text-[13px] text-[#2563EB] hover:underline print-url"
-                        >
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                          {row.url}
-                        </a>
-                      )}
                     </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })
       )}
-    </PersonaReportSection>
+    </section>
   );
 }

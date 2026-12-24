@@ -11,7 +11,6 @@ import {
   ZONE_LEARN_MORE,
   ZONE_META,
   LEVELS,
-  LEVEL_COLORS,
   ZONING_CATEGORIES,
   ZONING_CODE_DESCRIPTIONS,
   VACANT_COLORS,
@@ -333,7 +332,7 @@ export default function MapLegendPanel({
   };
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 md:bottom-auto md:top-14 md:left-3 md:right-auto z-20 md:z-10 bg-white md:w-80 max-h-[60vh] md:max-h-[calc(100vh-280px)] overflow-y-auto rounded-t-xl md:rounded-none shadow-lg md:shadow-[0_20px_50px_-20px_rgba(12,27,51,0.5)]">
+    <div className="absolute bottom-0 left-0 right-0 md:bottom-auto md:top-16 md:left-5 md:right-auto z-20 md:z-10 bg-white md:w-80 max-h-[60vh] md:max-h-[calc(100vh-280px)] overflow-y-auto rounded-t-xl md:rounded-none shadow-lg md:shadow-[0_20px_50px_-20px_rgba(12,27,51,0.5)]">
       {/* Mobile drag handle + close */}
       <div className="md:hidden flex flex-col items-center pt-2 pb-1">
         <div className="w-10 h-1 bg-[#0C1B33]/15 rounded-full mb-2" />
@@ -344,48 +343,6 @@ export default function MapLegendPanel({
           &times;
         </button>
       </div>
-
-      {/* Presets */}
-      <div data-tour="map-presets" className="px-5 pt-2 md:pt-4 pb-3">
-        <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-2">
-          Quick Presets
-        </div>
-        <div className="flex flex-wrap gap-1.5 md:gap-1">
-          {MAP_PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              // data-preset-id + aria-pressed are the chip's identity and
-              // state in the DOM: the map tour reads them to flip one preset
-              // live and hand the original back, and a screen reader gets the
-              // toggle state it was previously only signalled by colour.
-              data-preset-id={preset.id}
-              aria-pressed={activePreset === preset.id}
-              onClick={() => onApplyPreset(preset.id)}
-              className={`px-2.5 py-1.5 md:px-2 md:py-1 font-mono-bureau text-[12px] md:text-[12px] tracking-[0.08em] uppercase border transition-colors ${
-                activePreset === preset.id
-                  ? "bg-[#2563EB] text-white border-[#2563EB]"
-                  : "bg-white text-[#4F5B70] border-[#0C1B33]/12 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
-              }`}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-        {/* Inspect Zoning button */}
-        <button
-          onClick={() => onSetInspectMode((v) => !v)}
-          className={`mt-2 w-full px-2 py-2 md:py-1.5 font-mono-bureau text-[12px] md:text-[12px] tracking-[0.06em] uppercase border transition-colors ${
-            inspectMode
-              ? "bg-[#059669] text-white border-[#059669]"
-              : "bg-white text-[#047857] border-[#059669]/20 hover:border-[#059669]/40 hover:text-[#059669]"
-          }`}
-        >
-          {inspectMode ? "Exit Inspect Zoning" : "Inspect Zoning (tap)"}
-        </button>
-      </div>
-
-      {/* Divider */}
-      <div className="mx-5 h-px bg-[#0C1B33]/8" />
 
       {zoneLoading.length > 0 && (
         <p role="status" className="px-3 py-2 text-xs text-[#4F5B70]">
@@ -406,13 +363,57 @@ export default function MapLegendPanel({
         zoneLayerPresets={zoneLayerPresets}
         activeZonePresetId={activeZonePresetId}
         onApplyZonePreset={handleApplyZonePreset}
+        vacancyActive={activePreset === "vacancy"}
+        onApplyVacancy={() => onApplyPreset("vacancy")}
       />
 
       {/* Divider */}
-      <div className="mx-5 h-px bg-[#0C1B33]/8" />
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
+
+      {/* Presets */}
+      <div data-tour="map-presets" className="px-[22px] py-4">
+        <div className="mb-2 text-sm font-semibold text-[#0C1B33]">
+          Quick Presets
+        </div>
+        <div className="flex flex-wrap gap-1.5 md:gap-1">
+          {MAP_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              // data-preset-id + aria-pressed are the chip's identity and
+              // state in the DOM: the map tour reads them to flip one preset
+              // live and hand the original back, and a screen reader gets the
+              // toggle state it was previously only signalled by colour.
+              data-preset-id={preset.id}
+              aria-pressed={activePreset === preset.id}
+              onClick={() => onApplyPreset(preset.id)}
+              className={`px-2.5 py-1.5 text-[13px] border transition-colors ${
+                activePreset === preset.id
+                  ? "bg-[#2563EB] text-white border-[#2563EB]"
+                  : "bg-white text-[#4F5B70] border-[#0C1B33]/12 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+              }`}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+        {/* Inspect Zoning button */}
+        <button
+          onClick={() => onSetInspectMode((v) => !v)}
+          className={`mt-2 w-full px-2 py-2 text-sm border transition-colors ${
+            inspectMode
+              ? "bg-[#059669] text-white border-[#059669]"
+              : "bg-white text-[#047857] border-[#059669]/20 hover:border-[#059669]/40 hover:text-[#059669]"
+          }`}
+        >
+          {inspectMode ? "Exit Inspect Zoning" : "Inspect Zoning (tap)"}
+        </button>
+      </div>
+
+      {/* Divider */}
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
 
       {/* Vacant Properties */}
-      <div className="px-5 pt-3 pb-2">
+      <div className="px-[22px] pt-3 pb-2">
         <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#DC2626] mb-3">
           Vacant Properties
         </div>
@@ -479,12 +480,12 @@ export default function MapLegendPanel({
       </div>
 
       {/* Divider */}
-      <div className="mx-5 h-px bg-[#0C1B33]/8" />
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
 
       {/* Zoning Districts */}
-      <div className="px-5 pt-3 pb-2">
+      <div className="px-[22px] pt-3 pb-2">
         <div className="flex items-center justify-between mb-3">
-          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#047857]">
+          <div className="text-sm font-semibold text-[#0C1B33]">
             Chicago Zoning Districts
           </div>
           <button
@@ -742,11 +743,11 @@ export default function MapLegendPanel({
       </div>
 
       {/* Divider */}
-      <div className="mx-5 h-px bg-[#0C1B33]/8" />
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
 
       {/* Community Assets */}
-      <div className="px-5 pt-3 pb-2">
-        <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#047857] mb-3">
+      <div className="px-[22px] pt-3 pb-2">
+        <div className="mb-3 text-sm font-semibold text-[#0C1B33]">
           Community Assets
         </div>
         <div className="space-y-1">
@@ -786,11 +787,11 @@ export default function MapLegendPanel({
       </div>
 
       {/* Divider */}
-      <div className="mx-5 h-px bg-[#0C1B33]/8" />
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
 
       {/* Parcels & Property */}
-      <div className="px-5 pt-3 pb-3">
-        <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#7C3AED] mb-3">
+      <div className="px-[22px] pt-3 pb-3">
+        <div className="mb-3 text-sm font-semibold text-[#0C1B33]">
           Parcels &amp; Property
         </div>
         <label className="flex items-center gap-2.5 py-1 cursor-pointer group">
@@ -936,8 +937,8 @@ export default function MapLegendPanel({
       {/* ADMIN — Ownership clusters (Owner Files, gated on adminSessionActive; PRs #65/#67/#68) */}
       {adminSessionActive && (
         <>
-          <div className="mx-5 h-px bg-[#0C1B33]/8" />
-          <div className="px-5 pt-3 pb-3">
+          <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
+          <div className="px-[22px] pt-3 pb-3">
             <div className="mb-3 flex items-center gap-1.5">
               <Lock className="h-2.5 w-2.5 text-[#B45309]" aria-hidden="true" />
               <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#B45309]">
@@ -998,8 +999,8 @@ export default function MapLegendPanel({
           </div>
 
           {/* Community investment — public + private dollars sited citywide (gated on adminSessionActive) */}
-          <div className="mx-5 h-px bg-[#0C1B33]/8" />
-          <div className="px-5 pt-3 pb-3">
+          <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
+          <div className="px-[22px] pt-3 pb-3">
             <label className="flex items-center gap-2.5 py-1 cursor-pointer group">
               <input
                 type="checkbox"
@@ -1517,7 +1518,13 @@ interface ZoneLayerSectionProps {
   zoneLayerPresets: ZoneLayerPresetShape[];
   activeZonePresetId: ZoneLayerPresetId | null;
   onApplyZonePreset: (presetId: ZoneLayerPresetId) => void;
+  vacancyActive: boolean;
+  onApplyVacancy: () => void;
 }
+
+const LENS_BUTTON = "min-h-11 px-2 text-[13px] transition-colors md:min-h-[38px]";
+const LENS_ON = "bg-[#0C1B33] text-white";
+const LENS_OFF = "bg-white text-[#0C1B33] hover:text-[#2563EB]";
 
 function ZoneLayerSection({
   zoneVisible,
@@ -1527,6 +1534,8 @@ function ZoneLayerSection({
   zoneLayerPresets,
   activeZonePresetId,
   onApplyZonePreset,
+  vacancyActive,
+  onApplyVacancy,
 }: ZoneLayerSectionProps) {
   const [activeLevel, setActiveLevel] = useState<ProgramLevel | "All">("All");
   const topLevelZoneKeys = ZONE_KEYS_SORTED.filter((key) => key !== "nofFundedProjects");
@@ -1552,112 +1561,54 @@ function ZoneLayerSection({
   }
 
   return (
-    <div className="px-5 pt-3 pb-2">
-      <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-2">
-        Incentive Zones
-      </div>
-
-      {/* Layer groups — one tap selects a whole family of zone layers and
-          clears the rest. The individual checkboxes below stay available. */}
-      {zoneLayerPresets.length > 0 && (
-        <div className="mb-3" role="group" aria-label="Zone layer groups">
-          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
-            Layer Groups
-          </div>
-          <div className="space-y-1">
-            {zoneLayerPresets.map((preset) => {
-              const active = activeZonePresetId === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  aria-pressed={active}
-                  title={preset.description}
-                  onClick={() => onApplyZonePreset(preset.id as ZoneLayerPresetId)}
-                  className={`w-full flex items-center justify-between gap-2 text-left px-2 py-2 md:py-1.5 border transition-colors ${
-                    active
-                      ? "bg-[#2563EB] text-white border-[#2563EB]"
-                      : "bg-white text-[#4F5B70] border-[#0C1B33]/12 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
-                  }`}
-                >
-                  <span className="font-mono-bureau text-[12px] md:text-[12px] tracking-[0.08em] uppercase leading-tight">
-                    {preset.label}
-                  </span>
-                  <span
-                    className={`font-mono-bureau text-[12px] md:text-[12px] tabular-nums flex-shrink-0 ${
-                      active ? "text-white/70" : "text-[#4F5B70]"
-                    }`}
-                  >
-                    {preset.zones.length}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
+    <div className="px-[22px] pb-4 pt-[22px]">
+      <h2 className="mb-3.5 font-editorial text-2xl leading-tight text-[#0C1B33]">Incentive Zones</h2>
 
       {/* Gov-level quick filter chips */}
-      <div className="flex flex-wrap gap-1 mb-3">
-        {(["All", ...LEVELS.filter((l) => l !== "Utility")] as const).map((lvl) => {
-          const active = activeLevel === lvl;
-          const color = lvl === "All" ? "#0C1B33" : LEVEL_COLORS[lvl as ProgramLevel];
-          return (
-            <button
-              key={lvl}
-              onClick={() => setActiveLevel(lvl as ProgramLevel | "All")}
-              className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-2 py-1 rounded-full border transition-colors"
-              style={{
-                color: active ? "#fff" : color,
-                backgroundColor: active ? color : "transparent",
-                borderColor: active ? color : `${color}40`,
-              }}
-            >
-              {lvl}
-            </button>
-          );
-        })}
+      <div className="mb-2 grid grid-cols-3 gap-px border border-[#0C1B33]/15 bg-[#0C1B33]/15">
+        {(["All", ...LEVELS.filter((l) => l !== "Utility")] as const).map((lvl) => (
+          <button
+            key={lvl}
+            type="button"
+            aria-pressed={activeLevel === lvl}
+            onClick={() => setActiveLevel(lvl as ProgramLevel | "All")}
+            className={`${LENS_BUTTON} ${activeLevel === lvl ? LENS_ON : LENS_OFF}`}
+          >
+            {lvl}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-pressed={vacancyActive}
+          onClick={onApplyVacancy}
+          className={`${LENS_BUTTON} ${vacancyActive ? LENS_ON : LENS_OFF}`}
+        >
+          Vacancy
+        </button>
       </div>
       <div className="space-y-2">
         {sectionsToRender.map(({ level, keys }) => (
           <div key={level}>
             {activeLevel === "All" && (
-              <div
-                className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase mb-1.5 pl-0.5"
-                style={{ color: LEVEL_COLORS[level] }}
-              >
-                {level}
-              </div>
+              <h3 className="mb-1 mt-4 text-sm font-semibold text-[#0C1B33]">{level}</h3>
             )}
             <div className="space-y-0.5">
               {keys.map((key) => {
                 const meta = ZONE_META[key];
-                const levelColor = meta ? LEVEL_COLORS[meta.level] : "#6b7280";
                 return (
-                  <div key={key} style={{ borderLeft: `2px solid ${levelColor}`, paddingLeft: 4 }}>
+                  <div key={key}>
                     <label className="flex items-center gap-2.5 py-2 md:py-1 cursor-pointer group">
                       <input
                         type="checkbox"
                         checked={zoneVisible[key]}
                         onChange={() => onToggleZone(key)}
-                        className="sr-only"
+                        className="h-5 w-5 flex-shrink-0 accent-[#0C1B33] md:h-[17px] md:w-[17px]"
                       />
                       <span
-                        className="w-5 h-5 md:w-3.5 md:h-3.5 border flex-shrink-0 flex items-center justify-center transition-colors"
-                        style={{
-                          borderColor: ZONE_COLORS[key],
-                          backgroundColor: zoneVisible[key]
-                            ? ZONE_COLORS[key] + "30"
-                            : "transparent",
-                        }}
-                      >
-                        {zoneVisible[key] && (
-                          <span
-                            className="w-3 h-3 md:w-2 md:h-2 block"
-                            style={{ backgroundColor: ZONE_COLORS[key] }}
-                          />
-                        )}
-                      </span>
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 flex-shrink-0"
+                        style={{ backgroundColor: ZONE_COLORS[key] }}
+                      />
                       <span
                         className="text-[15px] md:text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight flex-1"
                         onClick={(e) => {
@@ -1776,6 +1727,46 @@ function ZoneLayerSection({
           </div>
         ))}
       </div>
+
+      {/* Layer groups — one tap selects a whole family of zone layers and
+          clears the rest. The individual checkboxes below stay available. */}
+      {zoneLayerPresets.length > 0 && (
+        <div className="mt-5" role="group" aria-label="Zone layer groups">
+          <div className="mb-1.5 text-sm font-semibold text-[#0C1B33]">
+            Layer Groups
+          </div>
+          <div className="space-y-1">
+            {zoneLayerPresets.map((preset) => {
+              const active = activeZonePresetId === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  aria-pressed={active}
+                  title={preset.description}
+                  onClick={() => onApplyZonePreset(preset.id as ZoneLayerPresetId)}
+                  className={`w-full flex items-center justify-between gap-2 text-left px-2 py-2 md:py-1.5 border transition-colors ${
+                    active
+                      ? "bg-[#2563EB] text-white border-[#2563EB]"
+                      : "bg-white text-[#4F5B70] border-[#0C1B33]/12 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+                  }`}
+                >
+                  <span className="text-sm leading-tight">
+                    {preset.label}
+                  </span>
+                  <span
+                    className={`font-mono-bureau text-[12px] md:text-[12px] tabular-nums flex-shrink-0 ${
+                      active ? "text-white/70" : "text-[#4F5B70]"
+                    }`}
+                  >
+                    {preset.zones.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

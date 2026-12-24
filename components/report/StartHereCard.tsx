@@ -67,10 +67,16 @@ function tapTargetFor(action: StartHereAction): TapTarget | null {
 export function StartHereCard({
   report,
   source,
+  band = false,
+  supportContact,
 }: {
   report: GeneratedReport;
   /** Where this card renders — analytics attribution only. */
   source: string;
+  /** Full-width strip under the report cover: the one step, nothing else. */
+  band?: boolean;
+  /** Who can help when the step itself has no published contact. */
+  supportContact?: { name: string; phone: string };
 }) {
   const startHere = report.startHere;
   const shownKeyRef = useRef<string | null>(null);
@@ -116,10 +122,45 @@ export function StartHereCard({
         reportKey: reportKey(report),
         actionKind: startHere.primary.kind,
         primaryProgramId: startHere.primary.programId ?? null,
-        tapTargetKind: primaryTarget?.kind ?? null,
+        tapTargetKind: primaryTarget?.kind ?? (band && supportContact ? "tel" : null),
       },
     });
   };
+
+  if (band) {
+    const helper = primaryTarget ? undefined : supportContact;
+    const href = primaryTarget?.href ?? (helper ? `tel:${helper.phone.replace(/[^\d+]/g, "")}` : null);
+    const callLabel =
+      primaryTarget?.kind === "tel"
+        ? `Call ${primaryTarget.label}`
+        : primaryTarget?.label ?? (helper ? `Call ${helper.phone}` : null);
+    return (
+      <section id="start-here" className="start-here-card scroll-mt-24 bg-[#EFF3FB] px-5 pb-8 pt-[30px] sm:px-11">
+        <span className="font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-[#2563EB]">Start here</span>
+        <h2 className="mb-2.5 mt-2 max-w-[24ch] text-balance font-editorial text-[29px] leading-[1.14] text-[#0C1B33]">
+          {startHere.primary.label}
+        </h2>
+        <p className="max-w-[68ch] text-[#3B475C]">{startHere.primary.description}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          {href && (
+            <a
+              href={href}
+              onClick={handlePrimaryClick}
+              className="inline-flex min-h-[46px] items-center justify-center bg-[#2563EB] px-5 text-white transition-colors hover:bg-[#1d4ed8]"
+              {...(primaryTarget?.kind === "link" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {callLabel}
+            </a>
+          )}
+          {!primaryTarget && (
+            <span className="text-[#4F5B70]">
+              A local support organization can help with this step{helper ? `: ${helper.name}` : "."}
+            </span>
+          )}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <div id="start-here" className="start-here-card mb-12 bg-[#EFF3FB]">

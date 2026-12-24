@@ -17,6 +17,8 @@ export interface ReportActionButtonsProps {
   afterSave?: ReactNode;
   /** Existing report-specific controls that follow Email in the action row. */
   afterEmail?: ReactNode;
+  /** Existing report-specific controls that follow Share in the action row. */
+  afterShare?: ReactNode;
   /**
    * Replaces the Download PDF control. The vacancy spreadsheet row leads
    * with a CSV export instead of a PDF download and always has; this keeps
@@ -48,6 +50,7 @@ export function ReportActionButtons({
   onShare,
   afterSave,
   afterEmail,
+  afterShare,
   downloadSlot,
   shareLabel = "Share Report",
 }: ReportActionButtonsProps) {
@@ -64,14 +67,6 @@ export function ReportActionButtons({
           Download PDF
         </button>
       )}
-      <button
-        onClick={onSave}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-md"
-      >
-        <FileText className="w-3.5 h-3.5" />
-        {policy.saveLabel}
-      </button>
-      {afterSave}
       <button
         onClick={onEmail}
         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#2563EB]/30 text-[#2563EB] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:bg-[#2563EB]/5 hover:border-[#2563EB]/50 transition-colors cursor-pointer shadow-md"
@@ -98,6 +93,15 @@ export function ReportActionButtons({
           )}
         </button>
       )}
+      {afterShare}
+      <button
+        onClick={onSave}
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-md"
+      >
+        <FileText className="w-3.5 h-3.5" />
+        {policy.saveLabel}
+      </button>
+      {afterSave}
     </>
   );
 }

@@ -36,7 +36,7 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
     <div className="space-y-2.5">
       {hasWorksWith && (
         <div>
-          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             Can combine with
           </span>
           <div className="flex flex-col gap-1.5">
@@ -66,10 +66,10 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
           could not stay in Face). Same fields (buildNextStep/
           buildPrimaryContact), only the position changed. */}
       {hasNextStep && (
-        <div className="flex flex-col gap-1 border-t border-[#0C1B33]/8 pt-2.5">
+        <div className="flex flex-col gap-1 pt-1">
           {item.nextStep && (
             <span className="text-[14px] leading-relaxed text-[#4F5B70]">
-              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mr-1.5">
+              <span className="block text-sm font-semibold text-[#0C1B33]">
                 Next step
               </span>
               {item.nextStep}
@@ -87,7 +87,7 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
 
       {hasExpectations && (
         <div>
-          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             What to expect
           </span>
           <p className="text-[14px] text-[#4F5B70] leading-relaxed">{item.expectations}</p>
@@ -95,8 +95,8 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
       )}
 
       {hasVerifySources && (
-        <div className="border-t border-[#0C1B33]/8 pt-2.5">
-          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
+        <div className="pt-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             Verify at the source
           </span>
           <div className="space-y-1">

@@ -25,16 +25,11 @@ vi.mock("next/navigation", () => ({
 afterEach(cleanup);
 
 /**
- * Regression pin for the Contact Sheet's section ordinal.
- *
- * `personaContactSectionNumber()` used to return a per-persona CONSTANT
- * ("06" for starting/growing, "05" for supporter/developer; "07"/"09" before
- * the 2026-08-31 four-section cap). Section presence on a persona board is
- * data-dependent, though — 8701 S Bennett Ave has no capital-partner
- * financing section, so the live developer and supporter boards numbered
- * 01 → 02 → 03 → **05**, a visible hole. These tests render the real board
- * both ways and assert the Contact Sheet's number is contiguous with the
- * section above it in each case.
+ * Persona boards used to number their sections, and the Contact Sheet's
+ * number once jumped a step when a data-dependent section was absent
+ * (01, 02, 03, 05). The approved design has no numbers at all, so what has to
+ * hold now: no numbering anywhere, and the contacts always sit under
+ * "Partners & Next Steps", with or without the financing section.
  */
 
 const financingSection = {
@@ -95,65 +90,24 @@ function boardReport({ withFinancing }: { withFinancing: boolean }): GeneratedRe
   } as unknown as GeneratedReport;
 }
 
-/** The ordinal rendered beside a numbered persona heading — every board
- *  heading (loop sections and the shared PersonaSectionHeading alike) puts
- *  the number in the span immediately before its <h2>. */
-function ordinalOf(heading: Element): string {
-  return heading.previousElementSibling?.textContent?.trim() ?? "";
-}
-
-/** Every ordinal the persona board actually rendered, in DOM order. */
-function renderedOrdinals(): string[] {
-  return Array.from(document.querySelectorAll("h2"))
-    .map(ordinalOf)
-    .filter((text) => /^\d{2}$/.test(text));
-}
-
-function contactSheetOrdinal(): string {
-  const sheet = screen.getByTestId("contact-sheet");
-  const heading = sheet.querySelector("h2");
-  expect(heading, "contact sheet renders a numbered heading").toBeTruthy();
-  return ordinalOf(heading as Element);
-}
-
 function renderBoard(report: GeneratedReport, persona: string) {
   window.history.replaceState({}, "", `/report?persona=${persona}`);
   render(<ReportDisplay report={report} showPersonaLens onStartOver={() => {}} />);
 }
 
-describe.each(["developer", "supporter", "starting"])(
-  "persona board contact-sheet ordinal (%s)",
-  (persona) => {
-    it("stays contiguous with the section above it when the financing section is ABSENT (the 8701 S Bennett regression: 01 → 02 → 03 → 05)", () => {
-      renderBoard(boardReport({ withFinancing: false }), persona);
+describe.each(["developer", "supporter", "starting"])("persona board contacts (%s)", (persona) => {
+  it.each([false, true])("sit under the last part heading, unnumbered (financing section: %s)", (withFinancing) => {
+    renderBoard(boardReport({ withFinancing }), persona);
 
-      const ordinals = renderedOrdinals();
-      expect(ordinals.length).toBeGreaterThan(1);
-      // No hole anywhere on the board: 01, 02, 03, … with the Contact Sheet
-      // last. A hardcoded per-persona constant fails here.
-      expect(ordinals).toEqual(
-        ordinals.map((_, index) => String(index + 1).padStart(2, "0")),
-      );
-      expect(contactSheetOrdinal()).toBe(ordinals[ordinals.length - 1]);
-    });
+    const headings = Array.from(document.querySelectorAll(".report-body h2"));
+    const last = headings[headings.length - 1];
+    expect(last.textContent).toBe("Partners & Next Steps");
+    const sheet = screen.getByTestId("contact-sheet");
+    expect(last.compareDocumentPosition(sheet) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText("Greenwood Archer Capital") !== null).toBe(withFinancing);
 
-    it("takes the incremented number when the financing section IS present", () => {
-      const withoutFinancing = (() => {
-        renderBoard(boardReport({ withFinancing: false }), persona);
-        const value = contactSheetOrdinal();
-        cleanup();
-        return value;
-      })();
-
-      renderBoard(boardReport({ withFinancing: true }), persona);
-
-      const ordinals = renderedOrdinals();
-      expect(ordinals).toEqual(
-        ordinals.map((_, index) => String(index + 1).padStart(2, "0")),
-      );
-      const withFinancing = contactSheetOrdinal();
-      expect(withFinancing).toBe(contactSheetOrdinal());
-      expect(Number(withFinancing)).toBe(Number(withoutFinancing) + 1);
-    });
-  },
-);
+    const numbered = Array.from(document.querySelectorAll(".report-body span, .report-body h2, .report-body h3"))
+      .filter((node) => /^(PART )?0\d$/.test(node.textContent?.trim() ?? ""));
+    expect(numbered).toHaveLength(0);
+  });
+});

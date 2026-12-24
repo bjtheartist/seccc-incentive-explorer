@@ -18,7 +18,10 @@ const QUICK_LINKS = [
 
 /** The homepage closes on the 1909 dome over navy; every other page gets a light lakefront strip. */
 export function Footer() {
-  const home = usePathname() === "/";
+  const pathname = usePathname();
+  const home = pathname === "/";
+  // The start page already ends on its own drawing.
+  const strip = pathname !== "/report" && pathname !== "/start";
   const soft = home ? "text-[#C3CFE6]" : "text-[#4F5B70]";
   const line = home ? "border-white/20" : "border-[#0C1B33]/15";
   const linkClass = `transition-colors ${soft} ${home ? "hover:text-white" : "hover:text-[#2563EB]"}`;
@@ -31,7 +34,7 @@ export function Footer() {
             Civic center proposed in the 1909 Plan of Chicago, never built
           </p>
         </>
-      ) : (
+      ) : strip ? (
         <div className="facade-footer-pic">
           {/* Decorative strip, already compressed; next/image adds nothing here. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -42,8 +45,8 @@ export function Footer() {
             decoding="async"
           />
         </div>
-      )}
-      <div className="mx-auto max-w-[1168px] px-6 pb-24 pt-7">
+      ) : null}
+      <div className="mx-auto max-w-[1168px] px-6 pb-10 pt-8">
         <div className="grid grid-cols-1 gap-7 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
           <div>
             <div className="flex items-center gap-3 font-editorial text-xl">
@@ -58,7 +61,7 @@ export function Footer() {
           </div>
           <div>
             <h3 className="mb-2 text-sm font-medium">Quick Links</h3>
-            <ul className="text-[15px] leading-[2.1]">
+            <ul className="text-[15px] leading-[2]">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>
@@ -70,7 +73,7 @@ export function Footer() {
           </div>
           <div>
             <h3 className="mb-2 text-sm font-medium">Get in Touch</h3>
-            <ul className={`text-[15px] leading-[2.1] ${soft}`}>
+            <ul className={`text-[15px] leading-[2] ${soft}`}>
               <li>
                 <a href="tel:7737211999" className={linkClass}>
                   (773) 721-1999
@@ -80,7 +83,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className={`mt-9 grid gap-1.5 border-t pt-6 text-[13px] ${line} ${soft}`}>
+        <div className={`mt-7 grid gap-1.5 border-t pt-5 text-[13px] ${line} ${soft}`}>
           <p className={`text-[15px] ${home ? "text-white" : "text-[#0C1B33]"}`}>
             Built by Billy Ndizeye, in collaboration with the Southeast Chicago Chamber of Commerce
           </p>

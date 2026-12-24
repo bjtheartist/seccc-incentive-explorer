@@ -40,7 +40,7 @@
 import type { AvailabilityState } from "@/lib/program-gating";
 import type { ReportItem } from "@/lib/report-engine";
 
-const STATUS_LABEL: Record<AvailabilityState, string> = {
+export const STATUS_LABEL: Record<AvailabilityState, string> = {
   active: "Active",
   unverified: "Timing unverified",
   "window-closed": "Window closed",
@@ -48,7 +48,14 @@ const STATUS_LABEL: Record<AvailabilityState, string> = {
   expired: "Expired",
 };
 
-export function ProgramCardFace({ item }: { item: ReportItem }) {
+export function ProgramCardFace({
+  item,
+  showStatus = true,
+}: {
+  item: ReportItem;
+  /** Off where the row above already shows the status. */
+  showStatus?: boolean;
+}) {
   const hasGlance = Boolean(item.nextWindow?.expected || item.nextWindow?.note || item.decisionBy);
   const hasCostSignals = Boolean(item.costSignals?.length);
   const hasWhatItFunds = Boolean(item.programId && item.detail);
@@ -71,7 +78,7 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
           {item.administrator && (
             <span className="text-[14px] text-[#4F5B70]">Administered by {item.administrator}</span>
           )}
-          {item.availability && (
+          {showStatus && item.availability && (
             <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] border border-[#0C1B33]/15 px-1.5 py-0.5">
               {STATUS_LABEL[item.availability]}
             </span>
@@ -80,10 +87,10 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
       )}
 
       {hasGlance && (
-        <div className="grid grid-cols-2 gap-x-6 gap-y-2 border-t border-b border-[#0C1B33]/8 py-2.5 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-2 py-1 sm:grid-cols-2">
           {(item.nextWindow?.note || item.nextWindow?.expected) && (
             <div>
-              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block">
+              <span className="block text-sm font-semibold text-[#0C1B33]">
                 Window
               </span>
               <span className="text-[14px] text-[#0C1B33]">
@@ -93,7 +100,7 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
           )}
           {item.decisionBy && (
             <div>
-              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block">
+              <span className="block text-sm font-semibold text-[#0C1B33]">
                 Decision by
               </span>
               <span className="text-[14px] text-[#0C1B33]">{item.decisionBy}</span>
@@ -108,8 +115,8 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
           source", which stayed in ProgramCardExtras). Same structured
           field (`buildCostSignals`), same non-suppressible caption. */}
       {hasCostSignals && (
-        <div className="border-t border-[#0C1B33]/8 pt-2.5">
-          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
+        <div className="pt-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             Cost signals
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -140,8 +147,8 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
           render is suppressed for real program items (`item.programId`
           truthy) so this is the only place it renders — never duplicated. */}
       {hasWhatItFunds && (
-        <div className="border-t border-[#0C1B33]/8 pt-2.5">
-          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
+        <div className="pt-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             What it funds
           </span>
           <p className="text-[14px] leading-relaxed text-[#4F5B70] whitespace-pre-line">{item.detail}</p>
@@ -149,16 +156,17 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
       )}
 
       {hasCommonlyRequired && (
-        <div className="border-t border-[#0C1B33]/8 pt-2.5">
-          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
+        <div className="pt-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             Commonly required
           </span>
           <ul className="space-y-1">
             {item.eligibilityRules!.map((rule, index) => (
               <li key={index} className="flex items-start gap-2 text-[14px] leading-relaxed text-[#4F5B70]">
-                <span className="mt-0.5 flex-shrink-0 text-[#4F5B70]">
-                  {rule.required ? "●" : "○"}
-                </span>
+                <span
+                  aria-hidden="true"
+                  className={`mt-[9px] h-1.5 w-1.5 flex-shrink-0 border border-[#2563EB] ${rule.required ? "bg-[#2563EB]" : ""}`}
+                />
                 <span>{rule.description}</span>
               </li>
             ))}

@@ -61,7 +61,7 @@ export default function MapSnapshotPanel({
       <>
         <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
         <div className="px-[22px] py-3">
-          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-1.5">
+          <div className="text-sm font-semibold text-[#0C1B33] mb-1.5">
             TIF Funding Overview
           </div>
           {tifFinanceLoading && !contextTifFinance ? (
@@ -77,19 +77,19 @@ export default function MapSnapshotPanel({
               {contextTifFinance.fundBalance != null && (
                 <div className="flex justify-between gap-3 text-[13px]">
                   <span className="text-[#4F5B70]">Reported fund balance</span>
-                  <span className="font-mono-bureau text-[#0C1B33]/85">${contextTifFinance.fundBalance.toLocaleString()}</span>
+                  <span className="font-semibold text-[#0C1B33]/85">${contextTifFinance.fundBalance.toLocaleString()}</span>
                 </div>
               )}
               {contextTifFinance.amountDesignatedProjectCosts != null && (
                 <div className="flex justify-between gap-3 text-[13px]">
                   <span className="text-[#4F5B70]">Project-cost designation</span>
-                  <span className="font-mono-bureau text-[#0C1B33]/85">${contextTifFinance.amountDesignatedProjectCosts.toLocaleString()}</span>
+                  <span className="font-semibold text-[#0C1B33]/85">${contextTifFinance.amountDesignatedProjectCosts.toLocaleString()}</span>
                 </div>
               )}
               {contextTifFinance.expirationYear && (
                 <div className="flex justify-between gap-3 text-[13px]">
                   <span className="text-[#4F5B70]">District expiration</span>
-                  <span className="font-mono-bureau text-[#0C1B33]/85">{contextTifFinance.expirationYear}</span>
+                  <span className="font-semibold text-[#0C1B33]/85">{contextTifFinance.expirationYear}</span>
                 </div>
               )}
               <p className="text-[12px] text-[#4F5B70] leading-relaxed pt-1">
@@ -104,7 +104,7 @@ export default function MapSnapshotPanel({
   return (
     <aside
       aria-label="Location Snapshot"
-      className="absolute bottom-0 left-0 right-0 md:bottom-auto md:top-12 md:left-auto md:right-3 z-20 md:z-10 bg-white md:w-[350px] max-h-[calc(100%-8rem)] md:max-h-[calc(100%-4rem)] overflow-y-auto rounded-t-xl md:rounded-none shadow-lg md:shadow-[0_20px_50px_-20px_rgba(12,27,51,0.5)] touch-manipulation"
+      className="absolute bottom-0 left-0 right-0 md:bottom-auto md:top-5 md:left-auto md:right-5 z-20 md:z-10 bg-white md:w-[350px] max-h-[calc(100%-8rem)] md:max-h-[calc(100%-4rem)] overflow-y-auto rounded-t-xl md:rounded-none shadow-lg md:shadow-[0_20px_50px_-20px_rgba(12,27,51,0.5)] touch-manipulation"
       // Mobile search starts 4rem from the map top and is 3rem tall. Reserving
       // 8rem caps this bottom sheet below it with a 1rem visual gap; overflow
       // stays scrollable instead of allowing the sheet to cover place details.
@@ -175,7 +175,7 @@ export default function MapSnapshotPanel({
         <div>
           <div className="flex justify-between items-baseline">
             <span className="text-[14px] text-[#4F5B70]">Median Home Price</span>
-            <span className="font-mono-bureau text-[13px] text-[#0C1B33] font-medium">
+            <span className="text-[15px] font-semibold text-[#0C1B33]">
               {areaStats.medianHomePrice}
             </span>
           </div>
@@ -187,7 +187,7 @@ export default function MapSnapshotPanel({
         <div>
           <div className="flex justify-between items-baseline">
             <span className="text-[14px] text-[#4F5B70]">Median Income</span>
-            <span className="font-mono-bureau text-[13px] text-[#0C1B33] font-medium">
+            <span className="text-[15px] font-semibold text-[#0C1B33]">
               {areaStats.medianIncome}
             </span>
           </div>
@@ -206,7 +206,7 @@ export default function MapSnapshotPanel({
                   style={{ width: `${(areaStats.walkScore / 20) * 100}%` }}
                 />
               </div>
-              <span className="font-mono-bureau text-[13px] text-[#0C1B33] font-medium">
+              <span className="text-[15px] font-semibold text-[#0C1B33]">
                 {areaStats.walkScore}/20
               </span>
             </div>
@@ -223,14 +223,14 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#475569] mb-1.5">
+            <div className="text-sm font-semibold text-[#0C1B33] mb-1.5">
               Logistics Access
             </div>
             <div className="space-y-1">
               {contextTransport.expressway && (
                 <div className="flex justify-between items-baseline gap-2 text-[13px]">
                   <span className="text-[#4F5B70] truncate">{contextTransport.expressway.name}</span>
-                  <span className="font-mono-bureau text-[#0C1B33] shrink-0">
+                  <span className="font-semibold text-[#0C1B33] shrink-0">
                     {formatMiles(contextTransport.expressway.miles)}
                   </span>
                 </div>
@@ -238,20 +238,20 @@ export default function MapSnapshotPanel({
               {contextTransport.rail && (
                 <div className="flex justify-between items-baseline gap-2 text-[13px]">
                   <span className="text-[#4F5B70] truncate">Freight rail ({contextTransport.rail.name})</span>
-                  <span className="font-mono-bureau text-[#0C1B33] shrink-0">
+                  <span className="font-semibold text-[#0C1B33] shrink-0">
                     {formatMiles(contextTransport.rail.miles)}
                   </span>
                 </div>
               )}
               <div className="flex justify-between items-baseline gap-2 text-[13px]">
                 <span className="text-[#4F5B70]">Midway Airport</span>
-                <span className="font-mono-bureau text-[#0C1B33] shrink-0">
+                <span className="font-semibold text-[#0C1B33] shrink-0">
                   {formatMiles(contextTransport.midwayMiles)}
                 </span>
               </div>
               <div className="flex justify-between items-baseline gap-2 text-[13px]">
                 <span className="text-[#4F5B70]">O&apos;Hare Airport</span>
-                <span className="font-mono-bureau text-[#0C1B33] shrink-0">
+                <span className="font-semibold text-[#0C1B33] shrink-0">
                   {formatMiles(contextTransport.ohareMiles)}
                 </span>
               </div>
@@ -268,7 +268,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#78350F] mb-1.5">
+            <div className="text-sm font-semibold text-[#0C1B33] mb-1.5">
               Site Signals
             </div>
             <div className="space-y-1">
@@ -277,7 +277,7 @@ export default function MapSnapshotPanel({
                   variant="compact"
                   label="NOF grants funded within 1/2 mi"
                   value={contextSiteSignals.nofAwardsNearby}
-                  valueClassName="font-mono-bureau text-[#047857] font-medium"
+                  valueClassName="font-semibold text-[#047857]"
                   group={siteSignalRecordGroup(contextSiteSignals, "nofAwards")}
                 />
               )}
@@ -303,7 +303,7 @@ export default function MapSnapshotPanel({
                   variant="compact"
                   label="Open tank-leak incidents within 1/4 mi"
                   value={contextSiteSignals.openLustNearby}
-                  valueClassName="font-mono-bureau text-[#B91C1C] font-medium"
+                  valueClassName="font-semibold text-[#B91C1C]"
                   group={siteSignalRecordGroup(contextSiteSignals, "openLust")}
                 />
               )}
@@ -326,7 +326,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#7C3AED] mb-1">
+            <div className="text-sm font-semibold text-[#0C1B33] mb-1">
               Parcel
             </div>
             <StaleFactsNote stale={areaStats.parcelStale} className="mb-2" />
@@ -413,30 +413,30 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#047857] mb-1.5">
+            <div className="text-sm font-semibold text-[#0C1B33] mb-1.5">
               Assessment{areaStats.taxYear ? ` (${areaStats.taxYear})` : ""}
             </div>
             <div className="space-y-0.5">
               {areaStats.assessedLand != null && (
                 <div className="flex justify-between text-[13px]">
                   <span className="text-[#4F5B70]">Land</span>
-                  <span className="font-mono-bureau text-[#0C1B33]">${areaStats.assessedLand.toLocaleString()}</span>
+                  <span className="font-semibold text-[#0C1B33]">${areaStats.assessedLand.toLocaleString()}</span>
                 </div>
               )}
               {areaStats.assessedBuilding != null && (
                 <div className="flex justify-between text-[13px]">
                   <span className="text-[#4F5B70]">Building</span>
-                  <span className="font-mono-bureau text-[#0C1B33]">${areaStats.assessedBuilding.toLocaleString()}</span>
+                  <span className="font-semibold text-[#0C1B33]">${areaStats.assessedBuilding.toLocaleString()}</span>
                 </div>
               )}
               <div className="flex justify-between text-[13px] font-medium">
                 <span className="text-[#4F5B70]">Total Assessed</span>
-                <span className="font-mono-bureau text-[#0C1B33]">${areaStats.assessedTotal.toLocaleString()}</span>
+                <span className="font-semibold text-[#0C1B33]">${areaStats.assessedTotal.toLocaleString()}</span>
               </div>
               {areaStats.priorYearTax != null && (
                 <div className="flex justify-between text-[13px] mt-1 pt-1 border-t border-[#0C1B33]/5">
                   <span className="text-[#4F5B70]">Prior Year Tax</span>
-                  <span className="font-mono-bureau text-[#0C1B33]">${areaStats.priorYearTax.toLocaleString()}</span>
+                  <span className="font-semibold text-[#0C1B33]">${areaStats.priorYearTax.toLocaleString()}</span>
                 </div>
               )}
             </div>
@@ -449,7 +449,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#7C3AED] mb-1.5">
+            <div className="text-sm font-semibold text-[#0C1B33] mb-1.5">
               Taxpayer of Record
             </div>
             <div className="text-[14px] font-medium text-[#0C1B33] mb-1">
@@ -479,7 +479,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#B45309] mb-1.5">
+            <div className="text-sm font-semibold text-[#0C1B33] mb-1.5">
               Civic Representation
             </div>
             {areaStats.districtsLoading && !areaStats.districts ? (
@@ -489,7 +489,7 @@ export default function MapSnapshotPanel({
                 {areaStats.districts.ward && (
                   <div className="flex justify-between gap-3 text-[13px]">
                     <span className="text-[#4F5B70] shrink-0">Alderperson</span>
-                    <span className="font-mono-bureau text-[#0C1B33] text-right">
+                    <span className="font-semibold text-[#0C1B33] text-right">
                       {areaStats.districts.officials?.alderperson?.name
                         ? `${areaStats.districts.officials.alderperson.name} · Ward ${areaStats.districts.ward}`
                         : `Ward ${areaStats.districts.ward}`}
@@ -499,7 +499,7 @@ export default function MapSnapshotPanel({
                 {areaStats.districts.commissionerDistrict && (
                   <div className="flex justify-between gap-3 text-[13px]">
                     <span className="text-[#4F5B70] shrink-0">Commissioner</span>
-                    <span className="font-mono-bureau text-[#0C1B33] text-right">
+                    <span className="font-semibold text-[#0C1B33] text-right">
                       {areaStats.districts.officials?.commissioner?.name
                         ? `${areaStats.districts.officials.commissioner.name} · Dist. ${areaStats.districts.commissionerDistrict}`
                         : `Dist. ${areaStats.districts.commissionerDistrict}`}
@@ -509,7 +509,7 @@ export default function MapSnapshotPanel({
                 {areaStats.districts.congressionalDistrict && (
                   <div className="flex justify-between gap-3 text-[13px]">
                     <span className="text-[#4F5B70] shrink-0">Congress</span>
-                    <span className="font-mono-bureau text-[#0C1B33] text-right">
+                    <span className="font-semibold text-[#0C1B33] text-right">
                       {areaStats.districts.officials?.congressionalRepresentative?.name
                         ? `${areaStats.districts.officials.congressionalRepresentative.name} · IL-${areaStats.districts.congressionalDistrict}`
                         : `IL-${areaStats.districts.congressionalDistrict}`}
@@ -519,7 +519,7 @@ export default function MapSnapshotPanel({
                 {areaStats.districts.stateHouseDistrict && (
                   <div className="flex justify-between gap-3 text-[13px]">
                     <span className="text-[#4F5B70] shrink-0">State Rep</span>
-                    <span className="font-mono-bureau text-[#0C1B33] text-right">
+                    <span className="font-semibold text-[#0C1B33] text-right">
                       {areaStats.districts.officials?.stateRepresentative?.name
                         ? `${areaStats.districts.officials.stateRepresentative.name} · Dist. ${areaStats.districts.stateHouseDistrict}`
                         : `Dist. ${areaStats.districts.stateHouseDistrict}`}
@@ -529,7 +529,7 @@ export default function MapSnapshotPanel({
                 {areaStats.districts.stateSenateDistrict && (
                   <div className="flex justify-between gap-3 text-[13px]">
                     <span className="text-[#4F5B70] shrink-0">State Senate</span>
-                    <span className="font-mono-bureau text-[#0C1B33] text-right">
+                    <span className="font-semibold text-[#0C1B33] text-right">
                       {areaStats.districts.officials?.stateSenator?.name
                         ? `${areaStats.districts.officials.stateSenator.name} · Dist. ${areaStats.districts.stateSenateDistrict}`
                         : `Dist. ${areaStats.districts.stateSenateDistrict}`}
@@ -554,7 +554,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#047857] mb-1">
+            <div className="text-sm font-semibold text-[#0C1B33] mb-1">
               Zoning
             </div>
             <div className="text-[14px] text-[#0C1B33]">{zoningInfo}</div>
@@ -567,7 +567,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] pt-3 pb-2">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-2">
+            <div className="text-sm font-semibold text-[#0C1B33] mb-2">
               Mapped Programs to Review
             </div>
             <div className="space-y-1.5">
@@ -602,14 +602,6 @@ export default function MapSnapshotPanel({
       {/* Actions */}
       <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
       <div className="px-[22px] py-3 space-y-2">
-        <button
-          type="button"
-          onClick={onGenerateSnapshot}
-          disabled={isGeneratingSnapshot}
-          className="hidden md:block w-full text-center font-mono-bureau text-[12px] tracking-[0.06em] uppercase bg-[#2563EB] text-white py-2 px-3 hover:bg-[#1d4ed8] disabled:bg-[#2563EB]/45 transition-colors"
-        >
-          {isGeneratingSnapshot ? "Preparing Snapshot" : "Generate Location Snapshot"}
-        </button>
         {snapshotLat != null && snapshotLon != null && (
           <WatchAreaButton
             lat={snapshotLat}
@@ -631,6 +623,16 @@ export default function MapSnapshotPanel({
         >
           Browse All Programs
         </Link>
+      </div>
+      <div className="sticky bottom-0 hidden border-t border-[#0C1B33]/15 bg-white px-[22px] py-3.5 md:block">
+        <button
+          type="button"
+          onClick={onGenerateSnapshot}
+          disabled={isGeneratingSnapshot}
+          className="min-h-[46px] w-full bg-[#2563EB] px-3 font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#1d4ed8] disabled:bg-[#2563EB]/45"
+        >
+          {isGeneratingSnapshot ? "Preparing Snapshot" : "Generate Location Snapshot"}
+        </button>
       </div>
     </aside>
   );

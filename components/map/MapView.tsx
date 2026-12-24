@@ -1223,7 +1223,9 @@ export default function MapView() {
     });
     map.getCanvas().addEventListener("webglcontextlost", () => failMap("context-lost"));
 
-    map.addControl(new mapboxgl.NavigationControl(), "bottom-right");
+    // On wide screens the bottom-right corner belongs to the snapshot panel.
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    map.addControl(new mapboxgl.NavigationControl(), wide ? "bottom-left" : "bottom-right");
     mapRef.current = map;
 
     // See the mapIdle state doc comment above.
@@ -4651,7 +4653,7 @@ export default function MapView() {
   ) : null;
 
   return (
-    <div className="relative w-full h-[calc(100vh-56px)] supports-[height:100dvh]:h-[calc(100dvh-56px)] md:h-[clamp(640px,calc(100vh-170px),900px)] min-h-[520px]">
+    <div className="relative w-full h-[calc(100vh-68px)] supports-[height:100dvh]:h-[calc(100dvh-68px)] md:h-[clamp(640px,calc(100vh-170px),900px)] min-h-[520px]">
       {mapFailure && <MapRenderFallback reason={mapFailure} />}
       {/* Map container */}
       <div
@@ -4697,7 +4699,7 @@ export default function MapView() {
           screen while it is offered. It is gated on `loaded` for the same
           reason MapSearch is — the tour cannot start before the map's own
           anchors exist. */}
-      <div className="absolute top-3 left-3 z-30 flex items-center gap-2">
+      <div className="absolute left-3 top-3 z-30 flex items-center gap-2 md:left-5 md:top-5">
         <button
           data-tour="map-layer-control"
           onClick={() => setLegendOpen((o) => !o)}
@@ -4725,7 +4727,7 @@ export default function MapView() {
       )}
 
       {/* Interaction hint */}
-      <div data-tour="map-inspect" className="absolute bottom-3 left-3 z-10 bg-white/90 backdrop-blur border border-[#0C1B33]/10 px-3 py-1.5 font-mono-bureau text-[12px] md:text-[12px] tracking-[0.06em] text-[#4F5B70] hidden md:block">
+      <div data-tour="map-inspect" className="absolute bottom-5 left-[470px] z-10 hidden bg-white px-3.5 py-2.5 text-sm text-[#0C1B33] lg:block">
         Click anywhere for area data &middot; Right-click for zoning
       </div>
       {/* Mobile hint */}
@@ -4973,7 +4975,7 @@ export default function MapView() {
         ) : (
           <button
             onClick={() => setSnapshotOpen(true)}
-            className="hidden md:block absolute top-3 right-3 z-10 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-1.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors"
+            className="hidden md:block absolute right-5 top-5 z-10 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-1.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors"
           >
             Location Snapshot
           </button>
