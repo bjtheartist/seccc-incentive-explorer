@@ -127,8 +127,8 @@ function DesktopNavGroup({
   const tone = active
     ? "text-[#2563EB] ring-2 ring-[#2563EB]/30 ring-offset-1"
     : open
-      ? "text-[#0C1B33]/80"
-      : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80";
+      ? "text-[#4F5B70]"
+      : "text-[#4F5B70] hover:text-[#2563EB]";
 
   return (
     <div
@@ -219,13 +219,13 @@ function DesktopNavGroup({
                   itemActive
                     ? "text-[#2563EB] bg-[#EFF3FB]"
                     : item.muted
-                      ? "bg-[#F7F8FA] text-[#0C1B33]/35 hover:text-[#0C1B33]/55"
-                    : "text-[#0C1B33]/70 hover:text-[#0C1B33] hover:bg-[#EFF3FB]"
+                      ? "bg-[#F7F8FA] text-[#4F5B70] hover:text-[#2563EB]"
+                    : "text-[#4F5B70] hover:text-[#0C1B33] hover:bg-[#EFF3FB]"
                 }`}
               >
                 <span>{item.label}</span>
                 {item.badge ? (
-                  <span className="border border-[#0C1B33]/12 px-1.5 py-0.5 text-[8px] tracking-[0.12em] text-[#0C1B33]/35">
+                  <span className="border border-[#0C1B33]/12 px-1.5 py-0.5 text-[11px] text-[#4F5B70]">
                     {item.badge}
                   </span>
                 ) : null}
@@ -266,7 +266,7 @@ function MobileNavGroup({
         aria-controls={panelId}
         onClick={onToggle}
         className={`w-full py-4 text-[14px] font-medium flex items-center gap-4 text-left cursor-pointer ${
-          active ? "text-[#2563EB]" : "text-[#0C1B33]/60"
+          active ? "text-[#2563EB]" : "text-[#4F5B70]"
         }`}
       >
         <span aria-hidden="true" className="text-[#0C1B33]/15 text-[10px]">0{index + 1}</span>
@@ -289,13 +289,13 @@ function MobileNavGroup({
                 itemActive
                   ? "text-[#2563EB]"
                   : item.muted
-                    ? "text-[#0C1B33]/28 hover:text-[#0C1B33]/50"
-                    : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80"
+                    ? "text-[#4F5B70] hover:text-[#2563EB]"
+                    : "text-[#4F5B70] hover:text-[#2563EB]"
               }`}
             >
               <span>{item.label}</span>
               {item.badge ? (
-                <span className="border border-[#0C1B33]/10 px-1.5 py-0.5 text-[8px] tracking-[0.12em]">
+                <span className="border border-[#0C1B33]/10 px-1.5 py-0.5 text-[11px]">
                   {item.badge}
                 </span>
               ) : null}
@@ -395,7 +395,7 @@ export function Header() {
               className={`px-3.5 py-2 text-[14px] font-medium transition-colors ${
                 matchesHref(pathname, "/workspace")
                   ? "text-[#2563EB] ring-2 ring-[#2563EB]/30 ring-offset-1"
-                  : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80"
+                  : "text-[#4F5B70] hover:text-[#2563EB]"
               }`}
             >
               Workspace
@@ -404,7 +404,7 @@ export function Header() {
           {signedIn && (
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="px-3.5 py-2 text-[14px] font-medium text-[#4F5B70] hover:text-[#0C1B33]/70 transition-colors cursor-pointer"
+              className="px-3.5 py-2 text-[14px] font-medium text-[#4F5B70] hover:text-[#2563EB] transition-colors cursor-pointer"
             >
               Sign Out
             </button>
@@ -437,7 +437,7 @@ export function Header() {
           }}
         >
           <SheetTrigger asChild className="md:hidden">
-            <button data-tour="nav-menu" aria-label="Open menu" className="text-[#0C1B33]/60 hover:text-[#0C1B33] p-2">
+            <button data-tour="nav-menu" aria-label="Open menu" className="text-[#4F5B70] hover:text-[#0C1B33] p-2">
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
           </SheetTrigger>
@@ -454,7 +454,7 @@ export function Header() {
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="text-[#0C1B33]/40 hover:text-[#0C1B33]"
+                className="text-[#4F5B70] hover:text-[#0C1B33]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -491,7 +491,7 @@ export function Header() {
                   className={`mt-4 py-4 border-t border-[#0C1B33]/5 text-[14px] font-medium ${
                     matchesHref(pathname, "/workspace")
                       ? "text-[#2563EB]"
-                      : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80"
+                      : "text-[#4F5B70] hover:text-[#2563EB]"
                   }`}
                 >
                   Workspace
@@ -503,7 +503,7 @@ export function Header() {
                     setOpen(false);
                     signOut({ callbackUrl: "/" });
                   }}
-                  className="py-4 border-t border-[#0C1B33]/5 text-[14px] font-medium text-left text-[#0C1B33]/40 hover:text-[#0C1B33]/80"
+                  className="py-4 border-t border-[#0C1B33]/5 text-[14px] font-medium text-left text-[#4F5B70] hover:text-[#2563EB]"
                 >
                   Sign Out
                 </button>

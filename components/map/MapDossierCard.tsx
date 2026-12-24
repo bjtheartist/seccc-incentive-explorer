@@ -99,10 +99,10 @@ const VACANCY_TYPE_LABELS = {
 function DossierSection({ title, badge, tourAnchor, children }: DossierSectionProps) {
   return (
     <details data-tour={tourAnchor} className="group border-t border-[#0C1B33]/10">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono-bureau text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5A6478] transition-colors hover:text-[#0C1B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB] [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70] transition-colors hover:text-[#0C1B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB] [&::-webkit-details-marker]:hidden">
         <span>
           {title}
-          {badge ? <span className="ml-1.5 text-[#8A93A6]">· {badge}</span> : null}
+          {badge ? <span className="ml-1.5 text-[#4F5B70]">· {badge}</span> : null}
         </span>
         <ChevronRight
           aria-hidden="true"
@@ -110,7 +110,7 @@ function DossierSection({ title, badge, tourAnchor, children }: DossierSectionPr
           strokeWidth={1.8}
         />
       </summary>
-      <div className="space-y-3 px-4 pb-4 text-[11px] leading-relaxed text-[#5A6478]">
+      <div className="space-y-3 px-4 pb-4 text-[14px] leading-relaxed text-[#4F5B70]">
         {children}
       </div>
     </details>
@@ -121,10 +121,10 @@ function FactRow({ label, value, note }: FactRowProps) {
   return (
     <div>
       <div className="flex items-start justify-between gap-4">
-        <span className="text-[#5A6478]">{label}</span>
+        <span className="text-[#4F5B70]">{label}</span>
         <span className="max-w-[58%] text-right font-medium text-[#0C1B33]">{value}</span>
       </div>
-      {note ? <div className="mt-1 text-[9px] leading-relaxed text-[#8A93A6]">{note}</div> : null}
+      {note ? <div className="mt-1 text-[12px] leading-relaxed text-[#4F5B70]">{note}</div> : null}
     </div>
   );
 }
@@ -132,7 +132,7 @@ function FactRow({ label, value, note }: FactRowProps) {
 function SpaceFactRows({ space }: { space: ParcelSpaceFacts | null | undefined }) {
   return (
     <div className="space-y-2 border-t border-[#0C1B33]/8 pt-3">
-      <div className="font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8A93A6]">
+      <div className="font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70]">
         Site dimensions
       </div>
       <FactRow
@@ -323,8 +323,8 @@ function ActionLink({ action, primary = false }: { action: MapDossierAction; pri
       rel={action.external ? "noopener noreferrer" : undefined}
       className={
         primary
-          ? "inline-flex min-h-9 items-center gap-1.5 bg-[#0C1B33] px-3 py-2 font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
-          : "inline-flex min-h-9 items-center gap-1.5 px-1 py-2 text-[10px] font-medium text-[#2563EB] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          ? "inline-flex min-h-9 items-center gap-1.5 bg-[#0C1B33] px-3 py-2 font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+          : "inline-flex min-h-9 items-center gap-1.5 px-1 py-2 text-[13px] font-medium text-[#2563EB] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
       }
     >
       {action.label}
@@ -361,7 +361,7 @@ function SelectionFacts({ selection }: { selection: MapDossierSelection }) {
           <FactRow label="PIN" value={selection.pin || "Not recorded"} />
           {selection.propertyClass ? <FactRow label="Property class" value={selection.propertyClass} /> : null}
           {selection.propertyClassDescription ? (
-            <p className="text-[#5A6478]">{selection.propertyClassDescription}</p>
+            <p className="text-[#4F5B70]">{selection.propertyClassDescription}</p>
           ) : null}
           {selection.propertyType ? <FactRow label="Parcel type" value={selection.propertyType} /> : null}
           {selection.assessedTotal != null ? (
@@ -498,13 +498,13 @@ export default function MapDossierCard({
             <SelectionIcon kind={activeSelection.kind} />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8A93A6]">
+            <div className="font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70]">
               {selectionKindLabel(activeSelection)}
             </div>
-            <h2 className="mt-1 break-words text-[16px] font-semibold leading-tight text-[#0C1B33]">
+            <h2 className="mt-1 break-words font-editorial text-2xl leading-tight text-[#0C1B33]">
               {title}
             </h2>
-            <p className="mt-1 text-[11px] leading-snug text-[#5A6478]">
+            <p className="mt-1 text-[14px] leading-snug text-[#4F5B70]">
               {selectionSubtitle(activeSelection)}
             </p>
           </div>
@@ -514,7 +514,7 @@ export default function MapDossierCard({
               event.stopPropagation();
               onClose();
             }}
-            className="-mr-2 -mt-2 inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#5A6478] transition-colors hover:text-[#0C1B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            className="-mr-2 -mt-2 inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#4F5B70] transition-colors hover:text-[#0C1B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             aria-label="Close property details"
             title="Close"
           >
@@ -522,12 +522,12 @@ export default function MapDossierCard({
           </button>
         </div>
 
-        <p className="mt-3 text-[12px] leading-relaxed text-[#0C1B33]">
+        <p className="mt-3 text-[14px] leading-relaxed text-[#0C1B33]">
           {selectionSummary(activeSelection, contextPrograms.length)}
         </p>
 
         {activeSelection.freshness?.status === "stale" ? (
-          <div className="mt-3 flex gap-2 border-l-2 border-[#B45309] bg-[#FFFBEB] px-3 py-2 text-[10px] leading-relaxed text-[#78350F]">
+          <div className="mt-3 flex gap-2 border-l-2 border-[#B45309] bg-[#FFFBEB] px-3 py-2 text-[13px] leading-relaxed text-[#78350F]">
             <CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
             <p>
               {activeSelection.freshness.note ||
@@ -539,17 +539,17 @@ export default function MapDossierCard({
         ) : null}
 
         <div className="mt-4 border border-[#0C1B33]/15 border-l-[3px] border-l-[#0C1B33] bg-[#0C1B33]/[0.025] p-3">
-          <div className="font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.15em] text-[#8A93A6]">
+          <div className="font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70]">
             Next step
           </div>
-          <p className="mt-2 text-[12px] leading-relaxed text-[#0C1B33]">{nextStep.text}</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-[#0C1B33]">{nextStep.text}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {nextStep.generateReport ? (
               <button
                 type="button"
                 onClick={onGenerateSnapshot}
                 disabled={isGeneratingSnapshot}
-                className="inline-flex min-h-9 items-center gap-1.5 bg-[#0C1B33] px-3 py-2 font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-wait disabled:bg-[#0C1B33]/45"
+                className="inline-flex min-h-9 items-center gap-1.5 bg-[#0C1B33] px-3 py-2 font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-wait disabled:bg-[#0C1B33]/45"
               >
                 <FileText aria-hidden="true" className="h-3.5 w-3.5" />
                 {isGeneratingSnapshot ? "Preparing report" : "Generate location report"}
@@ -581,7 +581,7 @@ export default function MapDossierCard({
               replacement, and must never be hidden just because programs
               also matched or the match count is nonzero. */}
           {snapshotZoneCoverageNote ? (
-            <div className="mb-3 flex gap-2 border-l-2 border-[#B45309] bg-[#FFFBEB] px-3 py-2 text-[10px] leading-relaxed text-[#78350F]">
+            <div className="mb-3 flex gap-2 border-l-2 border-[#B45309] bg-[#FFFBEB] px-3 py-2 text-[13px] leading-relaxed text-[#78350F]">
               <CircleAlert aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <p>{snapshotZoneCoverageNote}</p>
             </div>
@@ -589,19 +589,19 @@ export default function MapDossierCard({
 
           {contextPrograms.length > 0 ? (
             <div className="space-y-3">
-              <div className="font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8A93A6]">
+              <div className="font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70]">
                 Mapped programs to review
               </div>
               {contextPrograms.map((result) => (
                 <div key={result.programId}>
                   <div className="font-medium leading-snug text-[#0C1B33]">{result.program.name}</div>
-                  <p className="mt-1 text-[10px]">{mappedProgramReason(result)}</p>
+                  <p className="mt-1 text-[13px]">{mappedProgramReason(result)}</p>
                   {(result.program.sourceUrl || result.program.url) ? (
                     <a
                       href={result.program.sourceUrl || result.program.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 font-mono-bureau text-[9px] uppercase tracking-[0.08em] text-[#2563EB] underline-offset-2 hover:underline"
+                      className="mt-1 inline-flex items-center gap-1 font-mono-bureau text-[12px] uppercase tracking-[0.08em] text-[#2563EB] underline-offset-2 hover:underline"
                     >
                       Review source
                       <ExternalLink aria-hidden="true" className="h-3 w-3" />
@@ -609,20 +609,20 @@ export default function MapDossierCard({
                   ) : null}
                 </div>
               ))}
-              <p className="text-[9px] text-[#8A93A6]">
+              <p className="text-[9px] text-[#4F5B70]">
                 Boundary intersection does not confirm applicant or project eligibility, funding availability, or approval.
               </p>
             </div>
           ) : null}
 
           {tifFinanceLoading && !contextTifFinance ? (
-            <p className="italic text-[#8A93A6]">Loading TIF finance context...</p>
+            <p className="italic text-[#4F5B70]">Loading TIF finance context...</p>
           ) : contextTifFinance ? (
             <div className="space-y-2 border-t border-[#0C1B33]/8 pt-3">
               <div className="font-medium text-[#0C1B33]">
                 {contextTifFinance.districtName}
                 {contextTifFinance.reportYear ? (
-                  <span className="font-normal text-[#8A93A6]"> · {contextTifFinance.reportYear}</span>
+                  <span className="font-normal text-[#4F5B70]"> · {contextTifFinance.reportYear}</span>
                 ) : null}
               </div>
               {contextTifFinance.fundBalance != null ? (
@@ -640,7 +640,7 @@ export default function MapDossierCard({
               {contextTifFinance.expirationYear ? (
                 <FactRow label="District expiration" value={contextTifFinance.expirationYear} />
               ) : null}
-              <p className="text-[9px] text-[#8A93A6]">
+              <p className="text-[9px] text-[#4F5B70]">
                 District-level City annual-report context. These figures do not indicate available project funds or approval.
               </p>
             </div>
@@ -679,7 +679,7 @@ export default function MapDossierCard({
 
         {contextTransport ? (
           <div className="space-y-2 border-t border-[#0C1B33]/8 pt-3">
-            <div className="font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8A93A6]">
+            <div className="font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70]">
               Logistics access
             </div>
             {contextTransport.expressway ? (
@@ -696,7 +696,7 @@ export default function MapDossierCard({
             ) : null}
             <FactRow label="Midway Airport" value={formatMiles(contextTransport.midwayMiles)} />
             <FactRow label="O'Hare Airport" value={formatMiles(contextTransport.ohareMiles)} />
-            <p className="text-[9px] text-[#8A93A6]">
+            <p className="text-[9px] text-[#4F5B70]">
               Straight-line proximity signals, not routed travel times.
             </p>
           </div>
@@ -704,7 +704,7 @@ export default function MapDossierCard({
 
         {contextSiteSignals ? (
           <div className="space-y-2 border-t border-[#0C1B33]/8 pt-3">
-            <div className="font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8A93A6]">
+            <div className="font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70]">
               Nearby records
             </div>
             {contextSiteSignals.nofAwardsNearby > 0 ? (
@@ -739,7 +739,7 @@ export default function MapDossierCard({
                 group={siteSignalRecordGroup(contextSiteSignals, "openLust")}
               />
             ) : null}
-            <p className="text-[9px] text-[#8A93A6]">
+            <p className="text-[9px] text-[#4F5B70]">
               Nearby public records provide context only. Verify current conditions with the source agencies.
             </p>
           </div>
@@ -753,7 +753,7 @@ export default function MapDossierCard({
           {activeSelection.issueDate ? <FactRow label="Issue date" value={activeSelection.issueDate} /> : null}
           {activeSelection.workDescription ? (
             <div>
-              <div className="text-[#5A6478]">Authorized work description</div>
+              <div className="text-[#4F5B70]">Authorized work description</div>
               <p className="mt-1 text-[#0C1B33]">{activeSelection.workDescription}</p>
             </div>
           ) : null}
@@ -770,7 +770,7 @@ export default function MapDossierCard({
       {hasPropertyRecords ? (
         <DossierSection title="Property and public records">
           {areaStats.parcelAddressMatch === "mismatch" && areaStats.parcelAddress ? (
-            <div className="border border-[#B45309]/40 bg-[#FEF3C7]/60 p-2.5 text-[11px] leading-relaxed text-[#78350F]">
+            <div className="border border-[#B45309]/40 bg-[#FEF3C7]/60 p-2.5 text-[14px] leading-relaxed text-[#78350F]">
               <span className="font-semibold">Different parcel address.</span>{" "}
               These County records are for{" "}
               <span className="font-semibold">{areaStats.parcelAddress.split(",")[0]}</span>
@@ -800,7 +800,7 @@ export default function MapDossierCard({
 
           {areaStats.assessedTotal != null ? (
             <div className="space-y-2 border-t border-[#0C1B33]/8 pt-3">
-              <div className="font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8A93A6]">
+              <div className="font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70]">
                 Assessment{areaStats.taxYear ? ` · ${areaStats.taxYear}` : ""}
               </div>
               {areaStats.assessedLand != null ? (
@@ -823,7 +823,7 @@ export default function MapDossierCard({
                 <div className="flex items-center justify-between gap-4">
                   <span>Ownership type</span>
                   <span
-                    className="border px-2 py-0.5 text-[9px] font-medium"
+                    className="border px-2 py-0.5 text-[12px] font-medium"
                     style={{
                       backgroundColor:
                         (OWNER_TYPE_COLORS[areaStats.ownerType as OwnerType] || "#9CA3AF") + "10",
@@ -836,17 +836,17 @@ export default function MapDossierCard({
                   </span>
                 </div>
               ) : null}
-              <p className="text-[9px] text-[#8A93A6]">
+              <p className="text-[9px] text-[#4F5B70]">
                 Public taxpayer records do not replace a title search. Verify current ownership and decision-makers independently.
               </p>
             </div>
           ) : null}
 
           {areaStats.districtsLoading && !areaStats.districts ? (
-            <p className="border-t border-[#0C1B33]/8 pt-3 italic text-[#8A93A6]">Loading civic districts...</p>
+            <p className="border-t border-[#0C1B33]/8 pt-3 italic text-[#4F5B70]">Loading civic districts...</p>
           ) : areaStats.districts ? (
             <div className="space-y-2 border-t border-[#0C1B33]/8 pt-3">
-              <div className="font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8A93A6]">
+              <div className="font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70]">
                 Civic representation
               </div>
               {areaStats.districts.ward ? (
@@ -878,7 +878,7 @@ export default function MapDossierCard({
               {areaStats.districts.stateSenateDistrict ? (
                 <FactRow label="State Senate" value={`Dist. ${areaStats.districts.stateSenateDistrict}`} />
               ) : null}
-              <p className="text-[9px] text-[#8A93A6]">Verify the current public roster before reaching out.</p>
+              <p className="text-[9px] text-[#4F5B70]">Verify the current public roster before reaching out.</p>
             </div>
           ) : null}
 
@@ -917,15 +917,15 @@ export default function MapDossierCard({
                 ) : (
                   <div className="font-medium text-[#0C1B33]">{source.label}</div>
                 )}
-                {source.asOf ? <div className="mt-0.5 text-[9px] text-[#8A93A6]">As of {source.asOf}</div> : null}
-                {source.note ? <p className="mt-1 text-[9px] text-[#8A93A6]">{source.note}</p> : null}
+                {source.asOf ? <div className="mt-0.5 text-[12px] text-[#4F5B70]">As of {source.asOf}</div> : null}
+                {source.note ? <p className="mt-1 text-[12px] text-[#4F5B70]">{source.note}</p> : null}
               </div>
             ))}
           </div>
         ) : (
           <p>Source links appear when the selected map record includes a published verification destination.</p>
         )}
-        <div className="space-y-1 border-t border-[#0C1B33]/8 pt-3 text-[9px] text-[#8A93A6]">
+        <div className="space-y-1 border-t border-[#0C1B33]/8 pt-3 text-[12px] text-[#4F5B70]">
           <p>Mapped programs and boundaries are discovery signals, not eligibility determinations or funding approvals.</p>
           <p>Verify parcel ownership, site condition, and permit status with the responsible public agencies before relying on them.</p>
         </div>
@@ -937,7 +937,7 @@ export default function MapDossierCard({
             type="button"
             onClick={onGenerateSnapshot}
             disabled={isGeneratingSnapshot}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 bg-[#2563EB] px-3 py-2 font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-wait disabled:bg-[#2563EB]/45"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 bg-[#2563EB] px-3 py-2 font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-wait disabled:bg-[#2563EB]/45"
           >
             <FileText aria-hidden="true" className="h-4 w-4" />
             {isGeneratingSnapshot ? "Preparing report" : "Generate location report"}
@@ -955,14 +955,14 @@ export default function MapDossierCard({
         <button
           type="button"
           onClick={onDrawArea}
-          className="inline-flex min-h-10 w-full items-center justify-center gap-2 border border-[#0C1B33]/15 px-3 py-2 font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.1em] text-[#5A6478] transition-colors hover:border-[#0C1B33]/35 hover:text-[#0C1B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          className="inline-flex min-h-10 w-full items-center justify-center gap-2 border border-[#0C1B33]/15 px-3 py-2 font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70] transition-colors hover:border-[#0C1B33]/35 hover:text-[#0C1B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
         >
           <ScanLine aria-hidden="true" className="h-4 w-4" />
           Draw area analysis
         </button>
         <Link
           href="/programs"
-          className="inline-flex min-h-10 w-full items-center justify-center gap-2 border border-[#0C1B33]/15 px-3 py-2 font-mono-bureau text-[9px] font-semibold uppercase tracking-[0.1em] text-[#5A6478] transition-colors hover:border-[#0C1B33]/35 hover:text-[#0C1B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          className="inline-flex min-h-10 w-full items-center justify-center gap-2 border border-[#0C1B33]/15 px-3 py-2 font-mono-bureau text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4F5B70] transition-colors hover:border-[#0C1B33]/35 hover:text-[#0C1B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
         >
           <LibraryBig aria-hidden="true" className="h-4 w-4" />
           Browse all programs

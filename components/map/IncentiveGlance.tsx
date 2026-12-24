@@ -84,10 +84,10 @@ export default function IncentiveGlance() {
             </svg>
           </div>
           <div className="text-left">
-            <h3 className="text-sm text-[#0C1B33]/80 font-medium">
+            <h3 className="text-sm text-[#0C1B33] font-medium">
               Incentives at a Glance
             </h3>
-            <p className="text-[11px] text-[#0C1B33]/40 mt-0.5">
+            <p className="text-[11px] text-[#4F5B70] mt-0.5">
               Citywide zone context and custom report tools
             </p>
           </div>
@@ -99,7 +99,7 @@ export default function IncentiveGlance() {
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
-          className={`text-[#0C1B33]/30 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`text-[#4F5B70] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         >
           <polyline points="6 9 12 15 18 9" />
         </svg>
@@ -128,10 +128,10 @@ export default function IncentiveGlance() {
                 key={i}
                 className={`px-6 py-4 ${i < 2 ? "border-r border-[#0C1B33]/6" : ""}`}
               >
-                <div className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 mb-1">
+                <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1">
                   {stat.label}
                 </div>
-                <div className="font-mono-bureau text-lg text-[#0C1B33]/80">
+                <div className="font-mono-bureau text-lg text-[#0C1B33]">
                   {stat.value}
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function IncentiveGlance() {
 
           {/* Zone coverage bars */}
           <div className="border-t border-[#0C1B33]/8 px-6 py-5">
-            <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#2563EB]/40 mb-4">
+            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-4">
               Common Zone Layers — Chicago
             </div>
             <div className="space-y-2.5">
@@ -152,7 +152,7 @@ export default function IncentiveGlance() {
                       className="w-2 h-2 flex-shrink-0"
                       style={{ backgroundColor: ZONE_COLORS[key] }}
                     />
-                    <span className="text-[11px] text-[#0C1B33]/60 w-44 truncate">
+                    <span className="text-[11px] text-[#4F5B70] w-44 truncate">
                       {z.label}
                     </span>
                     <div className="flex-1 h-1.5 bg-[#0C1B33]/6 overflow-hidden">
@@ -165,7 +165,7 @@ export default function IncentiveGlance() {
                         }}
                       />
                     </div>
-                    <span className="font-mono-bureau text-[10px] tracking-[0.08em] uppercase text-[#0C1B33]/45 w-16 text-right">
+                    <span className="font-mono-bureau text-[12px] tracking-[0.08em] uppercase text-[#4F5B70] w-16 text-right">
                       {coverageLabel(z.pct)}
                     </span>
                   </div>
@@ -177,16 +177,16 @@ export default function IncentiveGlance() {
           {/* Report CTA */}
           <div className="border-t border-[#0C1B33]/8 px-6 py-4 flex items-center justify-between">
             <div>
-              <div className="text-[12px] text-[#0C1B33]/70">
+              <div className="text-[12px] text-[#0C1B33]">
                 Chicago Site Incentive Report
               </div>
-              <div className="text-[11px] text-[#0C1B33]/35 mt-0.5">
+              <div className="text-[11px] text-[#4F5B70] mt-0.5">
                 Start with project goals, readiness, incentives, and next steps
               </div>
             </div>
             <a
               href="/report?source=map_inline_card"
-              className="flex items-center gap-2 bg-[#0C1B33] text-white px-4 py-2 text-[11px] font-mono-bureau tracking-[0.1em] uppercase hover:bg-[#1E3054] transition-colors"
+              className="flex items-center gap-2 bg-[#0C1B33] text-white px-4 py-2 text-[12px] font-mono-bureau tracking-[0.06em] uppercase hover:bg-[#1E3054] transition-colors"
             >
               <svg
                 width="14"
