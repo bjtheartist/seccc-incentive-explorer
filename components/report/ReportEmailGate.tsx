@@ -538,7 +538,7 @@ export function ReportEmailGate({
       className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto border border-[#0C1B33]/12 bg-white p-0 text-[#0C1B33] shadow-2xl backdrop:bg-black/55 backdrop:backdrop-blur-[2px] print:hidden"
     >
       <header className="bg-[#0C1B33] px-5 py-5 text-white sm:px-[26px] sm:py-5">
-        <p className="font-mono-bureau text-[8.5px] uppercase tracking-[0.14em] text-white/55">
+        <p className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-white/55">
           Chicago Incentive Explorer
         </p>
         <h2
@@ -548,14 +548,14 @@ export function ReportEmailGate({
           Your report is ready
         </h2>
         {report.metadata?.address && (
-          <p className="mt-1 text-[12.5px] text-white/65">{report.metadata.address}</p>
+          <p className="mt-1 text-[15px] text-white/65">{report.metadata.address}</p>
         )}
       </header>
 
       <div className="flex flex-col gap-4 px-5 py-[22px] sm:px-[26px]">
         {/* Persona row (mandatory per spec — see the pre-selection note above). */}
         <div data-testid="report-email-gate-persona-row">
-          <span className="mb-2 block font-mono-bureau text-[9px] uppercase tracking-[0.14em] text-[#0C1B33]">
+          <span className="mb-2 block font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#0C1B33]">
             Which best describes you?
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -568,10 +568,10 @@ export function ReportEmailGate({
                   aria-pressed={selected}
                   disabled={isBusy}
                   onClick={() => selectPersonaChip(chip.id)}
-                  className={`font-mono-bureau text-[9px] tracking-[0.12em] uppercase px-3 py-1.5 border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 ${
+                  className={`font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-3 py-1.5 border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 ${
                     selected
                       ? "border-[#2563EB] text-[#2563EB] bg-[#2563EB]/[0.06]"
-                      : "border-[#0C1B33]/18 text-[#0C1B33]/55 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+                      : "border-[#0C1B33]/18 text-[#4F5B70] hover:border-[#2563EB]/40 hover:text-[#2563EB]"
                   }`}
                 >
                   {chip.label}
@@ -583,7 +583,7 @@ export function ReportEmailGate({
 
         {/* Goals row (mandatory, ≥1 of 8 grouped chips — spec §A). */}
         <div data-testid="report-email-gate-goal-row">
-          <span className="mb-2 block font-mono-bureau text-[9px] uppercase tracking-[0.14em] text-[#0C1B33]">
+          <span className="mb-2 block font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#0C1B33]">
             What brings you here? (Pick up to 2 — or just looking)
           </span>
           <div className="flex flex-wrap gap-2">
@@ -597,13 +597,13 @@ export function ReportEmailGate({
                   aria-pressed={selected}
                   disabled={isBusy}
                   onClick={() => toggleGoalChip(chip.id)}
-                  className={`text-[12.5px] px-3.5 py-2.5 border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 ${
+                  className={`text-[15px] px-3.5 py-2.5 border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 ${
                     isLooking ? "border-dashed" : "border-solid"
                   } ${
                     selected
                       ? "border-[#2563EB] bg-[#2563EB]/[0.06] text-[#0C1B33]"
                       : isLooking
-                        ? "border-[#5A6478] bg-[#FAF9F6] text-[#5A6478]"
+                        ? "border-[#5A6478] bg-[#FAF9F6] text-[#4F5B70]"
                         : "border-[#D8DDE6] bg-white text-[#0C1B33] hover:border-[#0C1B33]/35"
                   }`}
                 >
@@ -617,7 +617,7 @@ export function ReportEmailGate({
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-700"
+            className="flex items-start gap-2 border border-red-200 bg-red-50 px-4 py-3 text-[15px] leading-relaxed text-red-700"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{error}</span>
@@ -631,7 +631,7 @@ export function ReportEmailGate({
             data-testid="report-email-gate-view"
             onClick={handleViewReport}
             disabled={!canProceed}
-            className="flex w-full items-center justify-center gap-2 bg-[#0C1B33] px-[13px] py-[13px] font-mono-bureau text-[10.5px] uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#0C1B33]/85 disabled:cursor-not-allowed disabled:bg-[#C6CCD8] disabled:hover:bg-[#C6CCD8]"
+            className="flex w-full items-center justify-center gap-2 bg-[#0C1B33] px-[13px] py-[13px] font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#0C1B33]/85 disabled:cursor-not-allowed disabled:bg-[#C6CCD8] disabled:hover:bg-[#C6CCD8]"
           >
             {viewStatus === "preparing" ? (
               <>
@@ -645,7 +645,7 @@ export function ReportEmailGate({
           {!selectionComplete && (
             <p
               data-testid="report-email-gate-helper"
-              className="mt-1.5 text-center text-[10.5px] text-[#5A6478]"
+              className="mt-1.5 text-center text-[13px] text-[#4F5B70]"
             >
               Pick what brings you here to continue
             </p>
@@ -654,7 +654,7 @@ export function ReportEmailGate({
 
         {/* Want a hand? (Optional) — spec anatomy item 5. */}
         <div className="flex flex-col gap-2.5 border border-[#E4ECF7] bg-[#EFF3FB] px-[15px] py-[13px]">
-          <span className="font-mono-bureau text-[8.5px] uppercase tracking-[0.14em] text-[#5A6478]">
+          <span className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
             Want a hand? (Optional)
           </span>
           <div className="flex gap-2">
@@ -665,7 +665,7 @@ export function ReportEmailGate({
               autoComplete="name"
               disabled={isBusy}
               placeholder="Name"
-              className="min-w-0 flex-1 border border-[#D8DDE6] bg-white px-3 py-2.5 text-[12px] outline-none placeholder:text-[#0C1B33]/40 focus:border-[#2563EB] disabled:opacity-55"
+              className="min-w-0 flex-1 border border-[#D8DDE6] bg-white px-3 py-2.5 text-[14px] outline-none placeholder:text-[#0C1B33]/40 focus:border-[#2563EB] disabled:opacity-55"
             />
             <input
               type="email"
@@ -678,7 +678,7 @@ export function ReportEmailGate({
               disabled={isBusy}
               placeholder="you@business.com"
               aria-invalid={Boolean(supportEmailError)}
-              className={`min-w-0 flex-[1.4] border bg-white px-3 py-2.5 text-[12px] outline-none placeholder:text-[#0C1B33]/40 focus:border-[#2563EB] disabled:opacity-55 ${
+              className={`min-w-0 flex-[1.4] border bg-white px-3 py-2.5 text-[14px] outline-none placeholder:text-[#0C1B33]/40 focus:border-[#2563EB] disabled:opacity-55 ${
                 supportEmailError ? "border-red-400" : "border-[#D8DDE6]"
               }`}
             />
@@ -694,21 +694,21 @@ export function ReportEmailGate({
               disabled={isBusy}
               className="h-3.5 w-3.5 shrink-0 accent-[#2563EB]"
             />
-            <span className="text-[12px] text-[#0C1B33]">
+            <span className="text-[14px] text-[#0C1B33]">
               I&rsquo;d like 1-on-1 support working through this report
             </span>
           </label>
-          <p className="text-[10px] text-[#5A6478]">
+          <p className="text-[13px] text-[#4F5B70]">
             A real person from the Southeast Chicago Chamber of Commerce will follow up within 48
             hours.
           </p>
           {supportEmailError && (
-            <p role="alert" className="text-[10px] text-red-600">
+            <p role="alert" className="text-[13px] text-red-600">
               {supportEmailError}
             </p>
           )}
           {supportStatus === "error" && supportError && (
-            <p role="alert" className="text-[10px] text-red-600">
+            <p role="alert" className="text-[13px] text-red-600">
               {supportError}
             </p>
           )}
@@ -727,8 +727,8 @@ export function ReportEmailGate({
         {/* Come back anytime — spec anatomy item 6. */}
         <div className="flex items-center justify-between gap-2.5 border-t border-[#E4ECF7] pt-3">
           <div>
-            <p className="text-[11.5px] font-semibold text-[#0C1B33]">Come back anytime</p>
-            <p className="text-[10.5px] text-[#5A6478]">
+            <p className="text-[14px] font-semibold text-[#0C1B33]">Come back anytime</p>
+            <p className="text-[13px] text-[#4F5B70]">
               Save this report and pick up right where you left off.
             </p>
           </div>
@@ -737,7 +737,7 @@ export function ReportEmailGate({
             data-testid="report-email-gate-save"
             onClick={handleSaveReport}
             disabled={!canProceed}
-            className="whitespace-nowrap border border-[#0C1B33]/25 px-[13px] py-2 font-mono-bureau text-[9.5px] uppercase tracking-[0.1em] text-[#0C1B33] transition-colors hover:border-[#0C1B33]/45 disabled:cursor-not-allowed disabled:border-[#C6CCD8] disabled:text-[#C6CCD8]"
+            className="whitespace-nowrap border border-[#0C1B33]/25 px-[13px] py-2 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#0C1B33] transition-colors hover:border-[#0C1B33]/45 disabled:cursor-not-allowed disabled:border-[#C6CCD8] disabled:text-[#C6CCD8]"
           >
             {saveStatus === "preparing" ? "Saving..." : "Save my report"}
           </button>
@@ -749,7 +749,7 @@ export function ReportEmailGate({
             reminder-send infra — see FundingWindowChart.tsx's own doc
             comment). The claim-surface rule outranks the board here:
             this copy names only what actually lives inside the report. */}
-        <p className="text-center text-[11px] text-[#5A6478]">
+        <p className="text-center text-[14px] text-[#4F5B70]">
           PDF &amp; email tools live inside the report — where you can see what they&rsquo;re
           about
         </p>

@@ -33,7 +33,7 @@ import { normalizePin14 } from "@/lib/cook-viewer";
  */
 
 const PRIMARY_LINK_CLASS =
-  "inline-flex min-h-11 items-center justify-center gap-2 bg-[#2563EB] px-6 py-3 font-mono-bureau text-[10px] tracking-[0.15em] uppercase text-white transition-colors hover:bg-[#1D4ED8]";
+  "inline-flex min-h-11 items-center justify-center gap-2 bg-[#2563EB] px-6 py-3 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-white transition-colors hover:bg-[#1D4ED8]";
 
 /**
  * In-flow cross-link rendered below the report content. A verified Cook

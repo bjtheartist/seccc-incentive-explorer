@@ -105,10 +105,10 @@ describe("Header — Generate Report primary CTA", () => {
     expect(cta).not.toContain('role="menuitem"');
   });
 
-  it("takes the active ring on /report", () => {
+  it("is marked as the current page on /report", () => {
     const active = render("/report").match(/<a[^>]*href="\/report"[^>]*>/)?.[0] ?? "";
-    expect(active).toContain("ring-2");
-    expect(active).toContain("ring-[#2563EB]/30");
+    expect(active).toContain('aria-current="page"');
+    expect(cta).not.toContain("aria-current");
   });
 });
 
@@ -141,21 +141,23 @@ describe("Header — dropdown ARIA wiring", () => {
   });
 });
 
+/** The active group is blue at rest, not only on hover. */
+const ACTIVE = /[\s"]text-\[#2563EB\]/;
+
 describe("Header — active group indicator", () => {
   it("highlights the group owning the current route", () => {
     const html = render("/programs");
     const trigger =
       html.match(/<button[^>]*id="nav-trigger-eligibility"[^>]*>/)?.[0] ?? "";
-    expect(trigger).toContain("ring-2");
-    expect(trigger).toContain("ring-[#2563EB]/30");
+    expect(trigger).toMatch(ACTIVE);
   });
 
   it("highlights on a nested member route", () => {
     const html = render("/vacancy/60617/areas");
     const site = html.match(/<button[^>]*id="nav-trigger-site"[^>]*>/)?.[0] ?? "";
     const data = html.match(/<button[^>]*id="nav-trigger-data"[^>]*>/)?.[0] ?? "";
-    expect(site).toContain("ring-[#2563EB]/30");
-    expect(data).not.toContain("ring-[#2563EB]/30");
+    expect(site).toMatch(ACTIVE);
+    expect(data).not.toMatch(ACTIVE);
   });
 
   it("highlights the data group and Permit Activity item for every neighborhood", () => {
@@ -163,7 +165,7 @@ describe("Header — active group indicator", () => {
     const data = html.match(/<button[^>]*id="nav-trigger-data"[^>]*>/)?.[0] ?? "";
     const permits = html.match(/<a[^>]*href="\/permit-activity"[^>]*>/)?.[0] ?? "";
 
-    expect(data).toContain("ring-[#2563EB]/30");
+    expect(data).toMatch(ACTIVE);
     expect(permits).toContain('aria-current="page"');
     expect(permits).toContain("bg-[#EFF3FB]");
   });
@@ -174,12 +176,14 @@ describe("Header — active group indicator", () => {
     const investment =
       html.match(/<a[^>]*href="\/public-investment-analysis"[^>]*>/)?.[0] ?? "";
 
-    expect(data).toContain("ring-[#2563EB]/30");
+    expect(data).toMatch(ACTIVE);
     expect(investment).toContain('aria-current="page"');
   });
 
   it("highlights nothing on the home route", () => {
     const html = render("/");
-    expect(html).not.toContain("ring-[#2563EB]/30");
+    const triggers = html.match(/<button[^>]*id="nav-trigger-[^>]*>/g) ?? [];
+    expect(triggers).toHaveLength(3);
+    for (const trigger of triggers) expect(trigger).not.toMatch(ACTIVE);
   });
 });

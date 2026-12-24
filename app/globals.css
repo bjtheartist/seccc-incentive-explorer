@@ -701,6 +701,9 @@ body.printing-brief #brief-overlay {
     opacity: 0.5;
     word-break: break-all;
   }
+  .print-url[href^="tel:"]::after {
+    content: none;
+  }
 
   .print-url svg {
     display: none !important;
@@ -751,4 +754,158 @@ body.printing-brief #brief-overlay {
   [data-slot="accordion-trigger"] svg {
     display: none !important;
   }
+}
+
+/* ── New facade: shared drawings, hero and footer ─────── */
+.facade-dome {
+  --h: clamp(210px, 33vw, 440px);
+  height: var(--h);
+  width: calc(var(--h) * 3);
+  max-width: 100%;
+  margin-inline: auto;
+  background: 50% 100% / auto 101% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.facade-hero-map {
+  position: absolute;
+  inset: 0;
+  background: url('/facade/hero.webp') 0 40% / cover;
+  animation: facade-arrive 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.facade-hero-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 74% at 53% 46%, rgba(12, 27, 51, 0.9), rgba(12, 27, 51, 0.3) 78%),
+    linear-gradient(transparent 62%, #0C1B33);
+}
+.facade-hero-spot {
+  position: absolute;
+  left: 14.5%;
+  top: 57%;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  box-shadow: 0 0 0 5px rgba(143, 178, 245, 0.35), 0 0 46px 14px rgba(143, 178, 245, 0.75);
+  animation: facade-lit 1.2s 2s both;
+}
+@keyframes facade-arrive {
+  from { clip-path: inset(0 76% 0 0); opacity: 0.2; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+@keyframes facade-lit { from { opacity: 0; transform: scale(0.3); } }
+.facade-streets {
+  position: absolute;
+  inset: 0 0 clamp(210px, 33vw, 440px) -150px;
+  background: url('/facade/streets.webp') 0 40% / cover;
+  mask-image:
+    linear-gradient(#000 62%, transparent 96%),
+    linear-gradient(90deg, #000 calc(50% - 560px), rgba(0, 0, 0, 0.14) calc(50% - 440px));
+  mask-composite: intersect;
+}
+.facade-footer-pic { position: relative; height: 150px; overflow: hidden; }
+.facade-footer-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
+.facade-footer-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#FAF9F6, transparent 26%, transparent 66%, #FAF9F6);
+}
+@media (max-width: 1100px) {
+  .facade-streets {
+    left: 0;
+    opacity: 0.15;
+    mask-image: linear-gradient(#000 40%, transparent 80%);
+    mask-composite: add;
+  }
+}
+@media (max-width: 760px) {
+  .facade-hero-spot { display: none; }
+  .facade-hero-map { background-position: 0 30%; }
+  .facade-hero-map::after {
+    background: linear-gradient(rgba(12, 27, 51, 0.72), rgba(12, 27, 51, 0.86) 60%, #0C1B33);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .facade-hero-map, .facade-hero-spot { animation: none; }
+}
+.facade-band { position: relative; overflow: hidden; background: #0C1B33; }
+.facade-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 27, 51, 0.55), #0C1B33 46%),
+    url('/facade/hero.webp') 0 34% / cover;
+}
+.facade-status { display: inline-flex; align-items: baseline; gap: 8px; font-size: 14px; color: #0C1B33; }
+.facade-status::before { content: ""; width: 8px; height: 8px; flex: none; background: #9aa3b2; }
+.facade-status.open::before { background: #15915F; }
+.facade-status.pending::before { background: #C98A12; }
+.facade-status.caution { color: #4F5B70; }
+/* Report action rail: a scrolling row on phones, a column beside the sheet on
+   desktop. Buttons come from several components, so the shape is set here. */
+.facade-rail { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.facade-rail :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  width: auto;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1px solid rgba(12, 27, 51, 0.3);
+  background: #fff;
+  color: #0C1B33;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.facade-rail :is(button, a) svg { display: none; }
+/* One program per row in the report: name, status, then a plus that opens it. */
+.facade-program-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.facade-program-summary::-webkit-details-marker { display: none; }
+.facade-program-summary::after {
+  content: "+";
+  grid-column: 2;
+  grid-row: 1;
+  color: #2563EB;
+  font-size: 20px;
+  line-height: 1;
+}
+.facade-program-summary > :nth-child(1) { grid-area: 1 / 1; }
+.facade-program-summary > :nth-child(2) { grid-area: 2 / 1; }
+details[open] > .facade-program-summary::after { content: "–"; }
+.facade-program-summary:hover { color: #2563EB; }
+.facade-program-summary:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+@media (min-width: 721px) {
+  .facade-program-summary { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 20px; }
+  .facade-program-summary::after { grid-column: 3; }
+  .facade-program-summary > :nth-child(2) { grid-area: 1 / 2; }
+}
+.facade-rail :is(button, a):hover { border-color: #2563EB; color: #2563EB; background: #fff; }
+.facade-rail > :first-child { border-color: #2563EB; background: #2563EB; color: #fff; }
+.facade-rail > :first-child:hover { background: #1d4ed8; color: #fff; }
+@media (min-width: 1024px) {
+  .facade-rail { flex-direction: column; overflow: visible; }
+  .facade-rail > *, .facade-rail :is(button, a) { width: 100%; }
+  .facade-rail :is(button, a) { white-space: normal; }
+}
+/* Zoom buttons (and Mapbox's logo) clear the layers panel on wide screens. */
+@media (min-width: 768px) {
+  .mapboxgl-map .mapboxgl-ctrl-bottom-left { left: 356px; bottom: 10px; }
 }

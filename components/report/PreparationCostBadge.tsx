@@ -17,13 +17,13 @@ export function PreparationCostBadge({ signal, label = "Preparation", showLabelO
   // were actually classified and which were not, without reading a tooltip.
   const unknown = signal.tier === DOCUMENT_PREPARATION_COST_UNKNOWN_TIER;
   const tone = unknown
-    ? "border-[#0C1B33]/20 bg-[#0C1B33]/[0.03] text-[#0C1B33]/60"
+    ? "border-[#0C1B33]/20 bg-[#0C1B33]/[0.03] text-[#4F5B70]"
     : "border-[#2563EB]/25 bg-[#2563EB]/[0.05] text-[#1D4ED8]";
   const spoken = unknown ? `${label} cost not determined` : `${label} cost ${signal.tier}`;
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 border px-2 py-0.5 font-mono-bureau text-[8px] uppercase tracking-[0.1em] ${tone}`}
+      className={`inline-flex shrink-0 items-center gap-1 border px-2 py-0.5 font-mono-bureau text-[12px] uppercase tracking-[0.06em] ${tone}`}
       title={`${label}: ${signal.basis}`}
       aria-label={`${spoken}. ${signal.basis}`}
     >

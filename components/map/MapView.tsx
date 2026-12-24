@@ -5,7 +5,6 @@ import mapboxgl from "mapbox-gl";
 import type { MapboxOverlay } from "@deck.gl/mapbox";
 import dynamic from "next/dynamic";
 import type { Layer, PickingInfo } from "@deck.gl/core";
-import { Layers } from "lucide-react";
 import { ZONE_COLORS, ZONE_KEYS, ZONE_TILESET_IDS, ZONING_CATEGORIES, VACANT_COLORS } from "@/lib/constants";
 import { OWNER_TYPE_COLORS, presentOwnerTypesInOrder, type OwnerType } from "@/lib/owner-classify";
 import { describeClassCode, describeParcelType } from "@/lib/parcel-classes";
@@ -15,6 +14,7 @@ import type { ParcelData, DistrictData, SafeMapProgramMatch } from "@/lib/types"
 import MapboxDraw from "@mapbox/mapbox-gl-draw";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import MapSearch from "./MapSearch";
+import { SearchDock } from "./SearchDock";
 import MapLegendPanel from "./MapLegendPanel";
 import MapMobileSheet from "./MapMobileSheet";
 import { buildMapVacancySelectionEvidence } from "./map-vacancy-selection";
@@ -1222,7 +1222,9 @@ export default function MapView() {
     });
     map.getCanvas().addEventListener("webglcontextlost", () => failMap("context-lost"));
 
-    map.addControl(new mapboxgl.NavigationControl(), "bottom-right");
+    // On wide screens the bottom-right corner belongs to the snapshot panel.
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    map.addControl(new mapboxgl.NavigationControl(), wide ? "bottom-left" : "bottom-right");
     mapRef.current = map;
 
     // See the mapIdle state doc comment above.
@@ -3333,6 +3335,11 @@ export default function MapView() {
         searchMarkerRef.current.remove();
       }
 
+      // On phones the search sits above the map: bring the map into view.
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        containerRef.current?.scrollIntoView?.({ block: "end", behavior: "smooth" });
+      }
+
       // Fly to location
       map.flyTo({
         center: [result.lon, result.lat],
@@ -4650,7 +4657,7 @@ export default function MapView() {
   ) : null;
 
   return (
-    <div className="relative w-full h-[calc(100vh-56px)] supports-[height:100dvh]:h-[calc(100dvh-56px)] md:h-[calc(100vh-220px)] min-h-[520px]">
+    <div className="relative w-full h-[max(520px,calc(100svh-150px))] md:h-[clamp(640px,calc(100vh-170px),900px)]">
       {mapFailure && <MapRenderFallback reason={mapFailure} />}
       {/* Map container */}
       <div
@@ -4674,7 +4681,7 @@ export default function MapView() {
               />
             ))}
           </div>
-          <span className="font-mono-bureau text-[10px] tracking-[0.25em] uppercase text-[#0C1B33]/35">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
             Loading the map
           </span>
         </div>
@@ -4682,10 +4689,12 @@ export default function MapView() {
 
       {/* Search bar */}
       {loaded && !polygonPanelOpen && (
-        <MapSearch
-          onResult={handleSearchResult}
-          onQueryChange={setSearchQuery}
-        />
+        <SearchDock>
+          <MapSearch
+            onResult={handleSearchResult}
+            onQueryChange={setSearchQuery}
+          />
+        </SearchDock>
       )}
 
       {/* Map header cluster — the legend toggle (desktop) and the map tour's
@@ -4694,39 +4703,34 @@ export default function MapView() {
           screen while it is offered. It is gated on `loaded` for the same
           reason MapSearch is — the tour cannot start before the map's own
           anchors exist. */}
-      <div className="absolute top-3 left-3 z-30 flex items-center gap-2">
+      <div className="absolute left-3 top-3 z-30 flex items-center gap-2 md:left-5 md:top-5">
         <button
           data-tour="map-layer-control"
           onClick={() => setLegendOpen((o) => !o)}
-          className="hidden md:block bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-1.5 font-mono-bureau text-[10px] tracking-[0.15em] uppercase text-[#0C1B33]/70 hover:text-[#0C1B33] transition-colors"
+          className="hidden md:block bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-1.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors"
         >
           {legendOpen ? "Hide Legend" : "Show Legend"}
         </button>
-        {loaded && <MapTourButton />}
-      </div>
-
-      {/* Mobile control cluster — compact icon buttons (top-right) */}
-      {loaded && (
-        <div className="md:hidden absolute top-32 right-3 z-10 flex flex-col gap-2">
+        {loaded && (
           <button
             onClick={() => { setLegendOpen((o) => !o); setSnapshotOpen(false); }}
             data-tour="map-layer-control"
             aria-label="Map layers"
-            className={`w-11 h-11 flex items-center justify-center rounded-full backdrop-blur border shadow-md transition-colors touch-manipulation ${
-              legendOpen ? "bg-[#2563EB] text-white border-[#2563EB]" : "bg-white/95 text-[#0C1B33]/70 border-[#0C1B33]/10"
-            }`}
+            aria-expanded={legendOpen}
+            className="h-11 touch-manipulation border border-[#0C1B33]/15 bg-white px-5 text-base text-[#0C1B33] md:hidden"
           >
-            <Layers className="w-5 h-5" />
+            Layers
           </button>
-        </div>
-      )}
+        )}
+        {loaded && <MapTourButton />}
+      </div>
 
       {/* Interaction hint */}
-      <div data-tour="map-inspect" className="absolute bottom-3 left-3 z-10 bg-white/90 backdrop-blur border border-[#0C1B33]/10 px-3 py-1.5 font-mono-bureau text-[9px] md:text-[9px] tracking-[0.1em] text-[#0C1B33]/40 hidden md:block">
+      <div data-tour="map-inspect" className="absolute bottom-5 left-[470px] z-10 hidden bg-white px-3.5 py-2.5 text-sm text-[#0C1B33] lg:block">
         Click anywhere for area data &middot; Right-click for zoning
       </div>
       {/* Mobile hint */}
-      <div className="absolute bottom-3 left-3 z-10 backdrop-blur border px-3 py-1.5 font-mono-bureau text-[10px] tracking-[0.1em] md:hidden bg-white/90 text-[#0C1B33]/45 border-[#0C1B33]/10">
+      <div className="absolute bottom-10 left-3 z-10 bg-white px-3 py-2 text-sm text-[#0C1B33] md:hidden">
         Tap the map for area data
       </div>
 
@@ -4963,14 +4967,14 @@ export default function MapView() {
         polygonResults ? (
           <button
             onClick={() => setPolygonPanelOpen(true)}
-            className="absolute top-32 md:top-14 left-3 md:left-auto right-auto md:right-3 z-50 min-h-11 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-2 font-mono-bureau text-[10px] tracking-[0.15em] uppercase text-[#0C1B33]/70 hover:text-[#0C1B33] transition-colors shadow-sm"
+            className="absolute top-16 md:top-14 left-3 md:left-auto right-auto md:right-3 z-40 min-h-11 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-2 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors shadow-sm"
           >
             Area Analysis
           </button>
         ) : (
           <button
             onClick={() => setSnapshotOpen(true)}
-            className="hidden md:block absolute top-3 right-3 z-10 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-1.5 font-mono-bureau text-[10px] tracking-[0.15em] uppercase text-[#0C1B33]/70 hover:text-[#0C1B33] transition-colors"
+            className="hidden md:block absolute right-5 top-5 z-10 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-1.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors"
           >
             Location Snapshot
           </button>
@@ -4991,10 +4995,10 @@ export default function MapView() {
       {/* Draw mode instruction banner */}
       {drawMode && loaded && (
         <div className="absolute top-28 md:top-12 left-1/2 -translate-x-1/2 z-20 bg-[#2563EB] text-white px-4 py-2 rounded-b shadow-md text-center">
-          <div className="font-mono-bureau text-[10px] tracking-[0.15em] uppercase">
+          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase">
             Click or tap to place points — select the first point to finish
           </div>
-          <div className="text-[9px] opacity-70 mt-0.5">
+          <div className="text-[12px] mt-0.5">
             Draw a shape around the area you want to analyze
           </div>
         </div>
@@ -5032,15 +5036,15 @@ export default function MapView() {
               setSnapshotOpen(false);
             }
           }}
-          className={`absolute bottom-16 left-3 md:bottom-24 md:right-3 md:left-auto z-10 backdrop-blur border px-3 py-2 md:py-1.5 font-mono-bureau tracking-[0.15em] uppercase transition-colors ${
+          className={`absolute bottom-16 left-3 md:bottom-24 md:right-3 md:left-auto z-10 backdrop-blur border px-3 py-2 md:py-1.5 font-mono-bureau tracking-[0.06em] uppercase transition-colors ${
             drawMode
               ? "bg-[#2563EB] text-white border-[#2563EB]"
-              : "bg-white/95 text-[#0C1B33]/70 border-[#0C1B33]/10 hover:text-[#0C1B33]"
+              : "bg-white/95 text-[#0C1B33] border-[#0C1B33]/10 hover:text-[#0C1B33]"
           }`}
         >
-          <span className="text-[11px] md:text-[10px]">{drawMode ? "Cancel Draw" : "Draw Area"}</span>
+          <span className="text-[14px] md:text-[13px]">{drawMode ? "Cancel Draw" : "Draw Area"}</span>
           {!drawMode && (
-            <span className="hidden md:block text-[8px] opacity-50 tracking-[0.1em] mt-0.5">
+            <span className="hidden md:block text-[12px] text-[#4F5B70] tracking-[0.1em] mt-0.5">
               Analyze vacant properties
             </span>
           )}

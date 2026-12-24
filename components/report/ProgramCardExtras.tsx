@@ -36,25 +36,25 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
     <div className="space-y-2.5">
       {hasWorksWith && (
         <div>
-          <span className="font-mono-bureau text-[8px] tracking-[0.2em] uppercase text-[#0C1B33]/25 block mb-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             Can combine with
           </span>
           <div className="flex flex-col gap-1.5">
             {item.worksWith!.map((entry) => (
               <div key={entry.label} className="flex flex-col">
-                <span className="font-mono-bureau text-[9px] tracking-[0.06em] uppercase text-[#0C1B33]/55 border border-[#0C1B33]/15 px-2 py-1 self-start">
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] border border-[#0C1B33]/15 px-2 py-1 self-start">
                   {entry.label}
                 </span>
                 {/* Gate finding 21 (minor): detail used to be hover-only
                     (title=), invisible on touch and in print. Rendered
                     visibly beneath the chip instead. */}
                 {entry.detail && (
-                  <span className="mt-0.5 text-[10px] text-[#0C1B33]/40 leading-relaxed">{entry.detail}</span>
+                  <span className="mt-0.5 text-[13px] text-[#4F5B70] leading-relaxed">{entry.detail}</span>
                 )}
               </div>
             ))}
           </div>
-          <p className="mt-1 text-[10px] text-[#0C1B33]/40 leading-relaxed">
+          <p className="mt-1 text-[13px] text-[#4F5B70] leading-relaxed">
             Stacking rules vary — confirm combinations with each administrator.
           </p>
         </div>
@@ -66,17 +66,17 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
           could not stay in Face). Same fields (buildNextStep/
           buildPrimaryContact), only the position changed. */}
       {hasNextStep && (
-        <div className="flex flex-col gap-1 border-t border-[#0C1B33]/8 pt-2.5">
+        <div className="flex flex-col gap-1 pt-1">
           {item.nextStep && (
-            <span className="text-[11.5px] leading-relaxed text-[#0C1B33]/60">
-              <span className="font-mono-bureau text-[8px] tracking-[0.14em] uppercase text-[#0C1B33]/35 mr-1.5">
+            <span className="text-[14px] leading-relaxed text-[#4F5B70]">
+              <span className="block text-sm font-semibold text-[#0C1B33]">
                 Next step
               </span>
               {item.nextStep}
             </span>
           )}
           {item.primaryContact && (
-            <span className="text-[11px] text-[#0C1B33]/50">
+            <span className="text-[14px] text-[#4F5B70]">
               {item.primaryContact.agency}
               {item.primaryContact.phone ? ` · ${item.primaryContact.phone}` : ""}
               {item.primaryContact.email ? ` · ${item.primaryContact.email}` : ""}
@@ -87,16 +87,16 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
 
       {hasExpectations && (
         <div>
-          <span className="font-mono-bureau text-[8px] tracking-[0.2em] uppercase text-[#0C1B33]/25 block mb-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             What to expect
           </span>
-          <p className="text-[11px] text-[#0C1B33]/50 leading-relaxed">{item.expectations}</p>
+          <p className="text-[14px] text-[#4F5B70] leading-relaxed">{item.expectations}</p>
         </div>
       )}
 
       {hasVerifySources && (
-        <div className="border-t border-[#0C1B33]/8 pt-2.5">
-          <span className="font-mono-bureau text-[8px] tracking-[0.2em] uppercase text-[#0C1B33]/25 block mb-1">
+        <div className="pt-1">
+          <span className="block text-sm font-semibold text-[#0C1B33] mb-1">
             Verify at the source
           </span>
           <div className="space-y-1">
@@ -106,19 +106,19 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 text-[11px] text-[#2563EB] hover:underline print-url"
+                className="flex items-center justify-between gap-2 text-[14px] text-[#2563EB] hover:underline print-url"
               >
                 <span className="flex items-center gap-1.5">
                   <ExternalLink className="w-3 h-3 flex-shrink-0" aria-hidden="true" />
                   {source.label}
                 </span>
                 {source.dated && (
-                  <span className="font-mono-bureau text-[9px] text-[#0C1B33]/35">{source.dated}</span>
+                  <span className="font-mono-bureau text-[12px] text-[#4F5B70]">{source.dated}</span>
                 )}
               </a>
             ))}
           </div>
-          <p className="mt-1.5 text-[9px] text-[#0C1B33]/35">
+          <p className="mt-1.5 text-[12px] text-[#4F5B70]">
             Every figure above traces to a public record.
           </p>
         </div>

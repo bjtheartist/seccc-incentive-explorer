@@ -4,21 +4,15 @@ import { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ExternalLink,
-  ChevronDown,
-  ChevronUp,
-  X,
   AlertTriangle,
   ArrowRight,
   Printer,
-  CalendarOff,
 } from "lucide-react";
 import Link from "next/link";
 import type { PublicProgramView } from "@/lib/program-public";
-import { ZONE_COLORS, LEVEL_COLORS } from "@/lib/constants";
+import { LEVEL_COLORS } from "@/lib/constants";
 import type { ProgramLevel } from "@/lib/types";
 import { INDUSTRIES, getIndustryById } from "@/lib/industries-data";
-import LevelBadge from "@/components/LevelBadge";
-import LearningPathwayButton from "@/components/learn/LearningPathwayButton";
 // review5 S1: imported from lib/program-slug.ts, NOT lib/programs-data.ts —
 // that module also exports getProgramsSync(), which require()s the full
 // internal catalog. This client component must never be reachable to that
@@ -45,7 +39,16 @@ import { useLiveNow } from "@/components/programs/useLiveNow";
 // bundle. See docs/eligibility-claims-acceptance.md's S1 resolution note.
 import programsPublicData from "@/public/data/programs-public.json";
 
-const LEVELS = ["All", "Federal", "State", "County", "City", "Utility"] as const;
+// The list is grouped by these, so a level missing here would hide its programs.
+const LEVELS: readonly string[] = [
+  "All",
+  "Federal",
+  "State",
+  "County",
+  "City",
+  "Utility",
+  "Nonprofit / CDFI",
+];
 const INITIAL_PROGRAMS = programsPublicData.programs as unknown as PublicProgramView[];
 
 const OPEN_INTAKE_STATES = new Set(["open", "rolling"]);
@@ -70,21 +73,29 @@ function programHref(program: PublicProgramView): string {
   return `/programs/${slugifyProgramName(program.name) || program.id}`;
 }
 
-function statusLabel(
-  program: PublicProgramView,
-): { text: string; tone: "open" | "caution"; icon: "calendar" | "alert" } {
+function statusLabel(program: PublicProgramView): {
+  text: string;
+  tone: "open" | "pending" | "caution";
+} {
   const status = program.intake.status;
-  if (OPEN_INTAKE_STATES.has(status)) return { text: "Open", tone: "open", icon: "alert" };
+  if (OPEN_INTAKE_STATES.has(status)) return { text: "Open", tone: "open" };
   switch (status) {
     case "closed":
-      return { text: "Closed", tone: "caution", icon: "calendar" };
+      return { text: "Closed", tone: "caution" };
     case "lapsed":
-      return { text: "Lapsed", tone: "caution", icon: "calendar" };
+      return { text: "Lapsed", tone: "caution" };
     case "pending":
-      return { text: "Pending", tone: "caution", icon: "alert" };
+      return { text: "Pending", tone: "pending" };
     default:
-      return { text: "Status not established", tone: "caution", icon: "alert" };
+      return { text: "Status not established", tone: "pending" };
   }
+}
+
+function printCheatSheet() {
+  document.body.classList.add("printing-cheat-sheet");
+  window.print();
+  // Some browsers don't fire afterprint; clean up on a short timer too.
+  setTimeout(() => document.body.classList.remove("printing-cheat-sheet"), 500);
 }
 
 export default function ProgramsCatalog({
@@ -100,6 +111,8 @@ function ProgramsContent({ initialNowIso }: { initialNowIso: string }) {
   const [filter, setFilter] = useState<string>("All");
   const [industryFilter, setIndustryFilter] = useState<string>("");
   const [showUnavailable, setShowUnavailable] = useState(false);
+  const [search, setSearch] = useState("");
+  const [openOnly, setOpenOnly] = useState(false);
   const now = useLiveNow(initialNowIso);
   const nowDate = useMemo(() => (now ? now : new Date(initialNowIso)), [now, initialNowIso]);
 
@@ -144,82 +157,174 @@ function ProgramsContent({ initialNowIso }: { initialNowIso: string }) {
     ? getIndustryById(industryFilter)
     : null;
 
-  const filtered = visiblePrograms.filter((p) => {
-    const matchesLevel = filter === "All" || p.level === filter;
+  // Every filter except level, so the level tabs can show honest counts.
+  const needle = search.trim().toLowerCase();
+  const matching = visiblePrograms.filter((p) => {
     const matchesIndustry =
       !selectedIndustry || selectedIndustry.topPrograms.includes(p.id);
-    return matchesLevel && matchesIndustry;
+    const matchesOpen = !openOnly || OPEN_INTAKE_STATES.has(p.intake.status);
+    const matchesSearch =
+      !needle ||
+      [p.name, p.benefit.qualifier, p.benefit.summary, p.links.administeringAgency]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(needle);
+    return matchesIndustry && matchesOpen && matchesSearch;
   });
+  const filtered = matching.filter((p) => filter === "All" || p.level === filter);
+  const industryCount = selectedIndustry
+    ? visiblePrograms.filter((p) => selectedIndustry.topPrograms.includes(p.id)).length
+    : 0;
+
+  const clearFilters = () => {
+    setSearch("");
+    setOpenOnly(false);
+    setIndustryFilter("");
+    setFilter("All");
+  };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#FAF9F6]">
       <Suspense fallback={null}>
         <IndustryQuerySync onIndustryChange={setIndustryFilter} />
       </Suspense>
-      {/* Page Header — soft blue */}
-      <div className="relative border-b border-[#0C1B33]/10 overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/chicago-map-hero.png')" }} />
-        <div className="absolute inset-0 bg-[#0C1B33]/80" />
-        <div className="relative z-10 container mx-auto max-w-4xl px-6 py-16">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="accent-bar-light" />
-            <span className="font-mono-bureau text-[10px] tracking-[0.3em] uppercase text-white/40">
-              Directory
-            </span>
-          </div>
-          <h1 className="font-editorial text-4xl md:text-5xl text-white mb-4">
+      <div className="facade-band text-white">
+        <div className="relative mx-auto max-w-[1168px] px-6 py-[clamp(44px,6vw,72px)]">
+          <p className="font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-[#C3CFE6]">
+            Directory
+          </p>
+          <h1 className="mb-3.5 mt-3 font-editorial text-[clamp(40px,5.4vw,66px)] leading-[1.05]">
             Incentive Programs
           </h1>
-          <p className="text-white/50 text-base max-w-xl">
+          <p className="max-w-[600px] text-[#CDD6E8]">
             {selectedIndustry
-              ? `${filtered.length} programs relevant to ${selectedIndustry.name} businesses.`
+              ? `${industryCount} programs relevant to ${selectedIndustry.name} businesses.`
               : `${visiblePrograms.length} sourced federal, state, county, and city incentive programs — ${openIntakeCount} with an intake window currently open or rolling.`}
           </p>
         </div>
       </div>
 
-      <div className="programs-page container mx-auto max-w-4xl px-6 py-10 bg-[#FAF9F6]">
-        {/* Quiz CTA — public education entry point */}
-        <Link
-          href="/quiz"
-          className="group block mb-10 relative overflow-hidden bg-[#0C1B33] hover:bg-[#1c2c4a] transition-colors rounded-xl p-6 md:p-7"
-        >
-          <div className="absolute inset-0 bureau-noise opacity-20" />
-          <div className="relative z-10 flex items-center gap-5">
-            <div className="flex-1">
-              <div className="font-mono-bureau text-[9px] tracking-[0.3em] uppercase text-white/40 mb-1.5">
-                Public-education quiz
-              </div>
-              <h2 className="font-editorial text-xl md:text-2xl text-white mb-1">
-                How well do you know Chicago incentives?
-              </h2>
-              <p className="text-white/55 text-sm">
-                10 questions sampled from a 100-question bank. Find out if you&apos;re an Early Explorer or a Policy Wonk.
-              </p>
-            </div>
-            <div className="shrink-0">
-              <span className="inline-flex items-center gap-1.5 bg-[#2563EB] group-hover:bg-[#1d4ed8] text-white font-mono-bureau text-[10px] tracking-[0.2em] uppercase px-4 py-2.5 rounded-full transition-colors">
-                Start <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
+      <div className="border-b border-[#0C1B33] bg-[#FAF9F6] md:sticky md:top-[68px] md:z-20">
+        <div className="mx-auto flex max-w-[1168px] flex-wrap items-center gap-x-[22px] gap-y-2.5 px-6 pt-3.5">
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search programs"
+            aria-label="Search programs"
+            className="h-11 min-w-0 flex-[1_1_240px] border border-[#0C1B33]/25 bg-white px-3.5 text-base text-[#0C1B33] placeholder:text-[#677287]"
+          />
+          <select
+            value={industryFilter}
+            onChange={(e) => setIndustryFilter(e.target.value)}
+            aria-label="Filter by industry"
+            className="h-11 max-w-full border border-[#0C1B33]/25 bg-white px-2.5 text-[15px] text-[#0C1B33]"
+          >
+            <option value="">Filter by industry</option>
+            {INDUSTRIES.map((ind) => (
+              <option key={ind.id} value={ind.id}>
+                {ind.name}
+              </option>
+            ))}
+          </select>
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 text-[15px] text-[#0C1B33]">
+            <input
+              type="checkbox"
+              checked={openOnly}
+              onChange={(e) => setOpenOnly(e.target.checked)}
+              className="h-[18px] w-[18px] accent-[#2563EB]"
+            />
+            Open now
+          </label>
+          <button
+            type="button"
+            onClick={printCheatSheet}
+            className="inline-flex min-h-11 items-center border border-[#0C1B33]/30 bg-white px-4 text-[15px] text-[#0C1B33] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+          >
+            Print / Save as PDF
+          </button>
+          <div className="flex w-full gap-1 overflow-x-auto" role="group" aria-label="Filter by level">
+            {LEVELS.map((level) => {
+              const count =
+                level === "All"
+                  ? matching.length
+                  : matching.filter((p) => p.level === level).length;
+              const active = filter === level;
+              return (
+                <button
+                  key={level}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(level)}
+                  className={`mr-3 shrink-0 whitespace-nowrap border-b-[3px] pb-[9px] pr-3.5 pt-2.5 text-[15px] transition-colors ${
+                    active
+                      ? "border-[#2563EB] font-semibold text-[#0C1B33]"
+                      : "border-transparent text-[#4F5B70] hover:text-[#2563EB]"
+                  }`}
+                >
+                  {level} {count}
+                </button>
+              );
+            })}
           </div>
-        </Link>
-
-        {/* Same entry as the FAQ's, beneath the quiz card: an outlined mono
-            pill into the unlisted Learning Pathway, deliberately quieter
-            than the navy quiz card it sits under. */}
-        <div className="-mt-6 mb-10">
-          <LearningPathwayButton />
         </div>
+      </div>
 
-        {/* Definitions: Incentive Zones vs Programs */}
-        <div className="mb-10 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="border border-[#2563EB]/15 bg-[#EFF3FB] p-5">
-            <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#2563EB]/50 mb-2">
-              Definition
-            </div>
-            <h3 className="text-sm font-semibold text-[#0C1B33] mb-2">Incentive Zones</h3>
-            <p className="text-[12px] text-[#0C1B33]/55 leading-relaxed">
+      <div className="programs-page mx-auto max-w-[1168px] px-6 pb-[72px]">
+        {LEVELS.filter((level) => level !== "All").map((level) => {
+          const atLevel = filtered.filter((p) => p.level === level);
+          if (atLevel.length === 0) return null;
+          return (
+            <section
+              key={level}
+              className="grid gap-2.5 pt-11 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8"
+            >
+              <div>
+                <h2 className="font-editorial text-[32px] leading-tight text-[#0C1B33] lg:sticky lg:top-[224px]">
+                  {level}
+                  <span className="ml-2 text-lg text-[#4F5B70]">{atLevel.length}</span>
+                </h2>
+              </div>
+              <ul className="border-t border-[#0C1B33]">
+                {atLevel.map((program) => (
+                  <ProgramRow key={program.id} program={program} />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+
+        {filtered.length === 0 && (
+          <div className="py-16" role="status">
+            <p className="font-editorial text-2xl text-[#0C1B33]">No programs match these filters.</p>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-3 min-h-11 border-b border-[#2563EB] text-[#2563EB]"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+
+        {/* Programs past their published window are hidden by default. */}
+        {unavailableCount > 0 && (
+          <label className="mt-7 flex min-h-11 w-fit cursor-pointer select-none items-center gap-2.5 text-[15px] text-[#4F5B70]">
+            <input
+              type="checkbox"
+              checked={showUnavailable}
+              onChange={(e) => setShowUnavailable(e.target.checked)}
+              className="h-[18px] w-[18px] accent-[#2563EB]"
+            />
+            Show programs past their published window ({unavailableCount} hidden)
+          </label>
+        )}
+
+        <div className="grid gap-8 pt-[72px] md:grid-cols-2 md:gap-14">
+          <div>
+            <h3 className={DEFINITION_HEADING}>Incentive Zones</h3>
+            <p className="text-[#4F5B70]">
               Incentive zones are <strong>geographic designations</strong> drawn
               by federal, state, or city agencies on census tracts or
               neighborhood boundaries. A geocoded point that falls{" "}
@@ -230,12 +335,9 @@ function ProgramsContent({ initialNowIso }: { initialNowIso: string }) {
               zones (e.g., TIF + Opportunity Zone + Enterprise Zone).
             </p>
           </div>
-          <div className="border border-[#059669]/15 bg-[#f0fdf4] p-5">
-            <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#059669]/50 mb-2">
-              Definition
-            </div>
-            <h3 className="text-sm font-semibold text-[#0C1B33] mb-2">Incentive Programs</h3>
-            <p className="text-[12px] text-[#0C1B33]/55 leading-relaxed">
+          <div>
+            <h3 className={DEFINITION_HEADING}>Incentive Programs</h3>
+            <p className="text-[#4F5B70]">
               Programs are the <strong>actual benefits</strong> — grants, tax
               credits, financing, and technical assistance — administered by a
               government agency. Each program has its own application process,
@@ -246,198 +348,123 @@ function ProgramsContent({ initialNowIso }: { initialNowIso: string }) {
           </div>
         </div>
 
-        {/* Cheat-Sheet: at-a-glance program matrix, designed to print/save as PDF */}
+        <div className="grid gap-8 pb-[72px] pt-14 md:grid-cols-2 md:gap-14">
+          <Link href="/quiz" className="group block border-t border-[#0C1B33] pt-[18px]">
+            <h3 className={`${DEFINITION_HEADING} group-hover:text-[#2563EB]`}>
+              How well do you know Chicago incentives?
+            </h3>
+            <p className="text-[#4F5B70]">
+              10 questions sampled from a 100-question bank. Find out if you&apos;re an Early Explorer or a Policy Wonk.
+            </p>
+          </Link>
+          <Link href="/learn" className="group block border-t border-[#0C1B33] pt-[18px]">
+            <h3 className={`${DEFINITION_HEADING} group-hover:text-[#2563EB]`}>
+              Learning Pathway
+            </h3>
+            <p className="text-[#4F5B70]">
+              Twelve short lessons on zoning, permits, and licenses.
+            </p>
+          </Link>
+        </div>
+
+        {/* At-a-glance program matrix, designed to print or save as PDF */}
         <CheatSheetSection programs={visiblePrograms} asOf={now} />
-
-        {/* Industry Filter */}
-        <div className="mb-6">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/35">
-              Filter by industry
-            </span>
-            {selectedIndustry && (
-              <button
-                onClick={() => setIndustryFilter("")}
-                className="font-mono-bureau text-[9px] tracking-[0.1em] uppercase text-[#2563EB]/60 hover:text-[#2563EB] transition-colors flex items-center gap-1"
-              >
-                <X className="w-3 h-3" />
-                Clear
-              </button>
-            )}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {INDUSTRIES.map((ind) => (
-              <button
-                key={ind.id}
-                onClick={() =>
-                  setIndustryFilter(industryFilter === ind.id ? "" : ind.id)
-                }
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono-bureau tracking-wide transition-all ${
-                  industryFilter === ind.id
-                    ? "bg-[#2563EB] text-white shadow-sm"
-                    : "bg-white border border-[#0C1B33]/10 text-[#0C1B33]/50 hover:border-[#2563EB]/30 hover:text-[#0C1B33]/70"
-                }`}
-              >
-                <span>{ind.icon}</span>
-                {ind.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Availability toggle — programs past their published window are hidden by default */}
-        {unavailableCount > 0 && (
-          <label className="mb-4 flex items-center gap-2 cursor-pointer select-none w-fit">
-            <input
-              type="checkbox"
-              checked={showUnavailable}
-              onChange={(e) => setShowUnavailable(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[#2563EB]"
-            />
-            <span className="font-mono-bureau text-[10px] tracking-[0.15em] uppercase text-[#0C1B33]/45">
-              Show programs past their published window ({unavailableCount} hidden)
-            </span>
-          </label>
-        )}
-
-        {/* Level Filter Tabs */}
-        <div className="flex gap-0 border border-[#0C1B33]/10 mb-8 overflow-x-auto">
-          {LEVELS.map((level) => {
-            const count =
-              level === "All"
-                ? visiblePrograms.length
-                : visiblePrograms.filter((p) => p.level === level).length;
-            return (
-              <button
-                key={level}
-                onClick={() => setFilter(level)}
-                className={`flex-1 min-w-[80px] px-4 py-3 font-mono-bureau text-[10px] tracking-[0.2em] uppercase text-center transition-colors ${
-                  filter === level
-                    ? "bg-[#0C1B33] text-white"
-                    : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80 hover:bg-[#EFF3FB]"
-                }`}
-              >
-                {level}
-                <span className="ml-1.5 opacity-60">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Program Cards */}
-        <div className="space-y-3">
-          {filtered.map((program) => (
-            <ProgramCard key={program.id} program={program} />
-          ))}
-        </div>
       </div>
     </div>
   );
 }
 
-function ProgramCard({ program }: { program: PublicProgramView }) {
+const DEFINITION_HEADING =
+  "mb-3 font-editorial text-[27px] leading-tight text-[#0C1B33] transition-colors";
+
+/** Name, status, then benefit in reading order; columns place them on wide screens. */
+function ProgramRow({ program }: { program: PublicProgramView }) {
   const [expanded, setExpanded] = useState(false);
-  const color = ZONE_COLORS[program.zoneKey ?? ""] || "#6b7280";
   const status = statusLabel(program);
+  // An open program leads with what it offers. Every other intake state keeps
+  // its binding qualifier, so a past round never reads as current money.
+  const rowBenefit =
+    (OPEN_INTAKE_STATES.has(program.intake.status) && program.benefit.summary) || program.benefit.qualifier;
+  const panelId = `program-${program.id}`;
   const criteriaFrame = program.links.administeringAgency
     ? `Published criteria — confirm with ${program.links.administeringAgency}`
     : "Published criteria — confirm with the administering agency";
 
   return (
-    <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden">
+    <li className="border-b border-[#0C1B33]/15">
       <button
-        className="w-full px-6 py-5 text-left flex items-start gap-4"
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3.5 gap-y-1 py-[17px] text-left md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_92px_18px] md:gap-x-6"
         onClick={() => setExpanded(!expanded)}
       >
-        <div
-          className="w-1.5 h-10 rounded-full shrink-0 mt-0.5"
-          style={{ backgroundColor: color }}
-        />
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3 flex-wrap mb-1.5">
-            <h2 className="text-[#0C1B33] text-base font-medium">{program.name}</h2>
-            <LevelBadge level={program.level} />
-            <span
-              className={`font-mono-bureau text-[9px] tracking-[0.15em] uppercase px-2 py-1 rounded-full inline-flex items-center gap-1 ${
-                status.tone === "open"
-                  ? "text-emerald-700 bg-emerald-100"
-                  : "text-amber-700 bg-amber-100"
-              }`}
-            >
-              {status.tone === "caution" && status.icon === "calendar" && <CalendarOff className="w-3 h-3" />}
-              {status.tone === "caution" && status.icon === "alert" && <AlertTriangle className="w-3 h-3" />}
-              {status.text}
-            </span>
-          </div>
-          <p className="text-sm text-[#0C1B33]/50 leading-relaxed">{program.benefit.qualifier}</p>
-        </div>
-        <span className="shrink-0 mt-1 text-[#0C1B33]/25">
-          {expanded ? (
-            <ChevronUp className="w-5 h-5" />
-          ) : (
-            <ChevronDown className="w-5 h-5" />
-          )}
+        <span className="font-editorial text-[19px] leading-snug text-[#0C1B33] transition-colors group-hover:text-[#2563EB]">
+          {program.name}
+        </span>
+        <span className={`facade-status md:order-3 ${status.tone}`}>{status.text}</span>
+        <span className="col-span-2 text-[15px] leading-relaxed text-[#4F5B70] md:order-2 md:col-span-1">
+          {rowBenefit}
+        </span>
+        <span
+          aria-hidden="true"
+          className={`order-4 hidden text-[#4F5B70] transition-[transform,color] group-hover:text-[#2563EB] md:block ${expanded ? "rotate-90" : ""}`}
+        >
+          →
         </span>
       </button>
 
       {expanded && (
-        <div className="px-6 pb-6 space-y-5 border-t border-[#0C1B33]/5 pt-5 ml-4">
+        <div id={panelId} className="grid gap-x-10 gap-y-5 pb-7 pt-1 text-[15px] md:grid-cols-2">
           {program.benefit.summary && (
             <div>
-              <h3 className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/35 mb-2">
-                Range on file
-              </h3>
-              <p className="text-sm text-[#0C1B33]/60">{program.benefit.summary}</p>
-              <p className="text-[11px] text-[#0C1B33]/45 mt-1">{program.benefit.qualifier}</p>
+              <h3 className="mb-1 text-sm font-semibold text-[#0C1B33]">Range on file</h3>
+              <p className="text-[#4F5B70]">{program.benefit.summary}</p>
+              <p className="mt-1 text-sm text-[#4F5B70]">{program.benefit.qualifier}</p>
             </div>
           )}
 
           {/* Published criteria (build-spec.md DTO design: never raw whoQualifies) */}
-          <div className="bg-[#EFF3FB] rounded-lg p-4">
-            <h3 className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#2563EB]/60 mb-2">
-              {criteriaFrame}
-            </h3>
+          <div>
+            <h3 className="mb-1 text-sm font-semibold text-[#0C1B33]">{criteriaFrame}</h3>
             {program.screening.publishedCriteria.length > 0 ? (
-              <ul className="text-sm space-y-1.5">
+              <ul className="space-y-1 text-[#4F5B70]">
                 {program.screening.publishedCriteria.map((criterion, i) => (
-                  <li key={i} className="text-[#0C1B33]/60">
+                  <li key={i} className="relative pl-4 before:absolute before:left-0 before:top-[9px] before:h-1.5 before:w-1.5 before:bg-[#2563EB]">
                     {criterion}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-[#0C1B33]/60">
-                See the official source for published criteria.
-              </p>
+              <p className="text-[#4F5B70]">See the official source for published criteria.</p>
             )}
           </div>
 
           {/* Full detail (requirements, application steps, contacts, notices) lives
               on the server-rendered program page, which reads the internal
               catalog server-side only — never bundled here. */}
-          <Link
-            href={programHref(program)}
-            className="inline-flex items-center gap-2 font-mono-bureau text-[11px] text-[#2563EB] uppercase tracking-[0.1em] hover:text-[#0C1B33] transition-colors"
-          >
-            View full program details
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-
-          {program.links.url && (
-            <div className="pt-2 border-t border-[#0C1B33]/5">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-2 md:col-span-2">
+            <Link
+              href={programHref(program)}
+              className="inline-flex min-h-11 items-center gap-2 bg-[#2563EB] px-4 font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#1d4ed8]"
+            >
+              View full program details
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            {program.links.url && (
               <a
                 href={program.links.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#2563EB] text-sm hover:underline"
+                className="inline-flex min-h-11 items-center gap-1.5 text-[#2563EB] hover:underline"
               >
-                Official source <ExternalLink className="w-3.5 h-3.5" />
+                Official source <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       )}
-    </div>
+    </li>
   );
 }
 
@@ -491,47 +518,40 @@ function CheatSheetSection({
   return (
     <section
       id="cheat-sheet"
-      className="cheat-sheet mb-10 border border-[#0C1B33]/15 bg-white rounded-xl overflow-hidden print:border-0 print:rounded-none print:shadow-none"
+      className="cheat-sheet mb-10 border border-[#0C1B33]/20 bg-white overflow-hidden print:border-0 print:rounded-none print:shadow-none"
     >
       {/* Header strip */}
       <div className="px-4 md:px-6 py-4 border-b border-[#0C1B33]/10 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 bg-[#FAF9F6] print:bg-white">
         <div className="min-w-0">
-          <div className="font-mono-bureau text-[9px] tracking-[0.3em] uppercase text-[#2563EB]/60 mb-1">
+          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-1">
             Cheat Sheet
           </div>
-          <h2 className="font-editorial text-lg md:text-xl text-[#0C1B33] leading-tight">
+          <h2 className="font-editorial text-2xl md:text-[29px] text-[#0C1B33] leading-tight">
             Chicago Incentive Explorer · One-Page Overview
           </h2>
-          <p className="font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-[#0C1B33]/35 mt-1">
+          <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mt-1">
             Generated {today} · chicagoincentiveexplorer.com
           </p>
         </div>
         <button
-          onClick={() => {
-            document.body.classList.add("printing-cheat-sheet");
-            window.print();
-            // Some browsers don't fire afterprint; clean up on a short timer too.
-            setTimeout(
-              () => document.body.classList.remove("printing-cheat-sheet"),
-              500,
-            );
-          }}
-          className="print:hidden shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#0C1B33] hover:bg-[#1c2c4a] text-white font-mono-bureau text-[10px] tracking-[0.2em] uppercase px-4 py-2.5 rounded-full transition-colors w-full md:w-auto"
+          type="button"
+          onClick={printCheatSheet}
+          className="print:hidden shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#0C1B33] hover:bg-[#1c2c4a] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-4 py-2.5 transition-colors w-full md:w-auto"
         >
           <Printer className="w-3.5 h-3.5" /> Print / Save as PDF
         </button>
       </div>
 
       {/* Zones vs Programs reminder strip */}
-      <div className="px-6 py-3 grid grid-cols-1 md:grid-cols-2 gap-3 border-b border-[#0C1B33]/10 text-[11px] text-[#0C1B33]/65 leading-relaxed">
+      <div className="px-6 py-3 grid grid-cols-1 md:grid-cols-2 gap-3 border-b border-[#0C1B33]/10 text-[14px] text-[#4F5B70] leading-relaxed">
         <div>
-          <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#2563EB]/60 mr-1.5">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mr-1.5">
             Zones
           </span>
           Geographic designations (TIF, OZ, Enterprise Zone, etc.). A location signal for the programs that reference them — a single address can sit in multiple overlapping zones.
         </div>
         <div>
-          <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#059669]/70 mr-1.5">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#047857] mr-1.5">
             Programs
           </span>
           The actual benefits (grants, tax credits, financing) administered by an agency. Review the current program source for the boundary&apos;s role and any remaining criteria before applying.
@@ -548,7 +568,7 @@ function CheatSheetSection({
             <button
               key={level}
               onClick={() => setActiveLevel(level)}
-              className="shrink-0 font-mono-bureau text-[10px] tracking-[0.15em] uppercase px-3 py-1.5 rounded-full border transition-colors inline-flex items-center gap-1.5"
+              className="shrink-0 font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-3 py-1.5 border transition-colors inline-flex items-center gap-1.5"
               style={{
                 color: active ? "#fff" : color,
                 backgroundColor: active ? color : "transparent",
@@ -557,7 +577,7 @@ function CheatSheetSection({
             >
               {level}
               <span
-                className="font-mono-bureau text-[9px] tracking-normal"
+                className="font-mono-bureau text-[12px] tracking-normal"
                 style={{ opacity: 0.7 }}
               >
                 {total}
@@ -581,12 +601,12 @@ function CheatSheetSection({
             >
               <div className="flex items-baseline justify-between mb-3 pb-2 border-b border-[#0C1B33]/8">
                 <span
-                  className="font-mono-bureau text-[10px] tracking-[0.2em] uppercase font-medium"
+                  className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase font-medium"
                   style={{ color }}
                 >
                   {level}
                 </span>
-                <span className="font-mono-bureau text-[9px] tracking-[0.1em] uppercase text-[#0C1B33]/35">
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
                   {totalAtLevel} total
                 </span>
               </div>
@@ -594,17 +614,17 @@ function CheatSheetSection({
                 {programsAtLevel.map((p) => {
                   const s = statusLabel(p);
                   return (
-                    <li key={p.id} className="text-[11px]">
+                    <li key={p.id} className="text-[14px]">
                       <div className="text-[#0C1B33] font-medium leading-snug mb-0.5">
                         {p.name}
-                        {s.tone === "caution" && (
-                          <span className="ml-1.5 font-mono-bureau text-[8.5px] tracking-[0.1em] uppercase text-amber-700/80">
+                        {s.tone !== "open" && (
+                          <span className="ml-1.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-amber-800">
                             · {s.text}
                           </span>
                         )}
                       </div>
                       {p.benefit.summary && (
-                        <div className="text-[#0C1B33]/55 text-[10.5px] leading-snug mb-0.5">
+                        <div className="text-[#4F5B70] text-[13px] leading-snug mb-0.5">
                           {p.benefit.summary}
                         </div>
                       )}
@@ -612,7 +632,7 @@ function CheatSheetSection({
                   );
                 })}
                 {programsAtLevel.length === 0 && (
-                  <li className="text-[10px] text-[#0C1B33]/30 italic">
+                  <li className="text-[13px] text-[#4F5B70] italic">
                     None listed yet
                   </li>
                 )}
@@ -623,7 +643,7 @@ function CheatSheetSection({
       </div>
 
       {/* Verify-first callout + footer */}
-      <div className="px-6 py-3 bg-[#FAF9F6] print:bg-white flex flex-wrap items-center justify-between gap-3 text-[10.5px] text-[#0C1B33]/55">
+      <div className="px-6 py-3 bg-[#FAF9F6] print:bg-white flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#4F5B70]">
         <div className="flex items-center gap-2">
           <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
           <span>
@@ -639,7 +659,7 @@ function CheatSheetSection({
             }
           </span>
         </div>
-        <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30">
+        <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
           chicagoincentiveexplorer.com
         </span>
       </div>

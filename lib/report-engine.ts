@@ -5084,7 +5084,7 @@ function buildLogisticsAccessItem(transport: TransportAccess): ReportItem {
   };
 }
 
-function humanizeTransportationName(value: string): string {
+export function humanizeTransportationName(value: string): string {
   const letters = value.match(/[A-Za-z]/g) || [];
   if (letters.length === 0) return value;
   const uppercaseRatio = letters.filter((letter) => letter === letter.toUpperCase()).length / letters.length;

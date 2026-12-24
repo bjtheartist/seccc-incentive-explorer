@@ -1084,8 +1084,11 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
       return "";
     };
     const textHeadings = (html: string) =>
-      [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((match) =>
-        match[1].replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&[a-z]+;/g, ""),
+      [...html.matchAll(/<(h2|h3)([^>]*)>(.*?)<\/\1>/g)]
+        // Part titles are h2; the blocks inside a part are 22px h3s.
+        .filter((match) => (match[1] === "h2" ? match[2].includes("text-[32px]") : match[2].includes("text-[22px]")))
+        .map((match) =>
+        match[3].replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&[a-z]+;/g, ""),
       );
 
     // Owner ruling (Billy, 2026-08-31): persona lenses cap at FOUR canonical
@@ -1094,14 +1097,14 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
     // logisticsAccess, civicRepresentation and zoning everywhere, plus
     // neighborhoodContext off developer. The remaining headings that are not
     // canonical ReportSections (Funding windows / Incentive horizon /
-    // Document readiness / Contact sheet) are bespoke board mounts and do
+    // Document readiness / the contacts) are bespoke board mounts and do
     // not count against the cap. "All" is exempt and untouched — see the
     // kitchen-sink test at the end of this describe.
     it.each([
-      ["starting", ["Site facts", "Programs for your goal", "Funding windows", "Document readiness", "Financing resources", "Contact sheet"]],
-      ["supporter", ["Neighborhood context", "Programs for the goal", "Document readiness", "Financing resources", "Contact sheet"]],
-      ["developer", ["Site facts & county records", "Capital-relevant programs", "Incentive horizon", "Financing resources", "Contact sheet"]],
-      ["looking", ["Location snapshot", "Civic representation", "What’s notable", "Explore by interest", "The full picture"]],
+      ["starting", ["Site & Standing", "Site facts", "Capital & Programs", "Funding windows", "Financing resources", "Document readiness", "Shared Business File preparation", "Partners & Next Steps"]],
+      ["supporter", ["Site & Standing", "Neighborhood context", "Capital & Programs", "Financing resources", "Document readiness", "Shared Business File preparation", "Partners & Next Steps"]],
+      ["developer", ["Site & Standing", "Site facts & county records", "Capital & Programs", "Incentive horizon", "Financing resources", "Partners & Next Steps"]],
+      ["looking", ["Site & Standing", "Civic representation", "Capital & Programs", "Programs", "What’s notable", "Partners & Next Steps", "Explore by interest", "The full picture"]],
     ] as const)("renders exactly the %s board section inventory, in order", async (persona, expected) => {
       const html = await renderReportRoute(boardParityReport(), BASE_WIZARD_STATE, { persona });
       expect(textHeadings(html)).toEqual(expected);
@@ -1139,7 +1142,6 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
       async (persona) => {
         const html = await renderReportRoute(boardParityReport(), BASE_WIZARD_STATE, { persona });
         for (const forbidden of [
-          'id="start-here"',
           'id="verdict"',
           'id="executive-summary"',
           'id="action-roadmap"',
@@ -1164,11 +1166,46 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
         const html = await renderReportRoute(boardParityReport(), BASE_WIZARD_STATE, { persona });
         expect(html).toContain('data-testid="persona-report-header"');
         expect(html).toContain('data-testid="persona-executive-summary"');
-        expect(html).toContain("Screening report from public records — not an eligibility determination. Full record one line below. Confirm zoning with the Zoning Board of Appeals.");
+        expect(html).toContain("Screening report from public records — not an eligibility determination. Confirm zoning with the Zoning Board of Appeals.");
         expect(html).toContain('data-testid="persona-report-footer"');
         expect(html).not.toContain("Canonical executive-summary copy that persona boards must replace.");
       },
     );
+
+    it("opens every board except looking with one Start here band, ahead of part 1", async () => {
+      const base = boardParityReport();
+      const zoningFirst = {
+        ...base,
+        startHere: {
+          ...base.startHere!,
+          primary: { label: "Verify the use category", description: "Ask the ZBA.", kind: "confirm-zoning-use" as const },
+        },
+      } as GeneratedReport;
+      for (const persona of ["starting", "supporter", "developer", "looking"] as const) {
+        const html = await renderReportRoute(zoningFirst, BASE_WIZARD_STATE, { persona });
+        expect(count(html, 'id="start-here"'), `persona=${persona}`).toBe(persona === "looking" ? 0 : 1);
+        if (persona !== "looking") {
+          expect(html.indexOf('id="start-here"')).toBeLessThan(html.indexOf('data-testid="guidepost-part-1"'));
+        }
+      }
+    });
+
+    it("never leads with a program this reader's board filtered out", async () => {
+      // The fixture's only step is about the TIF program, which the starting lens collapses.
+      const html = await renderReportRoute(boardParityReport(), BASE_WIZARD_STATE, { persona: "starting" });
+      expect(html).not.toContain("Call Test Agency about the TIF Program");
+      expect(html).not.toContain('id="start-here"');
+    });
+
+    it("links the rail to every part of the report that exists, and nothing else", async () => {
+      for (const persona of ["starting", "supporter", "developer", "looking"] as const) {
+        const html = await renderReportRoute(boardParityReport(), BASE_WIZARD_STATE, { persona });
+        const nav = nestedElementFragment(html, "nav", 'aria-label="Report sections"');
+        const targets = [...nav.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+        expect(targets.length, `persona=${persona}`).toBeGreaterThanOrEqual(3);
+        for (const id of targets) expect(count(html, `id="${id}"`), `persona=${persona}; #${id}`).toBe(1);
+      }
+    });
 
     it("renders one expanded visible program face and a real inline Also disclosure with the excluded owner programs", async () => {
       const html = await renderReportRoute(boardParityReport(), BASE_WIZARD_STATE, { persona: "starting" });
@@ -1192,9 +1229,11 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
       });
       const html = await renderReportRoute(report, state, { persona: "growing" });
       const disclosures = [...html.matchAll(/<details[^>]*data-testid="persona-goal-program"[^>]*>/g)];
-      expect(disclosures).toHaveLength(2);
-      for (const disclosure of disclosures) {
-        expect(disclosure[0]).not.toMatch(/\bopen(?:=|\s|>)/);
+      // The first program opens the list; the rest wait for a click.
+      expect(disclosures).toHaveLength(3);
+      for (const [index, disclosure] of disclosures.entries()) {
+        const isOpen = /\bopen(?:=|\s|>)/.test(disclosure[0]);
+        expect(isOpen).toBe(index === 0);
         const id = disclosure[0].match(/data-program-id="([^"]+)"/)?.[1];
         expect(id).toBeTruthy();
         const fragment = nestedElementFragment(html, "details", `data-testid="persona-goal-program" data-program-id="${id}"`);
@@ -1203,8 +1242,6 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
         expect(fragment).toContain('data-testid="program-card-face"');
         expect(fragment).toContain("Verify at the source");
       }
-      const firstDisclosure = html.indexOf('data-testid="persona-goal-program"');
-      expect(count(html.slice(0, firstDisclosure), 'data-testid="program-card-face"')).toBe(1);
       expect(html).not.toContain('data-testid="supporter-routing-card"');
     });
 
@@ -1243,12 +1280,11 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
           ).map(({ label }) => label),
         );
         const summaryNames = personaSummaryProgramNames(lensed).map(({ label }) => label);
-        const summaryMarker = html.indexOf('data-testid="persona-summary-programs"');
-        expect(summaryMarker, `persona=${persona}; summary program row`).toBeGreaterThanOrEqual(0);
-        const summaryStart = html.lastIndexOf("<p", summaryMarker);
-        const summaryEnd = html.indexOf("</p>", summaryMarker) + 4;
-        const summaryFragment = html.slice(summaryStart, summaryEnd);
-        for (const name of summaryNames) expect(summaryFragment).toContain(name);
+        // Only "looking" names its programs in a sentence; the other boards
+        // list them as rows.
+        const summaryFragment = nestedElementFragment(html, "p", 'data-testid="persona-summary-programs"');
+        expect(Boolean(summaryFragment), `persona=${persona}; summary program row`).toBe(persona === "looking");
+        if (persona === "looking") for (const name of summaryNames) expect(summaryFragment).toContain(name);
 
         const disclosureFragment = nestedElementFragment(
           html,
@@ -1518,10 +1554,9 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
       // string, which would never literally appear in rendered HTML.
       const expectedLead = personaEmptyProgramsDescription("developer").split(' See "')[0];
       expect(html).toContain(expectedLead);
-      // Owner ruling Q1 still applies at the zero-strict-match edge: the
-      // summary fills from the already-lensed disclosure while the visible
-      // card section remains empty.
-      expect(html).toContain('data-testid="persona-summary-programs"');
+      // The program that did match the address stays reachable in the
+      // disclosure while the visible card section remains empty.
+      expect(html).toContain('data-testid="persona-also-at-address"');
       expect(html).toContain("SBIF Facade Grant");
       // Non-tautological: confirm this ISN'T just always-present boilerplate
       // by proving it's ABSENT for a persona that DOES match (starting).
@@ -1593,9 +1628,9 @@ describe("live report route renderer (app/report/page.tsx ReportDisplay)", () =>
     // Nested inside Floor suite (not a sibling) to reuse its
     // multiProgramReport()/sectionFragment() helpers.
     describe("The 'looking' persona (gate finding 9/10, R5LookingFinal board)", () => {
-    it("renders Location snapshot, What's notable, and Explore by interest for persona=looking", async () => {
+    it("renders the location numbers, What's notable, and Explore by interest for persona=looking", async () => {
       const html = await renderReportRoute(multiProgramReport(), BASE_WIZARD_STATE, { persona: "looking" });
-      expect(html).toContain('data-testid="location-snapshot"');
+      expect(html).toContain('data-testid="persona-executive-summary"');
       expect(html).toContain('data-testid="explore-by-interest"');
       expect(html).toContain("I own a business");
       expect(html).toContain("I support businesses");

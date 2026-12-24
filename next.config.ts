@@ -174,6 +174,12 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Retired with the CSIM name. The old walkthrough files redirect so a
+      // cached page never plays outdated footage.
+      { source: "/csim-one-pager.html", destination: "/", permanent: true },
+      { source: "/pitch-deck.html", destination: "/", permanent: true },
+      { source: "/howto.mp4", destination: "/facade/howto.mp4", permanent: true },
+      { source: "/howto.webm", destination: "/facade/howto.mp4", permanent: true },
     ];
   },
   async headers() {

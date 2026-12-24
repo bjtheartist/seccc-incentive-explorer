@@ -116,17 +116,16 @@ describe("ReportActionButtons", () => {
     expect(onShare).toHaveBeenCalledOnce();
   });
 
-  it("renders ordinary report copy and preserves the existing action-slot order", () => {
+  it("renders ordinary report copy in the approved order: download, email, share, then save", () => {
     const html = renderActions();
 
     expect(html).toContain("Download PDF");
     expect(html).toContain("Save to Workspace");
     expect(html).toContain("Email Report");
     expect(html).toContain("Share Report");
-    expect(html.indexOf("Save to Workspace")).toBeLessThan(html.indexOf("Preparation slot"));
-    expect(html.indexOf("Preparation slot")).toBeLessThan(html.indexOf("Email Report"));
-    expect(html.indexOf("Email Report")).toBeLessThan(html.indexOf("CSV slot"));
-    expect(html.indexOf("CSV slot")).toBeLessThan(html.indexOf("Share Report"));
+    const order = ["Download PDF", "Email Report", "CSV slot", "Share Report", "Save to Workspace", "Preparation slot"];
+    const positions = order.map((label) => html.indexOf(label));
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
   });
 
   it("renders vacancy-specific copy and the copied-link state", () => {

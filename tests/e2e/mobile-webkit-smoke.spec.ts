@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { SAMPLE_REPORT_URL } from "../../lib/first-visit-guide";
-import { waitForMapIdle } from "./map-ready";
+import { clearPathToMap, waitForMapIdle } from "./map-ready";
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
 
@@ -51,6 +51,7 @@ test.describe("Mobile Safari / WebKit smoke", () => {
 
     await expect(page.getByTestId("map-search")).toBeVisible({ timeout: 90000 });
     await waitForMapIdle(page, 45000);
+    await clearPathToMap(page);
 
     const canvas = page.locator('[data-tour="map-canvas"]');
     const canvasBox = await canvas.boundingBox();

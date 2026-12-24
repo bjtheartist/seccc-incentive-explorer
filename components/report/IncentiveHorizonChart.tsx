@@ -66,7 +66,7 @@ export function IncentiveHorizonChart({ report }: { report: GeneratedReport }) {
           the underlying TifFinancialsSlim data to cite honestly — naming
           the source is the same bar FundingWindowChart's own citation
           holds itself to. */}
-      <p className="mt-1 text-[9px] text-[#0C1B33]/40">
+      <p className="mt-1 text-[12px] text-[#4F5B70]">
         Source: City of Chicago TIF Annual Reports (district expirations) and each program&apos;s own published deadline — hover a marker for details.
       </p>
     </div>

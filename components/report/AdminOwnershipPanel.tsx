@@ -24,7 +24,7 @@ export type AdminOwnershipPanelStatus = "idle" | "loading" | "ready" | "error";
 const CONFIDENCE_BADGE: Record<string, string> = {
   High: "bg-[#DCFCE7] text-[#16A34A]",
   Medium: "bg-[#FEF3C7] text-[#D97706]",
-  Low: "bg-[#0C1B33]/5 text-[#0C1B33]/45",
+  Low: "bg-[#0C1B33]/5 text-[#4F5B70]",
 };
 
 function ownerTypeLabel(ownerType: string | null): string {
@@ -34,7 +34,7 @@ function ownerTypeLabel(ownerType: string | null): string {
 
 function AdminBadge() {
   return (
-    <span className="inline-flex items-center gap-1.5 bg-[#D97706]/10 px-2 py-1 font-mono-bureau text-[10px] uppercase tracking-[0.14em] text-[#B45309]">
+    <span className="inline-flex items-center gap-1.5 bg-[#D97706]/10 px-2 py-1 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#B45309]">
       <Lock className="h-3 w-3" aria-hidden="true" />
       Admin Only
     </span>
@@ -51,15 +51,15 @@ function ClusterRow({
   return (
     <div className="flex flex-col gap-2 border border-[#0C1B33]/10 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="text-[13px] font-semibold text-[#0C1B33]">
+        <p className="text-[15px] font-semibold text-[#0C1B33]">
           {cluster.ownerName || "Owner record unavailable"}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-2">
-          <span className="font-mono-bureau text-[9px] uppercase tracking-[0.1em] text-[#0C1B33]/45">
+          <span className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
             {ownerTypeLabel(cluster.ownerType)}
           </span>
           <span
-            className={`px-1.5 py-0.5 font-mono-bureau text-[9px] uppercase tracking-[0.08em] ${
+            className={`px-1.5 py-0.5 font-mono-bureau text-[12px] uppercase tracking-[0.08em] ${
               CONFIDENCE_BADGE[cluster.confidence] ?? CONFIDENCE_BADGE.Low
             }`}
           >
@@ -67,7 +67,7 @@ function ClusterRow({
           </span>
         </div>
       </div>
-      <div className="flex items-center gap-3 font-mono-bureau text-[11px] text-[#0C1B33]/55">
+      <div className="flex items-center gap-3 font-mono-bureau text-[12px] text-[#4F5B70]">
         <span>
           {cluster.clusterVacantCount} of {cluster.clusterParcelCount} parcels vacant
         </span>
@@ -95,18 +95,18 @@ export function AdminOwnershipPanel({
   return (
     <div className="mx-5 my-5 border border-[#0C1B33]/10 bg-[#0C1B33]/[0.025] p-4 sm:mx-12 sm:p-5 md:mx-16 print:hidden">
       <div className="flex items-center justify-between gap-3">
-        <span className="font-mono-bureau text-[9px] uppercase tracking-[0.2em] text-[#0C1B33]/45">
+        <span className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
           Ownership Context
         </span>
         <AdminBadge />
       </div>
 
       {status === "loading" && (
-        <p className="mt-3 text-[12px] text-[#0C1B33]/45">Checking ownership records…</p>
+        <p className="mt-3 text-[14px] text-[#4F5B70]">Checking ownership records…</p>
       )}
 
       {status === "error" && (
-        <p className="mt-3 text-[12px] text-[#0C1B33]/45">
+        <p className="mt-3 text-[14px] text-[#4F5B70]">
           Ownership records could not be loaded for this address.
         </p>
       )}
@@ -115,7 +115,7 @@ export function AdminOwnershipPanel({
         <>
           {match ? (
             <div className="mt-3">
-              <p className="font-mono-bureau text-[9px] uppercase tracking-[0.14em] text-[#0C1B33]/35">
+              <p className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                 This address
               </p>
               <div className="mt-1.5">
@@ -126,14 +126,14 @@ export function AdminOwnershipPanel({
               </div>
             </div>
           ) : (
-            <p className="mt-3 text-[12px] text-[#0C1B33]/45">
+            <p className="mt-3 text-[14px] text-[#4F5B70]">
               No parcel-level ownership match found for this address.
             </p>
           )}
 
           {topClusters.length > 0 && (
             <div className="mt-4">
-              <p className="font-mono-bureau text-[9px] uppercase tracking-[0.14em] text-[#0C1B33]/35">
+              <p className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                 Top ownership clusters in ZIP {zip}
               </p>
               <div className="mt-1.5 space-y-1.5">
@@ -148,7 +148,7 @@ export function AdminOwnershipPanel({
             </div>
           )}
 
-          <p className="mt-4 text-[10px] italic leading-relaxed text-[#0C1B33]/40">
+          <p className="mt-4 text-[13px] italic leading-relaxed text-[#4F5B70]">
             Internal — records indicate; verify before relying. Not included in shared/emailed reports.
           </p>
         </>
