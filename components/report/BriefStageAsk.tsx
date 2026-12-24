@@ -33,13 +33,13 @@ export function BriefStageAsk({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 print:hidden"
     >
       <div className="w-full max-w-md border-2 border-[#0C1B33] bg-white p-6 sm:p-7">
-        <p className="font-mono-bureau text-[9px] tracking-[0.14em] uppercase text-[#2563EB]">
+        <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB]">
           Two questions before your brief
         </p>
         <h2 id="brief-stage-ask-title" className="mt-2 font-editorial text-xl leading-tight">
           What stage is the business in?
         </h2>
-        <p className="mt-1.5 text-[12px] text-[#0C1B33]/60 leading-relaxed">
+        <p className="mt-1.5 text-[14px] text-[#4F5B70] leading-relaxed">
           This goes on the brief so whoever receives it understands your context instantly.
         </p>
         <div className="mt-3 flex flex-col gap-2">
@@ -49,7 +49,7 @@ export function BriefStageAsk({
               type="button"
               aria-pressed={stage === option.id}
               onClick={() => setStage(option.id)}
-              className={`min-h-11 border px-3.5 py-2.5 text-left text-[13px] transition-colors ${
+              className={`min-h-11 border px-3.5 py-2.5 text-left text-[15px] transition-colors ${
                 stage === option.id
                   ? "border-2 border-[#2563EB] bg-[#EFF3FB] font-semibold"
                   : "border-[#D8DDE6] hover:border-[#0C1B33]/30"
@@ -63,7 +63,7 @@ export function BriefStageAsk({
         <h2 className="mt-5 font-editorial text-xl leading-tight">
           What&rsquo;s your priority right now?
         </h2>
-        <p className="mt-1.5 text-[12px] text-[#0C1B33]/60 leading-relaxed">
+        <p className="mt-1.5 text-[14px] text-[#4F5B70] leading-relaxed">
           This becomes the &ldquo;Seeking&rdquo; line — it tells every reader what help you&rsquo;re looking for.
         </p>
         <div className="mt-3 flex flex-col gap-2">
@@ -73,7 +73,7 @@ export function BriefStageAsk({
               type="button"
               aria-pressed={priority === option.id}
               onClick={() => setPriority(option.id)}
-              className={`min-h-11 border px-3.5 py-2.5 text-left text-[13px] transition-colors ${
+              className={`min-h-11 border px-3.5 py-2.5 text-left text-[15px] transition-colors ${
                 priority === option.id
                   ? "border-2 border-[#2563EB] bg-[#EFF3FB] font-semibold"
                   : "border-[#D8DDE6] hover:border-[#0C1B33]/30"
@@ -88,7 +88,7 @@ export function BriefStageAsk({
           <button
             type="button"
             onClick={onCancel}
-            className="font-mono-bureau text-[10px] tracking-[0.1em] uppercase text-[#0C1B33]/45 hover:text-[#0C1B33]"
+            className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] hover:text-[#0C1B33]"
           >
             Cancel
           </button>
@@ -96,7 +96,7 @@ export function BriefStageAsk({
             type="button"
             disabled={!stage || !priority}
             onClick={() => stage && priority && onComplete(stage, priority)}
-            className="min-h-11 bg-[#2563EB] px-5 py-3 font-mono-bureau text-[10.5px] tracking-[0.1em] uppercase text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-h-11 bg-[#2563EB] px-5 py-3 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             Build my brief
           </button>

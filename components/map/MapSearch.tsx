@@ -13,11 +13,9 @@ interface SearchResult {
 interface MapSearchProps {
   onResult: (result: SearchResult) => void;
   onQueryChange?: (query: string) => void;
-  /** True when rendered in the page header instead of floating on the map. */
-  docked?: boolean;
 }
 
-export default function MapSearch({ onResult, onQueryChange, docked = false }: MapSearchProps) {
+export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
@@ -133,7 +131,7 @@ export default function MapSearch({ onResult, onQueryChange, docked = false }: M
     <div
       data-testid="map-search"
       data-tour="map-search"
-      className={`${docked ? "relative w-full" : "absolute top-16 left-3 right-3 md:top-3 md:left-auto md:right-3 md:w-72"} z-[60] isolate pointer-events-auto`}
+      className="absolute top-16 left-3 right-3 md:top-3 md:left-auto md:right-3 z-[60] isolate pointer-events-auto md:w-72"
       onClick={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
     >

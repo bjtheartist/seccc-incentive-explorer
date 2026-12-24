@@ -52,7 +52,7 @@ export function PersonaChips({
 
   return (
     <div className="persona-chips px-5 sm:px-12 md:px-16 py-4 border-b border-[#0C1B33]/8 flex flex-wrap items-center gap-x-3 gap-y-2 print:hidden">
-      <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/40">
+      <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
         Viewing As
       </span>
       <div className="flex flex-wrap items-center gap-2">
@@ -65,7 +65,7 @@ export function PersonaChips({
           return (
             <span key={chip.id} className="flex items-center gap-2">
               {isGroupStart && (
-                <span className="font-mono-bureau text-[8px] tracking-[0.1em] uppercase text-[#0C1B33]/30">
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
                   {chip.group}:
                 </span>
               )}
@@ -73,10 +73,10 @@ export function PersonaChips({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => handleSelect(chip.id)}
-                className={`font-mono-bureau text-[9px] tracking-[0.15em] uppercase px-3 py-1.5 border transition-colors cursor-pointer ${
+                className={`font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-3 py-1.5 border transition-colors cursor-pointer ${
                   selected
                     ? "border-[#2563EB] text-[#2563EB] bg-[#2563EB]/[0.06]"
-                    : "border-[#0C1B33]/15 text-[#0C1B33]/50 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+                    : "border-[#0C1B33]/15 text-[#4F5B70] hover:border-[#2563EB]/40 hover:text-[#2563EB]"
                 }`}
               >
                 {chip.label}

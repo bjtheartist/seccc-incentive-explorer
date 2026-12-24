@@ -57,7 +57,7 @@ export function ProgramRoutingViewNote() {
   return (
     <p
       data-testid="program-routing-view-note"
-      className="mb-4 max-w-prose text-[11.5px] leading-relaxed text-[#5A6478]"
+      className="mb-4 max-w-prose text-[14px] leading-relaxed text-[#4F5B70]"
     >
       Routing view — each program shows its window, why it is here, and the
       next step. Open <span className="text-[#0C1B33]">Full program record</span>{" "}
@@ -78,26 +78,26 @@ export function ProgramRoutingCard({ item }: { item: ReportItem }) {
       {hasGlance && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
           {item.administrator && (
-            <span className="text-[11px] text-[#0C1B33]/50">
+            <span className="text-[11px] text-[#4F5B70]">
               Administered by {item.administrator}
             </span>
           )}
           {item.availability && (
-            <span className="font-mono-bureau text-[8.5px] tracking-[0.1em] uppercase text-[#0C1B33]/45 border border-[#0C1B33]/15 px-1.5 py-0.5">
+            <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] border border-[#0C1B33]/15 px-1.5 py-0.5">
               {STATUS_LABEL[item.availability]}
             </span>
           )}
           {windowLine && (
-            <span className="text-[11.5px] text-[#0C1B33]/70">
-              <span className="font-mono-bureau text-[8px] tracking-[0.14em] uppercase text-[#0C1B33]/35 mr-1.5">
+            <span className="text-[11.5px] text-[#0C1B33]">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mr-1.5">
                 Window
               </span>
               {windowLine}
             </span>
           )}
           {item.decisionBy && (
-            <span className="text-[11.5px] text-[#0C1B33]/70">
-              <span className="font-mono-bureau text-[8px] tracking-[0.14em] uppercase text-[#0C1B33]/35 mr-1.5">
+            <span className="text-[11.5px] text-[#0C1B33]">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mr-1.5">
                 Decision by
               </span>
               {item.decisionBy}
@@ -113,15 +113,15 @@ export function ProgramRoutingCard({ item }: { item: ReportItem }) {
       {hasNextStep && (
         <div className="flex flex-col gap-1">
           {item.nextStep && (
-            <span className="text-[11.5px] leading-relaxed text-[#0C1B33]/60">
-              <span className="font-mono-bureau text-[8px] tracking-[0.14em] uppercase text-[#0C1B33]/35 mr-1.5">
+            <span className="text-[11.5px] leading-relaxed text-[#4F5B70]">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mr-1.5">
                 Next step
               </span>
               {item.nextStep}
             </span>
           )}
           {item.primaryContact && (
-            <span className="text-[11px] text-[#0C1B33]/50">
+            <span className="text-[11px] text-[#4F5B70]">
               {item.primaryContact.agency}
               {item.primaryContact.phone ? ` · ${item.primaryContact.phone}` : ""}
               {item.primaryContact.email ? ` · ${item.primaryContact.email}` : ""}
@@ -134,7 +134,7 @@ export function ProgramRoutingCard({ item }: { item: ReportItem }) {
         data-testid="supporter-routing-full-record"
         className="group/record border-t border-[#0C1B33]/8 pt-2"
       >
-        <summary className="flex cursor-pointer list-none items-center gap-1.5 select-none font-mono-bureau text-[9px] tracking-[0.1em] uppercase text-[#0C1B33]/40 hover:text-[#2563EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">
+        <summary className="flex cursor-pointer list-none items-center gap-1.5 select-none font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] hover:text-[#2563EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">
           <span className="flex-shrink-0 transition-transform group-open/record:rotate-90">
             <ChevronRight aria-hidden="true" className="h-3 w-3" />
           </span>

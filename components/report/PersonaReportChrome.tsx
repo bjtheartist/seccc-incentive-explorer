@@ -2,6 +2,7 @@
 
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { ReportCoverMap } from "@/components/report/ReportCoverMap";
 import { ProgramCardExtras } from "@/components/report/ProgramCardExtras";
 import { ProgramCardFace } from "@/components/report/ProgramCardFace";
 import { ReasonChips } from "@/components/report/ReasonChips";
@@ -92,41 +93,48 @@ export function PersonaReportHeader({
   return (
     <header
       data-testid="persona-report-header"
-      className={`${compact ? "px-4 py-5" : "px-5 py-7 sm:px-12 md:px-16"} border-b-2 border-[#0C1B33] bg-[#FAF9F6]`}
+      className={`bg-[#0C1B33] text-white ${compact ? "" : "sm:grid sm:grid-cols-[1.25fr_1fr]"}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono-bureau text-[10px] tracking-[0.14em] uppercase text-[#2563EB]">
+      <div className={compact ? "px-4 py-5" : "px-5 py-9 sm:p-11"}>
+        <p className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#C3CFE6]">
           Location report · {label}
         </p>
+        <h1 className={`${compact ? "text-2xl" : "text-[clamp(32px,3.9vw,46px)]"} mb-2.5 mt-5 font-editorial leading-[1.1]`}>
+          {displayAddress(report)}
+        </h1>
+        <p className="mt-4 text-[#CDD6E8]">{reportGoalLine(report, persona)}</p>
         <button
           type="button"
           onClick={onSwitchToAll}
-          className="border border-[#D8DDE6] bg-white px-2 py-1 font-mono-bureau text-[9px] tracking-[0.08em] uppercase text-[#5A6478] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] print:hidden"
+          className="mt-3 min-h-11 text-left text-sm text-[#CDD6E8] underline decoration-[#8FB2F5] underline-offset-4 transition-colors hover:text-white print:hidden"
         >
           Viewing as {label} · Switch to All
         </button>
       </div>
-      <h1 className={`${compact ? "text-xl" : "text-[23px]"} mt-2 font-editorial font-bold leading-tight text-[#0C1B33]`}>
-        {displayAddress(report)}
-      </h1>
-      <p className="mt-1 text-[13px] text-[#5A6478]">{reportGoalLine(report, persona)}</p>
+      {!compact && <ReportCoverMap report={report} />}
     </header>
   );
 }
 
+/** The three parts of a persona report, in reading order. */
+export const REPORT_PARTS = [
+  { part: 1, label: "Site & Standing" },
+  { part: 2, label: "Capital & Programs" },
+  { part: 3, label: "Partners & Next Steps" },
+] as const;
+
 export function PersonaGuidepostBand({ part }: { part: 1 | 2 | 3 }) {
-  const label = {
-    1: "Site & Standing",
-    2: "Capital & Programs",
-    3: "Partners & Next Steps",
-  }[part];
+  const label = REPORT_PARTS[part - 1].label;
   return (
-    <div data-testid={`guidepost-part-${part}`} className="mt-10 mb-5 flex items-center gap-3">
-      <span className="bg-[#0C1B33] px-2.5 py-1 font-mono-bureau text-[10px] tracking-[0.18em] text-white">
+    <div
+      id={`report-part-${part}`}
+      data-testid={`guidepost-part-${part}`}
+      className="mb-2 mt-11 flex scroll-mt-20 items-baseline justify-between gap-4 border-b border-[#0C1B33] pb-3.5"
+    >
+      <span className="font-editorial text-[32px] leading-tight text-[#0C1B33]">{label}</span>
+      <span className="font-mono-bureau text-[12px] tracking-[0.06em] text-[#4F5B70]">
         PART {String(part).padStart(2, "0")}
       </span>
-      <span className="font-editorial text-[19px] font-bold text-[#0C1B33]">{label}</span>
-      <span className="h-[2px] flex-grow bg-[#0C1B33]" />
     </div>
   );
 }
@@ -140,8 +148,8 @@ export function PersonaSectionHeading({
 }) {
   return (
     <div className="mb-4 flex items-baseline gap-2.5">
-      <span className="font-mono-bureau text-[10px] text-[#2563EB]">{number}</span>
-      <h2 className="font-editorial text-[15.5px] font-semibold normal-case tracking-normal text-[#0C1B33]">
+      <span className="font-mono-bureau text-[12px] text-[#2563EB]">{number}</span>
+      <h2 className="font-editorial text-[22px] leading-snug text-[#0C1B33]">
         {title}
       </h2>
     </div>
@@ -198,29 +206,29 @@ export function PersonaExecutiveSummary({
   ].filter((tile): tile is { label: string; value: string } => Boolean(tile));
 
   const panel = (
-    <div
-      data-testid="persona-executive-summary"
-      className="grid grid-cols-2 gap-3 border-2 border-[#0C1B33] bg-white p-4 sm:grid-cols-4"
-    >
-      <div className="col-span-2 border-b border-[#E4ECF7] pb-1.5 font-mono-bureau text-[8.5px] tracking-[0.16em] uppercase text-[#0C1B33] sm:col-span-4">
+    <div data-testid="persona-executive-summary" className="border-b border-[#0C1B33]">
+      <div className="pb-1 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
         Executive summary
       </div>
-      {tiles.map((tile) => (
-        <div key={tile.label}>
-          <span className="block font-mono-bureau text-[8.5px] tracking-[0.14em] uppercase text-[#5A6478]">
-            {tile.label}
-          </span>
-          <span className="font-mono-bureau text-[15px] text-[#0C1B33]">{tile.value}</span>
-        </div>
-      ))}
+      <div className="grid grid-cols-2 sm:grid-cols-4">
+        {tiles.map((tile, i) => (
+          <div
+            key={tile.label}
+            className={`py-4 pr-3 ${i % 2 ? "border-l border-[#0C1B33]/15 pl-5" : ""} ${i > 1 ? "border-t border-[#0C1B33]/15 sm:border-t-0" : ""} ${i === 2 ? "sm:border-l sm:pl-5" : ""}`}
+          >
+            <span className="block font-editorial text-[28px] leading-tight text-[#0C1B33]">
+              {tile.value}
+            </span>
+            <span className="text-sm text-[#4F5B70]">{tile.label}</span>
+          </div>
+        ))}
+      </div>
       {names.length > 0 && (
-        <div className="col-span-2 border-t border-[#E4ECF7] pt-2 sm:col-span-4">
-          <span className="block font-mono-bureau text-[8.5px] tracking-[0.14em] uppercase text-[#5A6478]">
-            Programs matched here
-          </span>
+        <div className="border-t border-[#0C1B33]/15 py-4">
+          <span className="block text-sm font-semibold text-[#0C1B33]">Programs matched here</span>
           <p
             data-testid="persona-summary-programs"
-            className="mt-0.5 text-[12.5px] leading-relaxed text-[#0C1B33]"
+            className="mt-1 text-[15px] leading-relaxed text-[#0C1B33]"
           >
             {names.map((program, index) => (
               <span key={program.programId}>
@@ -230,11 +238,11 @@ export function PersonaExecutiveSummary({
                 </a>
               </span>
             ))}{" "}
-            <span className="text-[#5A6478]">— details below</span>
+            <span className="text-[#4F5B70]">— details below</span>
           </p>
         </div>
       )}
-      <p className="col-span-2 border-t border-[#E4ECF7] pt-2 text-[10.5px] leading-relaxed text-[#5A6478] sm:col-span-4">
+      <p className="border-t border-[#0C1B33]/15 py-3 text-sm leading-relaxed text-[#4F5B70]">
         {PERSONA_SCREENING_DISCLOSURE}
       </p>
     </div>
@@ -257,13 +265,13 @@ export function PersonaGoalProgram({ item }: { item: ReportItem }) {
     <details data-testid="persona-goal-program" data-program-id={item.programId} className="group/goal report-item text-[#0C1B33]">
       <summary className="flex cursor-pointer list-none items-center gap-3 py-5 select-none hover:text-[#2563EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:py-6">
         <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <span className="flex flex-wrap items-baseline gap-3 text-[13px] font-semibold sm:text-[14px]">
+          <span className="flex flex-wrap items-baseline gap-3 font-editorial text-[21px] leading-snug">
             {item.label}
-            {item.level && <span className="font-mono-bureau text-[9px] font-normal uppercase tracking-[0.15em] text-[#5A6478]">{item.level}</span>}
+            {item.level && <span className="font-mono-bureau text-[12px] font-normal uppercase tracking-[0.06em] text-[#4F5B70]">{item.level}</span>}
           </span>
-          {item.value && <span className="font-mono-bureau text-[10px] font-normal text-[#5A6478]">{item.value}</span>}
+          {item.value && <span className="font-mono-bureau text-[12px] font-normal text-[#4F5B70]">{item.value}</span>}
         </span>
-        <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[#5A6478] transition-transform group-open/goal:rotate-90 motion-reduce:transition-none" />
+        <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[#4F5B70] transition-transform group-open/goal:rotate-90 motion-reduce:transition-none" />
       </summary>
       <article className="space-y-2.5 border-t border-[#D8DDE6] pb-5 pt-3">
         <ProgramCardFace item={item} />
@@ -282,7 +290,7 @@ export function PersonaAlsoAtAddress({
   return (
     <details
       data-testid="persona-also-at-address"
-      className="group/also my-2 border border-[#D8DDE6] bg-white text-[12.5px] text-[#5A6478]"
+      className="group/also my-2 border border-[#D8DDE6] bg-white text-[15px] text-[#4F5B70]"
     >
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3.5 py-2.5 select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">
         <span className="flex-shrink-0 transition-transform group-open/also:rotate-90">
@@ -302,13 +310,13 @@ export function PersonaAlsoAtAddress({
             className="group/program text-[#0C1B33]"
           >
             <summary className="flex cursor-pointer list-none items-start gap-2 py-3.5 select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]">
-              <span className="mt-0.5 flex-shrink-0 text-[#5A6478] transition-transform group-open/program:rotate-90">
+              <span className="mt-0.5 flex-shrink-0 text-[#4F5B70] transition-transform group-open/program:rotate-90">
                 <ChevronRight aria-hidden="true" className="h-3 w-3" />
               </span>
               <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <span className="text-[13px] font-semibold">{item.label}</span>
                 {item.value && (
-                  <span className="font-mono-bureau text-[10px] text-[#5A6478]">
+                  <span className="font-mono-bureau text-[12px] text-[#4F5B70]">
                     {item.value}
                   </span>
                 )}
@@ -350,7 +358,7 @@ export function PersonaReportFooter({ report }: { report: GeneratedReport }) {
     }
   })();
   return (
-    <footer data-testid="persona-report-footer" className="mt-5 text-[10.5px] leading-relaxed text-[#5A6478]">
+    <footer data-testid="persona-report-footer" className="mt-5 text-[13px] leading-relaxed text-[#4F5B70]">
       {sources.join(" · ")}
       {verified ? ` · verified ${verified}` : ""} · {hostname}
     </footer>

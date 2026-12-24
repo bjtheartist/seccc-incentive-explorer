@@ -21,7 +21,7 @@ export function FreshnessBadge({ lastVerifiedAt, isStale }: { lastVerifiedAt: st
   const d = new Date(lastVerifiedAt);
   const label = d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
   return (
-    <span className={`font-mono-bureau text-[8px] tracking-[0.1em] uppercase ${isStale ? "text-[#0C1B33]/25" : "text-[#0C1B33]/35"}`}>
+    <span className={`font-mono-bureau text-[12px] tracking-[0.06em] uppercase ${isStale ? "text-[#4F5B70]" : "text-[#4F5B70]"}`}>
       {isStale ? `Unverified since ${label}` : `Verified ${label}`}
     </span>
   );
@@ -70,7 +70,7 @@ export function ReportNavigationLinks({
           href={officialSourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[11px] text-[#0C1B33]/50 hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide print-url"
+          className="inline-flex items-center gap-1.5 text-[12px] text-[#4F5B70] hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide print-url"
         >
           <ExternalLink className="w-3 h-3 flex-shrink-0" />
           {officialSourceLabel}
@@ -79,7 +79,7 @@ export function ReportNavigationLinks({
 
       {applicationPortals.length > 0 && (
         <div>
-          <span className="font-mono-bureau text-[8px] tracking-[0.2em] uppercase text-[#0C1B33]/25 block mb-1">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
             Application Portals
           </span>
           <div className="flex flex-wrap gap-2">
@@ -89,12 +89,12 @@ export function ReportNavigationLinks({
                 href={portal.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-[#0C1B33]/10 px-2.5 py-1.5 text-[10px] text-[#0C1B33]/50 hover:text-[#0C1B33] hover:border-[#0C1B33]/20 transition-colors font-mono-bureau tracking-wide"
+                className="inline-flex items-center gap-1.5 border border-[#0C1B33]/10 px-2.5 py-1.5 text-[12px] text-[#4F5B70] hover:text-[#0C1B33] hover:border-[#0C1B33]/20 transition-colors font-mono-bureau tracking-wide"
                 title={portal.notes}
               >
                 {portal.label}
                 {portal.language && portal.language !== "en" && (
-                  <span className="text-[#0C1B33]/25 uppercase">{portal.language}</span>
+                  <span className="text-[#4F5B70] uppercase">{portal.language}</span>
                 )}
                 <ExternalLink className="w-3 h-3 flex-shrink-0" />
               </a>
@@ -105,24 +105,24 @@ export function ReportNavigationLinks({
 
       {verificationSteps.length > 0 && (
         <div>
-          <span className="font-mono-bureau text-[8px] tracking-[0.2em] uppercase text-[#0C1B33]/25 block mb-1">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
             Suggested Next Steps
           </span>
           <ul className="space-y-1.5">
             {verificationSteps.map((step) => (
-              <li key={`${step.label}-${step.url}`} className="text-[11px] text-[#0C1B33]/45 leading-relaxed">
+              <li key={`${step.label}-${step.url}`} className="text-[11px] text-[#4F5B70] leading-relaxed">
                 <a
                   href={step.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#0C1B33]/55 hover:text-[#0C1B33] transition-colors"
+                  className="inline-flex items-center gap-1 text-[#4F5B70] hover:text-[#0C1B33] transition-colors"
                 >
                   {step.label}
                   <ExternalLink className="w-3 h-3 flex-shrink-0" />
                 </a>
-                <span className="text-[#0C1B33]/30"> — {step.agency}</span>
+                <span className="text-[#4F5B70]"> — {step.agency}</span>
                 {step.note && (
-                  <span className="block text-[#0C1B33]/35 mt-0.5">{step.note}</span>
+                  <span className="block text-[#4F5B70] mt-0.5">{step.note}</span>
                 )}
               </li>
             ))}

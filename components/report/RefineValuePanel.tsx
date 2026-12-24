@@ -107,14 +107,14 @@ export function RefineValuePanel({
   if (compact) {
     return (
       <div className="refine-value-panel px-4 py-3 border-b border-[#2563EB]/15 bg-[#2563EB]/[0.035] print:hidden flex items-center justify-between gap-3">
-        <p className="text-[11px] leading-snug text-[#0C1B33]/55">
+        <p className="text-[11px] leading-snug text-[#4F5B70]">
           Location-only snapshot. Refining adds goal-based organization and next
           steps.
         </p>
         {onRefine && (
           <button
             onClick={onRefine}
-            className="shrink-0 inline-flex items-center gap-1.5 border border-[#2563EB]/40 text-[#2563EB] font-mono-bureau text-[9px] tracking-[0.15em] uppercase px-3 py-2 hover:bg-[#2563EB]/5 transition-colors cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1.5 border border-[#2563EB]/40 text-[#2563EB] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-3 py-2 hover:bg-[#2563EB]/5 transition-colors cursor-pointer"
           >
             Refine
             <ArrowRight className="w-3 h-3" />
@@ -127,10 +127,10 @@ export function RefineValuePanel({
   // ── Full panel ────────────────────────────────────────────────────
   return (
     <div className="refine-value-panel px-5 sm:px-12 md:px-16 py-6 border-b border-[#2563EB]/15 bg-[#2563EB]/[0.035] print:hidden">
-      <div className="font-mono-bureau text-[9px] tracking-[0.28em] uppercase text-[#2563EB]/70 mb-1.5">
+      <div className="font-mono-bureau text-[12px] tracking-[0.28em] uppercase text-[#2563EB] mb-1.5">
         Location-Only Snapshot
       </div>
-      <p className="text-[13px] leading-relaxed text-[#0C1B33]/60 max-w-2xl">
+      <p className="text-[13px] leading-relaxed text-[#4F5B70] max-w-2xl">
         This shows the zones, parcel context, and programs that may touch this
         address — before your project is factored in. Refining first uses your
         selected goals, then adds budget and timeline context when available.
@@ -139,33 +139,33 @@ export function RefineValuePanel({
       {/* What refining unlocks. */}
       <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#0C1B33]/10 border border-[#0C1B33]/10 max-w-3xl">
         <div className="bg-white px-4 py-3">
-          <div className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/40 mb-1">
+          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1">
             Goal-Based Organization
           </div>
-          <p className="text-[12px] leading-relaxed text-[#0C1B33]/60">
+          <p className="text-[12px] leading-relaxed text-[#4F5B70]">
             Programs tied to the address are reorganized around the outcome
             you want to pursue, across as many as three goals.
           </p>
         </div>
         <div className="bg-white px-4 py-3">
-          <div className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/40 mb-1">
+          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1">
             Week-One Action Plan
           </div>
-          <p className="text-[12px] leading-relaxed text-[#0C1B33]/60">
+          <p className="text-[12px] leading-relaxed text-[#4F5B70]">
             Phase-by-phase next steps with named contacts and call scripts.
           </p>
         </div>
         <div className="bg-white px-4 py-3">
-          <div className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/40 mb-1">
+          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1">
             Document Gap Checklist
           </div>
-          <p className="text-[12px] leading-relaxed text-[#0C1B33]/60">
+          <p className="text-[12px] leading-relaxed text-[#4F5B70]">
             What each program typically requests, next to what you already
             have.
           </p>
         </div>
       </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-[#0C1B33]/40 max-w-3xl">
+      <p className="mt-2 text-[14px] leading-relaxed text-[#4F5B70] max-w-3xl">
         Published program benefit ranges are shown as source facts. This report
         does not add them up, predict an award, or guarantee eligibility.
       </p>
@@ -175,7 +175,7 @@ export function RefineValuePanel({
           data-tour="report-refine"
           className="mt-5 border-t border-[#0C1B33]/10 pt-4 max-w-3xl"
         >
-          <div className="font-mono-bureau text-[9px] tracking-[0.28em] uppercase text-[#0C1B33]/40 mb-3">
+          <div className="font-mono-bureau text-[12px] tracking-[0.28em] uppercase text-[#4F5B70] mb-3">
             Quick Refine — Start With Your Project Goals
           </div>
           <ProjectGoalSelector
@@ -190,13 +190,13 @@ export function RefineValuePanel({
           />
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label>
-              <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-1">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
                 Project Budget (Optional)
               </span>
               <select
                 value={budgetRange}
                 onChange={(e) => setBudgetRange(e.target.value)}
-                className="w-full bg-white border border-[#0C1B33]/15 px-3 py-2.5 text-[13px] text-[#0C1B33] focus:outline-none focus:border-[#2563EB]/50 cursor-pointer"
+                className="w-full bg-white border border-[#0C1B33]/15 px-3 py-2.5 text-[15px] text-[#0C1B33] focus:outline-none focus:border-[#2563EB]/50 cursor-pointer"
               >
                 <option value="">Select a range…</option>
                 {BUDGET_RANGE_OPTIONS.map((option) => (
@@ -207,13 +207,13 @@ export function RefineValuePanel({
               </select>
             </label>
             <label>
-              <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-1">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
                 Timeline (Optional)
               </span>
               <select
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
-                className="w-full bg-white border border-[#0C1B33]/15 px-3 py-2.5 text-[13px] text-[#0C1B33] focus:outline-none focus:border-[#2563EB]/50 cursor-pointer"
+                className="w-full bg-white border border-[#0C1B33]/15 px-3 py-2.5 text-[15px] text-[#0C1B33] focus:outline-none focus:border-[#2563EB]/50 cursor-pointer"
               >
                 <option value="">Select a timeline…</option>
                 {TIMELINE_OPTIONS.map((option) => (
@@ -232,7 +232,7 @@ export function RefineValuePanel({
                 (projectGoals.includes("other") && !customGoal.trim()) ||
                 quickRefineBusy
               }
-              className="inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white font-mono-bureau text-[10px] tracking-[0.15em] uppercase px-5 py-3 hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-sm disabled:opacity-40 disabled:cursor-default"
+              className="inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-5 py-3 hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-sm disabled:opacity-40 disabled:cursor-default"
             >
               {quickRefineBusy ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -244,7 +244,7 @@ export function RefineValuePanel({
             {onRefine && (
               <button
                 onClick={onRefine}
-                className="font-mono-bureau text-[10px] tracking-[0.12em] uppercase text-[#2563EB] hover:text-[#1d4ed8] transition-colors cursor-pointer text-left"
+                className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] hover:text-[#1d4ed8] transition-colors cursor-pointer text-left"
               >
                 Add full project details instead — 3 short screens, at least
                 one goal required →
@@ -257,12 +257,12 @@ export function RefineValuePanel({
           <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
             <button
               onClick={onRefine}
-              className="inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white font-mono-bureau text-[10px] tracking-[0.15em] uppercase px-5 py-3 hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-sm"
+              className="inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-5 py-3 hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-sm"
             >
               <ArrowRight className="w-3.5 h-3.5" />
               Refine with Project Details
             </button>
-            <p className="font-mono-bureau text-[9px] tracking-[0.12em] uppercase text-[#0C1B33]/35">
+            <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
               3 short screens — industry, project details, documents. At least
               one goal required.
             </p>

@@ -24,14 +24,14 @@ export function ReasonChips({ explanation }: { explanation?: PublicMatchExplanat
   if (!explanation || explanation.whyItAppears.length === 0) return null;
   return (
     <div className="mt-2.5" data-testid="reason-chips">
-      <span className="font-mono-bureau text-[8px] tracking-[0.14em] uppercase text-[#0C1B33]/35 block mb-1">
+      <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
         Why this is shown
       </span>
       <div className="flex flex-wrap gap-1.5">
         {explanation.whyItAppears.map((reason, index) => (
           <span
             key={index}
-            className="font-mono-bureau text-[9px] tracking-[0.04em] leading-snug text-[#0C1B33]/60 bg-[#EFF3FB] border border-[#0C1B33]/10 px-2 py-1 max-w-full"
+            className="font-mono-bureau text-[12px] tracking-[0.04em] leading-snug text-[#4F5B70] bg-[#EFF3FB] border border-[#0C1B33]/10 px-2 py-1 max-w-full"
           >
             {reason}
           </span>

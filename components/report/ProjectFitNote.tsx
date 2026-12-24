@@ -12,7 +12,7 @@ export function ProjectFitNote({ fit }: ProjectFitNoteProps) {
     : "text-[#2563EB]";
 
   return (
-    <p className="mt-2 text-[11px] leading-relaxed text-[#0C1B33]/55 sm:text-[12px]">
+    <p className="mt-2 text-[14px] leading-relaxed text-[#4F5B70] sm:text-[14px]">
       <span className={`font-semibold ${labelColor}`}>{fit.label}.</span>{" "}
       {fit.reason}
     </p>

@@ -84,7 +84,7 @@ export function CorridorInvestmentChart({ report }: { report: GeneratedReport })
           );
         })}
       </svg>
-      <p className="mt-1 text-[9px] text-[#0C1B33]/40">
+      <p className="mt-1 text-[12px] text-[#4F5B70]">
         {data.communityArea} — small-business loan originations. Source: {data.source}
       </p>
     </div>

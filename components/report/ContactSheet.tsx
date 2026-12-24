@@ -44,7 +44,7 @@ export function ContactSheet({
       id={CONTACT_SHEET_ANCHOR}
     >
       {rows.length === 0 ? (
-        <p className="text-[12.5px] leading-relaxed text-[#5A6478]">
+        <p className="text-[12.5px] leading-relaxed text-[#4F5B70]">
           No direct contact was published in this report. Switch to All for the full public record and source links.
         </p>
       ) : (
@@ -54,7 +54,7 @@ export function ContactSheet({
             if (groupRows.length === 0) return null;
             return (
               <section key={group.kind} data-testid={`contact-sheet-${group.kind}`}>
-                <h3 className="border-b border-[#0C1B33] pb-1.5 font-mono-bureau text-[9px] tracking-[0.14em] uppercase text-[#0C1B33]">
+                <h3 className="border-b border-[#0C1B33] pb-1.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33]">
                   {group.title}
                 </h3>
                 <ul className="divide-y divide-[#0C1B33]/8">
@@ -63,10 +63,10 @@ export function ContactSheet({
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                         <span className="text-[13px] font-medium text-[#0C1B33]">{row.name}</span>
                         {row.detail && (
-                          <span className="font-mono-bureau text-[11px] text-[#0C1B33]/55">{row.detail}</span>
+                          <span className="font-mono-bureau text-[12px] text-[#4F5B70]">{row.detail}</span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-[11px] text-[#0C1B33]/55 leading-relaxed">{row.whyLine}</p>
+                      <p className="mt-0.5 text-[14px] text-[#4F5B70] leading-relaxed">{row.whyLine}</p>
                       {row.url && (
                         <a
                           href={row.url}
@@ -80,7 +80,7 @@ export function ContactSheet({
                               metadata: { contactName: row.name, contactKind: row.kind, persona },
                             })
                           }
-                          className="mt-1 inline-flex items-center gap-1 text-[10px] text-[#2563EB] hover:underline print-url"
+                          className="mt-1 inline-flex items-center gap-1 text-[13px] text-[#2563EB] hover:underline print-url"
                         >
                           <ExternalLink className="h-3 w-3" aria-hidden="true" />
                           {row.url}

@@ -31,10 +31,10 @@ export function ActionRoadmapSection({
   return (
     <div className="mb-10">
       <div className="mb-6">
-        <span className="font-mono-bureau text-[10px] tracking-[0.2em] uppercase text-[#0C1B33]/50 block mb-1">
+        <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
           Your Next Steps
         </span>
-        <p className="text-[#0C1B33]/35 text-[13px] leading-relaxed max-w-prose">
+        <p className="text-[#4F5B70] text-[15px] leading-relaxed max-w-prose">
           Practical actions to prepare for program review and local support.
         </p>
       </div>
@@ -42,7 +42,7 @@ export function ActionRoadmapSection({
       {/* Tier 1: Do This Week */}
       {doThisWeek.length > 0 && (
         <div className="mb-8">
-          <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/40 block mb-3">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-3">
             Do This Week
           </span>
           <div className="space-y-4">
@@ -52,7 +52,7 @@ export function ActionRoadmapSection({
                 className="border border-[#0C1B33]/8 p-5"
               >
                 <div className="flex items-start gap-3 mb-2">
-                  <span className="font-mono-bureau text-[11px] text-[#0C1B33]/30 flex-shrink-0 w-5 text-right pt-0.5">
+                  <span className="font-mono-bureau text-[12px] text-[#4F5B70] flex-shrink-0 w-5 text-right pt-0.5">
                     {i + 1}.
                   </span>
                   <div className="flex-1 min-w-0">
@@ -62,7 +62,7 @@ export function ActionRoadmapSection({
                       </span>
                       {item.preparationCost && <PreparationCostBadge signal={item.preparationCost} />}
                     </div>
-                    <span className="text-[12px] text-[#0C1B33]/40 block mt-0.5">
+                    <span className="text-[12px] text-[#4F5B70] block mt-0.5">
                       {item.description}
                     </span>
                   </div>
@@ -71,10 +71,10 @@ export function ActionRoadmapSection({
                 {/* Contact card */}
                 {item.contact && (
                   <div className="ml-8 mt-3 border-l border-[#0C1B33]/8 pl-4 space-y-1.5">
-                    <span className="font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-[#0C1B33]/25 block">
+                    <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block">
                       {item.contact.role || "Contact"}
                     </span>
-                    <span className="text-[13px] text-[#0C1B33]/60 font-medium block">
+                    <span className="text-[13px] text-[#4F5B70] font-medium block">
                       {item.contact.agency}
                     </span>
                     <div className="flex flex-wrap gap-3">
@@ -82,7 +82,7 @@ export function ActionRoadmapSection({
                         <a
                           href={`tel:${item.contact.phone}`}
                           onClick={onContactClick ? () => onContactClick(item, "phone") : undefined}
-                          className="inline-flex items-center gap-1.5 text-[12px] text-[#0C1B33]/50 hover:text-[#0C1B33] transition-colors"
+                          className="inline-flex items-center gap-1.5 text-[14px] text-[#4F5B70] hover:text-[#0C1B33] transition-colors"
                         >
                           <Phone className="w-3 h-3" />
                           {item.contact.phone}
@@ -92,7 +92,7 @@ export function ActionRoadmapSection({
                         <a
                           href={`mailto:${item.contact.email}`}
                           onClick={onContactClick ? () => onContactClick(item, "email") : undefined}
-                          className="inline-flex items-center gap-1.5 text-[12px] text-[#0C1B33]/50 hover:text-[#0C1B33] transition-colors"
+                          className="inline-flex items-center gap-1.5 text-[14px] text-[#4F5B70] hover:text-[#0C1B33] transition-colors"
                         >
                           <Mail className="w-3 h-3" />
                           {item.contact.email}
@@ -105,10 +105,10 @@ export function ActionRoadmapSection({
                 {/* Call script */}
                 {item.callScript && (
                   <div className="ml-8 mt-3 border-l border-[#0C1B33]/8 pl-4">
-                    <span className="font-mono-bureau text-[8px] tracking-[0.2em] uppercase text-[#0C1B33]/25 block mb-1">
+                    <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
                       What to say
                     </span>
-                    <p className="text-[12px] text-[#0C1B33]/50 italic leading-relaxed">
+                    <p className="text-[12px] text-[#4F5B70] italic leading-relaxed">
                       {item.callScript}
                     </p>
                   </div>
@@ -122,7 +122,7 @@ export function ActionRoadmapSection({
       {/* Tier 2: Worth Exploring */}
       {worthExploring.length > 0 && (
         <div>
-          <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 block mb-3">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-3">
             Worth Exploring
           </span>
           <div className="space-y-0 divide-y divide-[#0C1B33]/6">
@@ -133,12 +133,12 @@ export function ActionRoadmapSection({
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[13px] text-[#0C1B33]/60 font-medium">
+                    <span className="text-[13px] text-[#4F5B70] font-medium">
                       {item.programName || item.label}
                     </span>
                     {item.preparationCost && <PreparationCostBadge signal={item.preparationCost} />}
                   </div>
-                  <span className="text-[11px] text-[#0C1B33]/35 block mt-0.5">
+                  <span className="text-[11px] text-[#4F5B70] block mt-0.5">
                     {item.description}
                   </span>
                 </div>
@@ -146,7 +146,7 @@ export function ActionRoadmapSection({
                   <a
                     href={`tel:${item.contact.phone}`}
                     onClick={onContactClick ? () => onContactClick(item, "phone") : undefined}
-                    className="flex items-center gap-1 text-[10px] font-mono-bureau text-[#0C1B33]/40 hover:text-[#0C1B33] transition-colors flex-shrink-0"
+                    className="flex items-center gap-1 text-[12px] font-mono-bureau text-[#4F5B70] hover:text-[#0C1B33] transition-colors flex-shrink-0"
                   >
                     <Phone className="w-3 h-3" />
                     {item.contact.phone}

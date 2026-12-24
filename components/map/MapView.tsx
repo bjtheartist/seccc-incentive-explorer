@@ -4684,13 +4684,10 @@ export default function MapView() {
       {/* Search bar */}
       {loaded && !polygonPanelOpen && (
         <SearchDock isMobile={isMobile}>
-          {(docked) => (
-            <MapSearch
-              docked={docked}
-              onResult={handleSearchResult}
-              onQueryChange={setSearchQuery}
-            />
-          )}
+          <MapSearch
+            onResult={handleSearchResult}
+            onQueryChange={setSearchQuery}
+          />
         </SearchDock>
       )}
 

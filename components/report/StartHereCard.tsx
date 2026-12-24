@@ -122,41 +122,41 @@ export function StartHereCard({
   };
 
   return (
-    <div id="start-here" className="start-here-card mb-12 border border-[#0C1B33]/12 bg-[#FAF9F6]">
+    <div id="start-here" className="start-here-card mb-12 bg-[#EFF3FB]">
       <div className="px-5 sm:px-8 py-6 sm:py-7">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-2 h-2 rounded-full bg-[#2563EB]" />
-          <span className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#0C1B33]/40">
+          <div className="h-2 w-2 bg-[#2563EB]" />
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
             Start here
           </span>
         </div>
 
         {/* One conclusion line. */}
-        <p className="text-[#0C1B33]/55 text-[13px] leading-relaxed mb-5 max-w-prose">
+        <p className="text-[#4F5B70] text-[15px] leading-relaxed mb-5 max-w-prose">
           {startHere.primary.kind === "confirm-zoning-use"
             ? "An open zoning or use question comes before any financing step."
             : "One step is worth taking first — everything below explains why."}
         </p>
 
         {/* Primary action — the single visually dominant control. */}
-        <div className="border border-[#0C1B33]/10 bg-white p-5">
-          <h3 className="font-editorial text-[18px] sm:text-[20px] text-[#0C1B33] leading-snug mb-1.5">
+        <div>
+          <h3 className="font-editorial text-[29px] text-[#0C1B33] leading-snug mb-1.5">
             {startHere.primary.label}
           </h3>
-          <p className="text-[#0C1B33]/50 text-[13px] leading-relaxed mb-4 max-w-prose">
+          <p className="text-[#4F5B70] text-[15px] leading-relaxed mb-4 max-w-prose">
             {startHere.primary.description}
           </p>
           {primaryTarget && PrimaryIcon ? (
             <a
               href={primaryTarget.href}
               onClick={handlePrimaryClick}
-              className="inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white font-mono-bureau text-[10px] tracking-[0.15em] uppercase px-5 py-3 hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-sm"
+              className="inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-5 py-3 hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-sm"
             >
               <PrimaryIcon className="w-3.5 h-3.5" />
               {primaryTarget.label}
             </a>
           ) : (
-            <span className="font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-[#0C1B33]/35">
+            <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
               No published contact on file — a local support organization can help with this step.
             </span>
           )}
@@ -171,17 +171,17 @@ export function StartHereCard({
               return (
                 <li key={i} className="py-2.5 first:pt-0 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="text-[12.5px] text-[#0C1B33]/65 font-medium block">
+                    <span className="text-[12.5px] text-[#4F5B70] font-medium block">
                       {action.label}
                     </span>
-                    <span className="text-[11px] text-[#0C1B33]/40 block mt-0.5">
+                    <span className="text-[11px] text-[#4F5B70] block mt-0.5">
                       {action.description}
                     </span>
                   </div>
                   {target && SecondaryIcon && (
                     <a
                       href={target.href}
-                      className="inline-flex items-center gap-1 text-[10px] font-mono-bureau text-[#0C1B33]/40 hover:text-[#0C1B33] transition-colors flex-shrink-0"
+                      className="inline-flex items-center gap-1 text-[12px] font-mono-bureau text-[#4F5B70] hover:text-[#0C1B33] transition-colors flex-shrink-0"
                     >
                       <SecondaryIcon className="w-3 h-3" />
                       {target.kind === "link" ? "Open" : target.label}
@@ -196,13 +196,13 @@ export function StartHereCard({
         {/* Open questions — the discovery-only boundary lives here. */}
         {startHere.unresolvedQuestions.length > 0 && (
           <div className="mt-5 pt-4 border-t border-[#0C1B33]/8">
-            <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 block mb-2">
+            <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-2">
               Open questions
             </span>
             <ul className="space-y-1.5">
               {startHere.unresolvedQuestions.map((question, i) => (
-                <li key={i} className="flex items-start gap-2 text-[12px] leading-relaxed text-[#0C1B33]/55">
-                  <span className="text-[#0C1B33]/25 flex-shrink-0">?</span>
+                <li key={i} className="flex items-start gap-2 text-[14px] leading-relaxed text-[#4F5B70]">
+                  <span className="text-[#4F5B70] flex-shrink-0">?</span>
                   <span>{question}</span>
                 </li>
               ))}
@@ -213,14 +213,14 @@ export function StartHereCard({
         {/* Evidence — each fact attributed to its source. */}
         {startHere.evidence.length > 0 && (
           <div className="mt-5 pt-4 border-t border-[#0C1B33]/8">
-            <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 block mb-2">
+            <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-2">
               What we know
             </span>
             <ul className="space-y-2">
               {startHere.evidence.map((item, i) => (
-                <li key={i} className="text-[12px] leading-relaxed text-[#0C1B33]/55">
+                <li key={i} className="text-[12px] leading-relaxed text-[#4F5B70]">
                   <span>{item.fact}</span>
-                  <span className="block text-[10px] text-[#0C1B33]/35 mt-0.5">{item.sourceLabel}</span>
+                  <span className="block text-[13px] text-[#4F5B70] mt-0.5">{item.sourceLabel}</span>
                 </li>
               ))}
             </ul>
