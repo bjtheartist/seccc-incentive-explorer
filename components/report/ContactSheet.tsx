@@ -44,7 +44,7 @@ export function ContactSheet({
       id={CONTACT_SHEET_ANCHOR}
     >
       {rows.length === 0 ? (
-        <p className="text-[12.5px] leading-relaxed text-[#4F5B70]">
+        <p className="text-[15px] leading-relaxed text-[#4F5B70]">
           No direct contact was published in this report. Switch to All for the full public record and source links.
         </p>
       ) : (
@@ -61,7 +61,7 @@ export function ContactSheet({
                   {groupRows.map((row, index) => (
                     <li key={`${row.kind}-${row.name}-${index}`} className="py-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <span className="text-[13px] font-medium text-[#0C1B33]">{row.name}</span>
+                        <span className="text-[15px] font-medium text-[#0C1B33]">{row.name}</span>
                         {row.detail && (
                           <span className="font-mono-bureau text-[12px] text-[#4F5B70]">{row.detail}</span>
                         )}

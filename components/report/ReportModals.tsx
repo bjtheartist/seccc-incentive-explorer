@@ -341,7 +341,7 @@ export function DownloadGateModal({
               {status === "error" ? "Try downloading again" : "Download without sharing details"}
             </button>
           )}
-          <p className="text-[9px] text-[#4F5B70] text-center leading-snug">
+          <p className="text-[12px] text-[#4F5B70] text-center leading-snug">
             Your info helps us understand who we&apos;re serving. We won&apos;t spam you.
           </p>
         </div>

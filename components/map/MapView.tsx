@@ -4997,7 +4997,7 @@ export default function MapView() {
           <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase">
             Click or tap to place points — select the first point to finish
           </div>
-          <div className="text-[9px] opacity-70 mt-0.5">
+          <div className="text-[12px] opacity-70 mt-0.5">
             Draw a shape around the area you want to analyze
           </div>
         </div>
@@ -5041,7 +5041,7 @@ export default function MapView() {
               : "bg-white/95 text-[#0C1B33] border-[#0C1B33]/10 hover:text-[#0C1B33]"
           }`}
         >
-          <span className="text-[11px] md:text-[13px]">{drawMode ? "Cancel Draw" : "Draw Area"}</span>
+          <span className="text-[14px] md:text-[13px]">{drawMode ? "Cancel Draw" : "Draw Area"}</span>
           {!drawMode && (
             <span className="hidden md:block text-[12px] opacity-50 tracking-[0.1em] mt-0.5">
               Analyze vacant properties

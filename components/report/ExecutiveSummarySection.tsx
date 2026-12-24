@@ -33,7 +33,7 @@ export function VerdictCard({ verdict }: { verdict: NonNullable<GeneratedReport[
       {verdict.topReasons.length > 0 && (
         <div className="border-l border-[#0C1B33]/10 pl-5 space-y-2">
           {verdict.topReasons.map((reason, i) => (
-            <p key={i} className="text-[13px] text-[#4F5B70] leading-relaxed">
+            <p key={i} className="text-[15px] text-[#4F5B70] leading-relaxed">
               {reason}
             </p>
           ))}
@@ -83,7 +83,7 @@ export function MatchExplanationDetails({ explanation }: { explanation?: PublicM
           <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">Confirm with</span>
           <ul className="space-y-1">
             {explanation.confirmWith.map((contact, index) => (
-              <li key={`${contact.agency}-${index}`} className="text-[11px] leading-relaxed text-[#4F5B70]">
+              <li key={`${contact.agency}-${index}`} className="text-[14px] leading-relaxed text-[#4F5B70]">
                 {contact.url ? <a className="text-[#2F5BEA] hover:underline" href={contact.url} target="_blank" rel="noopener noreferrer">{contact.agency}</a> : contact.agency}
                 {contact.phone ? ` · ${contact.phone}` : ""}{contact.email ? ` · ${contact.email}` : ""}
               </li>

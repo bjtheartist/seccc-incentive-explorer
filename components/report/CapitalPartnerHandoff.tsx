@@ -162,7 +162,7 @@ export function CapitalPartnerHandoff({
                   className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-[#0C1B33]">{match.name}</p>
+                    <p className="text-[15px] font-semibold text-[#0C1B33]">{match.name}</p>
                     {match.fitNote && (
                       <p className="mt-1 max-w-3xl text-[14px] leading-relaxed text-[#4F5B70]">
                         {match.fitNote}

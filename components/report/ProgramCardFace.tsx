@@ -69,7 +69,7 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
       {(item.administrator || item.availability) && (
         <div className="flex flex-wrap items-center gap-2">
           {item.administrator && (
-            <span className="text-[11px] text-[#4F5B70]">Administered by {item.administrator}</span>
+            <span className="text-[14px] text-[#4F5B70]">Administered by {item.administrator}</span>
           )}
           {item.availability && (
             <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] border border-[#0C1B33]/15 px-1.5 py-0.5">
@@ -86,7 +86,7 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
               <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block">
                 Window
               </span>
-              <span className="text-[12px] text-[#0C1B33]">
+              <span className="text-[14px] text-[#0C1B33]">
                 {item.nextWindow?.note || `Expected ${item.nextWindow?.expected}`}
               </span>
             </div>
@@ -96,7 +96,7 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
               <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block">
                 Decision by
               </span>
-              <span className="text-[12px] text-[#0C1B33]">{item.decisionBy}</span>
+              <span className="text-[14px] text-[#0C1B33]">{item.decisionBy}</span>
             </div>
           )}
         </div>
@@ -144,7 +144,7 @@ export function ProgramCardFace({ item }: { item: ReportItem }) {
           <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
             What it funds
           </span>
-          <p className="text-[11.5px] leading-relaxed text-[#4F5B70] whitespace-pre-line">{item.detail}</p>
+          <p className="text-[14px] leading-relaxed text-[#4F5B70] whitespace-pre-line">{item.detail}</p>
         </div>
       )}
 

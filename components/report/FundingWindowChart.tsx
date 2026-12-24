@@ -194,7 +194,7 @@ function FundingWindowEmailOffer({ report }: { report: GeneratedReport }) {
       className="mt-3 flex flex-col gap-2 border border-[#0C1B33]/10 bg-[#FAF9F6] px-3 py-2.5 print:hidden"
     >
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] leading-relaxed text-[#0C1B33]">
+        <p className="text-[14px] leading-relaxed text-[#0C1B33]">
           Want these dates where you won&rsquo;t lose them? We&rsquo;ll email this report,
           including the window dates above, to your inbox right now.
         </p>

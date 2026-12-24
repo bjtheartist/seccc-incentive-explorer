@@ -51,7 +51,7 @@ function ClusterRow({
   return (
     <div className="flex flex-col gap-2 border border-[#0C1B33]/10 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="text-[13px] font-semibold text-[#0C1B33]">
+        <p className="text-[15px] font-semibold text-[#0C1B33]">
           {cluster.ownerName || "Owner record unavailable"}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-2">

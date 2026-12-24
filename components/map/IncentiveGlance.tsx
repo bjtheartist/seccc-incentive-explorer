@@ -87,7 +87,7 @@ export default function IncentiveGlance() {
             <h3 className="text-sm text-[#0C1B33] font-medium">
               Incentives at a Glance
             </h3>
-            <p className="text-[11px] text-[#4F5B70] mt-0.5">
+            <p className="text-[14px] text-[#4F5B70] mt-0.5">
               Citywide zone context and custom report tools
             </p>
           </div>
@@ -152,7 +152,7 @@ export default function IncentiveGlance() {
                       className="w-2 h-2 flex-shrink-0"
                       style={{ backgroundColor: ZONE_COLORS[key] }}
                     />
-                    <span className="text-[11px] text-[#4F5B70] w-44 truncate">
+                    <span className="text-[14px] text-[#4F5B70] w-44 truncate">
                       {z.label}
                     </span>
                     <div className="flex-1 h-1.5 bg-[#0C1B33]/6 overflow-hidden">
@@ -177,10 +177,10 @@ export default function IncentiveGlance() {
           {/* Report CTA */}
           <div className="border-t border-[#0C1B33]/8 px-6 py-4 flex items-center justify-between">
             <div>
-              <div className="text-[12px] text-[#0C1B33]">
+              <div className="text-[14px] text-[#0C1B33]">
                 Chicago Site Incentive Report
               </div>
-              <div className="text-[11px] text-[#4F5B70] mt-0.5">
+              <div className="text-[14px] text-[#4F5B70] mt-0.5">
                 Start with project goals, readiness, incentives, and next steps
               </div>
             </div>

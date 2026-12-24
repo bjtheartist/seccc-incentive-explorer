@@ -78,7 +78,7 @@ export function ProgramRoutingCard({ item }: { item: ReportItem }) {
       {hasGlance && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
           {item.administrator && (
-            <span className="text-[11px] text-[#4F5B70]">
+            <span className="text-[14px] text-[#4F5B70]">
               Administered by {item.administrator}
             </span>
           )}
@@ -88,7 +88,7 @@ export function ProgramRoutingCard({ item }: { item: ReportItem }) {
             </span>
           )}
           {windowLine && (
-            <span className="text-[11.5px] text-[#0C1B33]">
+            <span className="text-[14px] text-[#0C1B33]">
               <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mr-1.5">
                 Window
               </span>
@@ -96,7 +96,7 @@ export function ProgramRoutingCard({ item }: { item: ReportItem }) {
             </span>
           )}
           {item.decisionBy && (
-            <span className="text-[11.5px] text-[#0C1B33]">
+            <span className="text-[14px] text-[#0C1B33]">
               <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mr-1.5">
                 Decision by
               </span>
@@ -113,7 +113,7 @@ export function ProgramRoutingCard({ item }: { item: ReportItem }) {
       {hasNextStep && (
         <div className="flex flex-col gap-1">
           {item.nextStep && (
-            <span className="text-[11.5px] leading-relaxed text-[#4F5B70]">
+            <span className="text-[14px] leading-relaxed text-[#4F5B70]">
               <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mr-1.5">
                 Next step
               </span>
@@ -121,7 +121,7 @@ export function ProgramRoutingCard({ item }: { item: ReportItem }) {
             </span>
           )}
           {item.primaryContact && (
-            <span className="text-[11px] text-[#4F5B70]">
+            <span className="text-[14px] text-[#4F5B70]">
               {item.primaryContact.agency}
               {item.primaryContact.phone ? ` · ${item.primaryContact.phone}` : ""}
               {item.primaryContact.email ? ` · ${item.primaryContact.email}` : ""}

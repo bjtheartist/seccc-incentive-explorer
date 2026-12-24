@@ -1,8 +1,7 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import type { ReactNode } from "react";
-import { ReportCoverMap } from "@/components/report/ReportCoverMap";
+import { useState, type ReactNode } from "react";
 import { ProgramCardExtras } from "@/components/report/ProgramCardExtras";
 import { ProgramCardFace } from "@/components/report/ProgramCardFace";
 import { ReasonChips } from "@/components/report/ReasonChips";
@@ -76,6 +75,31 @@ function reportGoalLine(report: GeneratedReport, persona: PersonaId): string {
   if (goals.length > 0) return `Goal: ${goals.join(", ")}`;
   if (persona === "looking") return "Getting oriented — no goal set yet";
   return "Goal: Review the programs and next steps mapped to this address";
+}
+
+/** Still street map for the report cover. Renders nothing without a location or token. */
+function ReportCoverMap({ report }: { report: GeneratedReport }) {
+  const [failed, setFailed] = useState(false);
+  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const lat = report.metadata?.lat;
+  const lon = report.metadata?.lon;
+  if (failed || !token || lat == null || lon == null) return null;
+  return (
+    <div className="relative min-h-[240px] print:hidden">
+      {/* Already sized for this slot; next/image would proxy the token URL. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`https://api.mapbox.com/styles/v1/mapbox/light-v11/static/pin-l+2563eb(${lon},${lat})/${lon},${lat},14.5/520x400@2x?attribution=false&access_token=${token}`}
+        alt={`Street map with a pin at ${report.metadata?.address || "the selected location"}`}
+        onError={() => setFailed(true)}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <span className="absolute bottom-1 right-1 bg-white/85 px-1.5 text-[12px] text-[#0C1B33]">
+        <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener noreferrer">© Mapbox</a>{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+      </span>
+    </div>
+  );
 }
 
 export function PersonaReportHeader({
@@ -314,7 +338,7 @@ export function PersonaAlsoAtAddress({
                 <ChevronRight aria-hidden="true" className="h-3 w-3" />
               </span>
               <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <span className="text-[13px] font-semibold">{item.label}</span>
+                <span className="text-[15px] font-semibold">{item.label}</span>
                 {item.value && (
                   <span className="font-mono-bureau text-[12px] text-[#4F5B70]">
                     {item.value}

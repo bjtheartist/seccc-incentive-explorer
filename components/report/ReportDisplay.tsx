@@ -186,7 +186,7 @@ function VerdictPartnerStrip({
         <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB]">
           Local support to explore
         </span>
-        <span className="text-[12px] text-[#4F5B70]">
+        <span className="text-[14px] text-[#4F5B70]">
           {items.length} organization{items.length !== 1 ? "s" : ""} selected for this location
         </span>
         <a
@@ -1619,16 +1619,12 @@ export function ReportDisplay({
                           return (
                             <div
                               key={itemIdx}
-                              className={`report-item ${isPersonaFactSection ? "py-1" : "py-5 first:pt-0 sm:py-6"} ${
-                                isPersonaProgramSection && itemIdx === 0
-                                  ? "my-3 border-2 border-[#2563EB] bg-white px-4 sm:px-5"
-                                  : ""
-                              }`}
+                              className={`report-item ${isPersonaFactSection ? "py-1" : "py-5 first:pt-0 sm:py-6"}`}
                             >
                             <div className={`grid grid-cols-1 ${isPersonaFactSection ? "gap-1" : "gap-3"} ${hasSideValue && !isPersonaFactSection ? "sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:gap-x-10" : ""}`}>
                               {/* Left: label */}
                               <div className="flex-1 min-w-0">
-                                <span className={isPersonaFactSection ? "flex flex-wrap items-center gap-2 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]" : "flex flex-wrap items-center gap-2 text-[#0C1B33] text-[15px] sm:text-[14px] font-semibold"}>
+                                <span className={isPersonaFactSection ? "flex flex-wrap items-center gap-2 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]" : `flex flex-wrap gap-2 text-[#0C1B33] ${isPersonaProgramSection ? "items-baseline font-editorial text-[21px] leading-snug" : "items-center text-[15px] font-semibold"}`}>
                                   {supportWebsiteUrl ? (
                                     <a
                                       href={supportWebsiteUrl}
@@ -1951,7 +1947,7 @@ export function ReportDisplay({
                 </p>
                 <ul className="space-y-3">
                   {report.dataSources.map((src) => (
-                    <li key={src.id} className="text-[13px] leading-relaxed">
+                    <li key={src.id} className="text-[15px] leading-relaxed">
                       <span className="text-[#0C1B33] font-semibold">{src.label}</span>
                       <span className="text-[#4F5B70]"> — {src.description}</span>
                       {src.url && (

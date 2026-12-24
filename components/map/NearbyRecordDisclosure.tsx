@@ -102,19 +102,19 @@ export default function NearbyRecordDisclosure({
             <div
               className={
                 compact
-                  ? "text-[10px] font-medium text-[#0C1B33]"
-                  : "text-[11px] font-medium text-[#0C1B33]"
+                  ? "text-[13px] font-medium text-[#0C1B33]"
+                  : "text-[14px] font-medium text-[#0C1B33]"
               }
             >
               {record.name}
             </div>
-            <div className={compact ? "text-[9px] text-[#4F5B70]" : "text-[10px] text-[#4F5B70]"}>
+            <div className={compact ? "text-[12px] text-[#4F5B70]" : "text-[13px] text-[#4F5B70]"}>
               {[record.address, formatMiles(record.miles)].filter(Boolean).join(" · ")}
             </div>
             {record.facts.length > 0 ? (
               <div
                 className={
-                  compact ? "text-[9px] text-[#4F5B70]" : "text-[9px] leading-relaxed text-[#4F5B70]"
+                  compact ? "text-[12px] text-[#4F5B70]" : "text-[12px] leading-relaxed text-[#4F5B70]"
                 }
               >
                 {record.facts.join(" · ")}
@@ -125,12 +125,12 @@ export default function NearbyRecordDisclosure({
                 href={record.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${compact ? "text-[9px]" : "text-[10px]"} text-[#2563EB] underline underline-offset-2`}
+                className={`${compact ? "text-[12px]" : "text-[13px]"} text-[#2563EB] underline underline-offset-2`}
               >
                 Source: {record.sourceLabel}
               </a>
             ) : (
-              <div className={compact ? "text-[9px] text-[#4F5B70]" : "text-[9px] text-[#4F5B70]"}>
+              <div className={compact ? "text-[12px] text-[#4F5B70]" : "text-[12px] text-[#4F5B70]"}>
                 Source: {record.sourceLabel}
               </div>
             )}
@@ -139,7 +139,7 @@ export default function NearbyRecordDisclosure({
         {group.truncated > 0 ? (
           <li
             className={
-              compact ? "text-[9px] italic text-[#4F5B70]" : "text-[9px] italic text-[#4F5B70]"
+              compact ? "text-[12px] italic text-[#4F5B70]" : "text-[12px] italic text-[#4F5B70]"
             }
           >
             and {group.truncated} more

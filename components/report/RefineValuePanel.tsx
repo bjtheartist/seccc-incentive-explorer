@@ -107,7 +107,7 @@ export function RefineValuePanel({
   if (compact) {
     return (
       <div className="refine-value-panel px-4 py-3 border-b border-[#2563EB]/15 bg-[#2563EB]/[0.035] print:hidden flex items-center justify-between gap-3">
-        <p className="text-[11px] leading-snug text-[#4F5B70]">
+        <p className="text-[14px] leading-snug text-[#4F5B70]">
           Location-only snapshot. Refining adds goal-based organization and next
           steps.
         </p>
@@ -130,7 +130,7 @@ export function RefineValuePanel({
       <div className="font-mono-bureau text-[12px] tracking-[0.28em] uppercase text-[#2563EB] mb-1.5">
         Location-Only Snapshot
       </div>
-      <p className="text-[13px] leading-relaxed text-[#4F5B70] max-w-2xl">
+      <p className="text-[15px] leading-relaxed text-[#4F5B70] max-w-2xl">
         This shows the zones, parcel context, and programs that may touch this
         address — before your project is factored in. Refining first uses your
         selected goals, then adds budget and timeline context when available.
@@ -142,7 +142,7 @@ export function RefineValuePanel({
           <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1">
             Goal-Based Organization
           </div>
-          <p className="text-[12px] leading-relaxed text-[#4F5B70]">
+          <p className="text-[14px] leading-relaxed text-[#4F5B70]">
             Programs tied to the address are reorganized around the outcome
             you want to pursue, across as many as three goals.
           </p>
@@ -151,7 +151,7 @@ export function RefineValuePanel({
           <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1">
             Week-One Action Plan
           </div>
-          <p className="text-[12px] leading-relaxed text-[#4F5B70]">
+          <p className="text-[14px] leading-relaxed text-[#4F5B70]">
             Phase-by-phase next steps with named contacts and call scripts.
           </p>
         </div>
@@ -159,7 +159,7 @@ export function RefineValuePanel({
           <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1">
             Document Gap Checklist
           </div>
-          <p className="text-[12px] leading-relaxed text-[#4F5B70]">
+          <p className="text-[14px] leading-relaxed text-[#4F5B70]">
             What each program typically requests, next to what you already
             have.
           </p>

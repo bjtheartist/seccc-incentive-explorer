@@ -609,7 +609,7 @@ export default function MapDossierCard({
                   ) : null}
                 </div>
               ))}
-              <p className="text-[9px] text-[#4F5B70]">
+              <p className="text-[12px] text-[#4F5B70]">
                 Boundary intersection does not confirm applicant or project eligibility, funding availability, or approval.
               </p>
             </div>
@@ -640,7 +640,7 @@ export default function MapDossierCard({
               {contextTifFinance.expirationYear ? (
                 <FactRow label="District expiration" value={contextTifFinance.expirationYear} />
               ) : null}
-              <p className="text-[9px] text-[#4F5B70]">
+              <p className="text-[12px] text-[#4F5B70]">
                 District-level City annual-report context. These figures do not indicate available project funds or approval.
               </p>
             </div>
@@ -696,7 +696,7 @@ export default function MapDossierCard({
             ) : null}
             <FactRow label="Midway Airport" value={formatMiles(contextTransport.midwayMiles)} />
             <FactRow label="O'Hare Airport" value={formatMiles(contextTransport.ohareMiles)} />
-            <p className="text-[9px] text-[#4F5B70]">
+            <p className="text-[12px] text-[#4F5B70]">
               Straight-line proximity signals, not routed travel times.
             </p>
           </div>
@@ -739,7 +739,7 @@ export default function MapDossierCard({
                 group={siteSignalRecordGroup(contextSiteSignals, "openLust")}
               />
             ) : null}
-            <p className="text-[9px] text-[#4F5B70]">
+            <p className="text-[12px] text-[#4F5B70]">
               Nearby public records provide context only. Verify current conditions with the source agencies.
             </p>
           </div>
@@ -836,7 +836,7 @@ export default function MapDossierCard({
                   </span>
                 </div>
               ) : null}
-              <p className="text-[9px] text-[#4F5B70]">
+              <p className="text-[12px] text-[#4F5B70]">
                 Public taxpayer records do not replace a title search. Verify current ownership and decision-makers independently.
               </p>
             </div>
@@ -878,7 +878,7 @@ export default function MapDossierCard({
               {areaStats.districts.stateSenateDistrict ? (
                 <FactRow label="State Senate" value={`Dist. ${areaStats.districts.stateSenateDistrict}`} />
               ) : null}
-              <p className="text-[9px] text-[#4F5B70]">Verify the current public roster before reaching out.</p>
+              <p className="text-[12px] text-[#4F5B70]">Verify the current public roster before reaching out.</p>
             </div>
           ) : null}
 

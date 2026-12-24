@@ -405,7 +405,7 @@ export function VacancySpreadsheetSection({
                 <span className="mb-0.5 block font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                   Saved
                 </span>
-                <span className="text-[13px] text-[#0C1B33]">
+                <span className="text-[15px] text-[#0C1B33]">
                   {formattedDate}
                 </span>
               </div>
@@ -413,7 +413,7 @@ export function VacancySpreadsheetSection({
                 <span className="mb-0.5 block font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                   Scope
                 </span>
-                <span className="text-[13px] text-[#0C1B33]">
+                <span className="text-[15px] text-[#0C1B33]">
                   Exact saved polygon
                 </span>
               </div>
@@ -475,7 +475,7 @@ export function VacancySpreadsheetSection({
                   <p className="mb-2 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#2563EB]">
                     Saved boundary and current refresh
                   </p>
-                  <p className="text-[12px] leading-relaxed text-[#4F5B70]">
+                  <p className="text-[14px] leading-relaxed text-[#4F5B70]">
                     Vacancy records are re-queried inside the exact polygon
                     saved with this report, then filtered under the saved
                     evidence policy. The saved record manifest is retained so
@@ -1119,7 +1119,7 @@ export function VacancySpreadsheetSection({
                 <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-2">
                   Provenance chain
                 </p>
-                <p className="text-[12px] leading-relaxed text-[#4F5B70]">
+                <p className="text-[14px] leading-relaxed text-[#4F5B70]">
                   Exact saved polygon · fingerprint {vacancySpreadsheetScope.drawnArea.scope.fingerprint} · saved {vacancySpreadsheetScope.drawnArea.generatedAt} · current results filtered under the saved evidence policy.
                 </p>
                 {drawnAreaRecordDrift && (

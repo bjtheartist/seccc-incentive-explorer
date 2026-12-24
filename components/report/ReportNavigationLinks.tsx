@@ -110,7 +110,7 @@ export function ReportNavigationLinks({
           </span>
           <ul className="space-y-1.5">
             {verificationSteps.map((step) => (
-              <li key={`${step.label}-${step.url}`} className="text-[11px] text-[#4F5B70] leading-relaxed">
+              <li key={`${step.label}-${step.url}`} className="text-[14px] text-[#4F5B70] leading-relaxed">
                 <a
                   href={step.url}
                   target="_blank"

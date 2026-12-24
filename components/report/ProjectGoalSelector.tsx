@@ -105,7 +105,7 @@ export function ProjectGoalSelector({
               >
                 {selected && <Check className="h-3 w-3" />}
               </span>
-              <span className="text-[12px] font-medium leading-snug">{option.label}</span>
+              <span className="text-[14px] font-medium leading-snug">{option.label}</span>
             </label>
           );
         })}

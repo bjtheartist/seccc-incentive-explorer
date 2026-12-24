@@ -65,10 +65,10 @@ export default function MapSnapshotPanel({
             TIF Funding Overview
           </div>
           {tifFinanceLoading && !contextTifFinance ? (
-            <div className="text-[10px] text-[#4F5B70] italic">Loading TIF finance context...</div>
+            <div className="text-[13px] text-[#4F5B70] italic">Loading TIF finance context...</div>
           ) : contextTifFinance ? (
             <div className="space-y-1.5">
-              <div className="text-[11px] font-medium text-[#0C1B33]/85 leading-snug">
+              <div className="text-[14px] font-medium text-[#0C1B33]/85 leading-snug">
                 {contextTifFinance.districtName}
                 {contextTifFinance.reportYear && (
                   <span className="text-[#4F5B70]"> · {contextTifFinance.reportYear}</span>
@@ -92,7 +92,7 @@ export default function MapSnapshotPanel({
                   <span className="font-mono-bureau text-[#0C1B33]/85">{contextTifFinance.expirationYear}</span>
                 </div>
               )}
-              <p className="text-[9px] text-[#4F5B70] leading-relaxed pt-1">
+              <p className="text-[12px] text-[#4F5B70] leading-relaxed pt-1">
                 District-level City annual report context. This does not show available funds or project approval.
               </p>
             </div>
@@ -150,7 +150,7 @@ export default function MapSnapshotPanel({
           <span className={`inline-flex items-center justify-center w-5 h-5 rounded-full text-[14px] font-semibold ${contextPrograms.length > 0 ? "bg-[#2563EB]/10 text-[#2563EB]" : "bg-[#0C1B33]/5 text-[#4F5B70]"}`}>
             {contextPrograms.length > 0 ? "✓" : "—"}
           </span>
-          <span className="text-[13px] text-[#0C1B33] leading-tight">
+          <span className="text-[15px] text-[#0C1B33] leading-tight">
             {contextPrograms.length > 0
               ? `${contextPrograms.length} mapped program${contextPrograms.length !== 1 ? "s" : ""} to review here`
               : "Reviewing mapped programs…"}
@@ -174,31 +174,31 @@ export default function MapSnapshotPanel({
       <div className="px-[22px] pt-3 pb-3 space-y-3">
         <div>
           <div className="flex justify-between items-baseline">
-            <span className="text-[11px] text-[#4F5B70]">Median Home Price</span>
+            <span className="text-[14px] text-[#4F5B70]">Median Home Price</span>
             <span className="font-mono-bureau text-[13px] text-[#0C1B33] font-medium">
               {areaStats.medianHomePrice}
             </span>
           </div>
-          <p className="text-[9px] text-[#4F5B70] mt-0.5 leading-relaxed">
+          <p className="text-[12px] text-[#4F5B70] mt-0.5 leading-relaxed">
             Median sale price of homes in this census tract (ACS 5-Year Estimate).
           </p>
         </div>
 
         <div>
           <div className="flex justify-between items-baseline">
-            <span className="text-[11px] text-[#4F5B70]">Median Income</span>
+            <span className="text-[14px] text-[#4F5B70]">Median Income</span>
             <span className="font-mono-bureau text-[13px] text-[#0C1B33] font-medium">
               {areaStats.medianIncome}
             </span>
           </div>
-          <p className="text-[9px] text-[#4F5B70] mt-0.5 leading-relaxed">
+          <p className="text-[12px] text-[#4F5B70] mt-0.5 leading-relaxed">
             Median household income for the tract, used to determine HUD low-income eligibility.
           </p>
         </div>
 
         <div>
           <div className="flex justify-between items-baseline">
-            <span className="text-[11px] text-[#4F5B70]">EPA Walkability Index</span>
+            <span className="text-[14px] text-[#4F5B70]">EPA Walkability Index</span>
             <div className="flex items-center gap-2">
               <div className="w-14 h-1.5 bg-[#0C1B33]/10 overflow-hidden">
                 <div
@@ -211,7 +211,7 @@ export default function MapSnapshotPanel({
               </span>
             </div>
           </div>
-          <p className="text-[9px] text-[#4F5B70] mt-0.5 leading-relaxed">
+          <p className="text-[12px] text-[#4F5B70] mt-0.5 leading-relaxed">
             Scores land use diversity, intersection density, and transit proximity.{" "}
             <a href="https://www.epa.gov/smartgrowth/smart-location-mapping#702702702702702702702702" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#2563EB]/60">EPA Smart Location Database</a>
           </p>
@@ -256,7 +256,7 @@ export default function MapSnapshotPanel({
                 </span>
               </div>
             </div>
-            <p className="text-[9px] text-[#4F5B70] mt-1.5 leading-relaxed">
+            <p className="text-[12px] text-[#4F5B70] mt-1.5 leading-relaxed">
               Straight-line distances to the nearest expressway, freight rail main line, and airports.
             </p>
           </div>
@@ -311,10 +311,10 @@ export default function MapSnapshotPanel({
                 contextSiteSignals.incentiveParcelsNearby === 0 &&
                 contextSiteSignals.openLustNearby === 0 &&
                 (!contextSiteSignals.brownfield || contextSiteSignals.brownfield.miles >= 0.5) && (
-                  <div className="text-[10px] text-[#4F5B70] italic">No nearby signals</div>
+                  <div className="text-[13px] text-[#4F5B70] italic">No nearby signals</div>
                 )}
             </div>
-            <p className="text-[9px] text-[#4F5B70] mt-1.5 leading-relaxed">
+            <p className="text-[12px] text-[#4F5B70] mt-1.5 leading-relaxed">
               Nearby funding precedents and environmental flags from public data. Verify with the administering agencies before relying on them.
             </p>
           </div>
@@ -340,7 +340,7 @@ export default function MapSnapshotPanel({
                   : " — the parcel at this location, not the searched address."}
               </div>
             )}
-            <div className="text-[12px] text-[#0C1B33]">
+            <div className="text-[14px] text-[#0C1B33]">
               <a
                 href={`https://www.cookcountyassessoril.gov/pin/${areaStats.parcelPin}`}
                 target="_blank"
@@ -356,7 +356,7 @@ export default function MapSnapshotPanel({
               {areaStats.parcelValue && <span className="text-[#4F5B70]"> · {areaStats.parcelValue}</span>}
             </div>
             {areaStats.parcelClassDescription && (
-              <div className="text-[10px] text-[#4F5B70] mt-0.5 italic">
+              <div className="text-[13px] text-[#4F5B70] mt-0.5 italic">
                 {areaStats.parcelClassDescription}
               </div>
             )}
@@ -380,11 +380,11 @@ export default function MapSnapshotPanel({
                     href={cookViewerUrl(areaStats.parcelPin)!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] text-[#2563EB] hover:underline"
+                    className="text-[14px] text-[#2563EB] hover:underline"
                   >
                     View parcel &amp; ownership details in CookViewer ↗
                   </a>
-                  <div className="text-[9px] text-[#4F5B70] mt-0.5">
+                  <div className="text-[12px] text-[#4F5B70] mt-0.5">
                     Opens Cook County&rsquo;s official parcel record in a new tab.
                   </div>
                 </div>
@@ -393,11 +393,11 @@ export default function MapSnapshotPanel({
                     href={clerkRecordsUrl(areaStats.parcelPin)!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] text-[#2563EB] hover:underline"
+                    className="text-[14px] text-[#2563EB] hover:underline"
                   >
                     View deeds and ownership history at the Cook County Clerk ↗
                   </a>
-                  <div className="text-[9px] text-[#4F5B70] mt-0.5">
+                  <div className="text-[12px] text-[#4F5B70] mt-0.5">
                     Review recorded deeds, grantors, grantees, liens, releases, and other documents
                     associated with this parcel.
                   </div>
@@ -452,7 +452,7 @@ export default function MapSnapshotPanel({
             <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#7C3AED] mb-1.5">
               Taxpayer of Record
             </div>
-            <div className="text-[11px] font-medium text-[#0C1B33] mb-1">
+            <div className="text-[14px] font-medium text-[#0C1B33] mb-1">
               {areaStats.ownerName}
             </div>
             {areaStats.ownerType && areaStats.ownerType !== "unknown" && (
@@ -467,7 +467,7 @@ export default function MapSnapshotPanel({
                 {OWNER_TYPE_LABELS[areaStats.ownerType as OwnerType] || areaStats.ownerType}
               </span>
             )}
-            <p className="text-[9px] text-[#4F5B70] leading-relaxed pt-1">
+            <p className="text-[12px] text-[#4F5B70] leading-relaxed pt-1">
               Public taxpayer records do not replace a title search. Verify current ownership and decision-makers independently.
             </p>
           </div>
@@ -483,7 +483,7 @@ export default function MapSnapshotPanel({
               Civic Representation
             </div>
             {areaStats.districtsLoading && !areaStats.districts ? (
-              <div className="text-[10px] text-[#4F5B70] italic">Loading districts...</div>
+              <div className="text-[13px] text-[#4F5B70] italic">Loading districts...</div>
             ) : areaStats.districts ? (
               <div className="space-y-0.5">
                 {areaStats.districts.ward && (
@@ -557,7 +557,7 @@ export default function MapSnapshotPanel({
             <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#047857] mb-1">
               Zoning
             </div>
-            <div className="text-[12px] text-[#0C1B33]">{zoningInfo}</div>
+            <div className="text-[14px] text-[#0C1B33]">{zoningInfo}</div>
           </div>
         </>
       )}
@@ -573,10 +573,10 @@ export default function MapSnapshotPanel({
             <div className="space-y-1.5">
               {contextPrograms.map((r) => (
                 <div key={r.programId} className="space-y-0.5">
-                  <div className="text-[10px] text-[#0C1B33] leading-snug">
+                  <div className="text-[13px] text-[#0C1B33] leading-snug">
                     {r.program.name}
                   </div>
-                  <p className="text-[9px] leading-relaxed text-[#4F5B70]">
+                  <p className="text-[12px] leading-relaxed text-[#4F5B70]">
                     {mappedProgramReason(r)}
                   </p>
                   {(r.program.sourceUrl || r.program.url) && (
@@ -592,7 +592,7 @@ export default function MapSnapshotPanel({
                 </div>
               ))}
             </div>
-            <p className="text-[9px] text-[#4F5B70] leading-relaxed pt-2">
+            <p className="text-[12px] text-[#4F5B70] leading-relaxed pt-2">
               Boundary intersection does not confirm applicant or project eligibility, funding availability, or approval.
             </p>
           </div>

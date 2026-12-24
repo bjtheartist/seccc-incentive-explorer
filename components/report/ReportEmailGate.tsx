@@ -597,7 +597,7 @@ export function ReportEmailGate({
                   aria-pressed={selected}
                   disabled={isBusy}
                   onClick={() => toggleGoalChip(chip.id)}
-                  className={`text-[12.5px] px-3.5 py-2.5 border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 ${
+                  className={`text-[15px] px-3.5 py-2.5 border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 ${
                     isLooking ? "border-dashed" : "border-solid"
                   } ${
                     selected
@@ -694,21 +694,21 @@ export function ReportEmailGate({
               disabled={isBusy}
               className="h-3.5 w-3.5 shrink-0 accent-[#2563EB]"
             />
-            <span className="text-[12px] text-[#0C1B33]">
+            <span className="text-[14px] text-[#0C1B33]">
               I&rsquo;d like 1-on-1 support working through this report
             </span>
           </label>
-          <p className="text-[10px] text-[#4F5B70]">
+          <p className="text-[13px] text-[#4F5B70]">
             A real person from the Southeast Chicago Chamber of Commerce will follow up within 48
             hours.
           </p>
           {supportEmailError && (
-            <p role="alert" className="text-[10px] text-red-600">
+            <p role="alert" className="text-[13px] text-red-600">
               {supportEmailError}
             </p>
           )}
           {supportStatus === "error" && supportError && (
-            <p role="alert" className="text-[10px] text-red-600">
+            <p role="alert" className="text-[13px] text-red-600">
               {supportError}
             </p>
           )}
@@ -727,8 +727,8 @@ export function ReportEmailGate({
         {/* Come back anytime — spec anatomy item 6. */}
         <div className="flex items-center justify-between gap-2.5 border-t border-[#E4ECF7] pt-3">
           <div>
-            <p className="text-[11.5px] font-semibold text-[#0C1B33]">Come back anytime</p>
-            <p className="text-[10.5px] text-[#4F5B70]">
+            <p className="text-[14px] font-semibold text-[#0C1B33]">Come back anytime</p>
+            <p className="text-[13px] text-[#4F5B70]">
               Save this report and pick up right where you left off.
             </p>
           </div>

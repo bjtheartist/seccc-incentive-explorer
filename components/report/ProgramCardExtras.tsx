@@ -68,7 +68,7 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
       {hasNextStep && (
         <div className="flex flex-col gap-1 border-t border-[#0C1B33]/8 pt-2.5">
           {item.nextStep && (
-            <span className="text-[11.5px] leading-relaxed text-[#4F5B70]">
+            <span className="text-[14px] leading-relaxed text-[#4F5B70]">
               <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mr-1.5">
                 Next step
               </span>
@@ -76,7 +76,7 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
             </span>
           )}
           {item.primaryContact && (
-            <span className="text-[11px] text-[#4F5B70]">
+            <span className="text-[14px] text-[#4F5B70]">
               {item.primaryContact.agency}
               {item.primaryContact.phone ? ` · ${item.primaryContact.phone}` : ""}
               {item.primaryContact.email ? ` · ${item.primaryContact.email}` : ""}
@@ -90,7 +90,7 @@ export function ProgramCardExtras({ item }: { item: ReportItem }) {
           <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
             What to expect
           </span>
-          <p className="text-[11px] text-[#4F5B70] leading-relaxed">{item.expectations}</p>
+          <p className="text-[14px] text-[#4F5B70] leading-relaxed">{item.expectations}</p>
         </div>
       )}
 

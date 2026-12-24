@@ -101,7 +101,7 @@ export function DocumentsToGather({ report, sectionNumber = "" }: { report: Gene
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#D8DDE6] pt-3">
-        <div className="min-w-0 flex-1"><p className="text-[11px] leading-relaxed text-[#4F5B70]">Confirm the current checklist with each program administrator before applying.</p><p className="mt-1 text-[13px] leading-relaxed text-[#4F5B70]">{DOCUMENT_PREPARATION_COST_CAVEAT}</p></div>
+        <div className="min-w-0 flex-1"><p className="text-[14px] leading-relaxed text-[#4F5B70]">Confirm the current checklist with each program administrator before applying.</p><p className="mt-1 text-[13px] leading-relaxed text-[#4F5B70]">{DOCUMENT_PREPARATION_COST_CAVEAT}</p></div>
         <a href="/workspace/business-file" onClick={() => trackEvent("documents_to_gather_tracked", { reportType: report.reportType, source: "documents_to_gather", address: report.metadata?.address || null })} className="inline-flex items-center gap-1.5 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#2563EB] hover:underline">Track in Business File<ArrowRight className="h-3 w-3" aria-hidden="true" /></a>
       </div>
     </PersonaReportSection>

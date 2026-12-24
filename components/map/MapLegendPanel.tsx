@@ -446,13 +446,13 @@ export default function MapLegendPanel({
                   />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 {label}
               </span>
             </label>
           ))}
         </div>
-        <p className="text-[9px] text-[#4F5B70] mt-1.5 ml-6">
+        <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6">
           Source-attributed public vacancy records · Coverage varies · Clusters at low zoom
         </p>
 
@@ -667,7 +667,7 @@ export default function MapLegendPanel({
                   />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 {cat.label}
               </span>
             </label>
@@ -698,15 +698,15 @@ export default function MapLegendPanel({
                 return (
                   <div key={cat.key}>
                     <div
-                      className="text-[9px] font-semibold mb-0.5"
+                      className="text-[12px] font-semibold mb-0.5"
                       style={{ color: cat.color }}
                     >
                       {cat.label}
                     </div>
-                    <div className="text-[9px] text-[#4F5B70] leading-relaxed">
+                    <div className="text-[12px] text-[#4F5B70] leading-relaxed">
                       <span className="font-mono-bureau text-[12px] text-[#0C1B33]">PD #</span> — Planned Development (site-specific zoning for large projects)
                     </div>
-                    <div className="text-[9px] text-[#4F5B70] leading-relaxed">
+                    <div className="text-[12px] text-[#4F5B70] leading-relaxed">
                       <span className="font-mono-bureau text-[12px] text-[#0C1B33]">PMD #</span> — Planned Manufacturing District (protected industrial areas)
                     </div>
                   </div>
@@ -716,7 +716,7 @@ export default function MapLegendPanel({
               return (
                 <div key={cat.key}>
                   <div
-                    className="text-[9px] font-semibold mb-0.5"
+                    className="text-[12px] font-semibold mb-0.5"
                     style={{ color: cat.color }}
                   >
                     {cat.label}
@@ -724,7 +724,7 @@ export default function MapLegendPanel({
                   {codes.map(([code, desc]) => (
                     <div
                       key={code}
-                      className="text-[9px] text-[#4F5B70] leading-relaxed"
+                      className="text-[12px] text-[#4F5B70] leading-relaxed"
                     >
                       <span className="font-mono-bureau text-[12px] text-[#0C1B33]">
                         {code}
@@ -777,7 +777,7 @@ export default function MapLegendPanel({
                   />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 {cfg.label}
               </span>
             </label>
@@ -811,11 +811,11 @@ export default function MapLegendPanel({
               <span className="w-2 h-2 block" style={{ backgroundColor: "#7C3AED" }} />
             )}
           </span>
-          <span className="text-[11px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
+          <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
             Parcels
           </span>
         </label>
-        <p className="text-[9px] text-[#4F5B70] mt-1 ml-6">
+        <p className="text-[12px] text-[#4F5B70] mt-1 ml-6">
           Lot boundaries visible at zoom 15+
         </p>
 
@@ -839,7 +839,7 @@ export default function MapLegendPanel({
               <span className="block h-2 w-2 rounded-full bg-[#0F766E]" />
             )}
           </span>
-          <span className="text-[11px] leading-tight text-[#0C1B33] transition-colors group-hover:text-[#0C1B33]">
+          <span className="text-[14px] leading-tight text-[#0C1B33] transition-colors group-hover:text-[#0C1B33]">
             Building permits
           </span>
         </label>
@@ -869,7 +869,7 @@ export default function MapLegendPanel({
                     }
                     className="mt-0.5 h-3 w-3 flex-shrink-0 accent-[#0F766E]"
                   />
-                  <span className="text-[10px] leading-snug text-[#4F5B70] transition-colors group-hover:text-[#0C1B33]/80">
+                  <span className="text-[13px] leading-snug text-[#4F5B70] transition-colors group-hover:text-[#0C1B33]/80">
                     {permitType.label}
                   </span>
                 </label>
@@ -910,7 +910,7 @@ export default function MapLegendPanel({
               return (
                 <div key={group.prefix}>
                   <div
-                    className="text-[9px] font-semibold mb-0.5"
+                    className="text-[12px] font-semibold mb-0.5"
                     style={{ color: group.color }}
                   >
                     {group.label}
@@ -918,7 +918,7 @@ export default function MapLegendPanel({
                   {codes.map(([code, desc]) => (
                     <div
                       key={code}
-                      className="text-[9px] text-[#4F5B70] leading-relaxed"
+                      className="text-[12px] text-[#4F5B70] leading-relaxed"
                     >
                       <span className="font-mono-bureau text-[12px] text-[#0C1B33]">
                         {code}
@@ -962,11 +962,11 @@ export default function MapLegendPanel({
                   <span className="w-2 h-2 rounded-full block" style={{ backgroundColor: "#7C3AED" }} />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 Ownership clusters
               </span>
             </label>
-            <p className="text-[9px] text-[#4F5B70] mt-1.5 ml-6">
+            <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6">
               Owner Files pilot ZIPs · admin-only, never shown to public visitors
             </p>
             {ownerClustersVisible && ownerClustersPresentTypes.length > 0 && (
@@ -977,7 +977,7 @@ export default function MapLegendPanel({
                       className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
                       style={{ backgroundColor: OWNER_TYPE_COLORS[type] }}
                     />
-                    <span className="text-[10px] text-[#4F5B70] leading-tight">
+                    <span className="text-[13px] text-[#4F5B70] leading-tight">
                       {OWNER_TYPE_LABELS[type]}
                     </span>
                   </div>
@@ -985,15 +985,15 @@ export default function MapLegendPanel({
               </div>
             )}
             {ownerClustersVisible && (
-              <p className="text-[9px] text-[#4F5B70] mt-1.5 ml-6">
+              <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6">
                 Dot size = vacant parcels in cluster
               </p>
             )}
             {ownerClustersLoading && (
-              <p className="text-[9px] text-[#4F5B70] mt-1.5 ml-6">Loading ownership clusters…</p>
+              <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6">Loading ownership clusters…</p>
             )}
             {ownerClustersError && (
-              <p className="text-[9px] text-red-600 mt-1.5 ml-6">{ownerClustersError}</p>
+              <p className="text-[12px] text-red-600 mt-1.5 ml-6">{ownerClustersError}</p>
             )}
           </div>
 
@@ -1018,11 +1018,11 @@ export default function MapLegendPanel({
                   <span className="w-2 h-2 rounded-full block" style={{ backgroundColor: "#2563EB" }} />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 Community investment
               </span>
             </label>
-            <p className="text-[9px] text-[#4F5B70] mt-1.5 ml-6 leading-relaxed">
+            <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6 leading-relaxed">
               <span className="block">Public + philanthropic capital · optional major-development layer</span>
               <span className="block">Admin-only · never shown to public visitors</span>
             </p>
@@ -1211,7 +1211,7 @@ export default function MapLegendPanel({
                               className="w-3 h-3 rounded-full flex-shrink-0"
                               style={{ backgroundColor: MEGAPROJECT_STATUS_GROUP_COLORS[group] }}
                             />
-                            <span className="text-[11px] text-[#0C1B33] leading-tight flex-1">
+                            <span className="text-[14px] text-[#0C1B33] leading-tight flex-1">
                               {MEGAPROJECT_STATUS_GROUP_LABELS[group]}
                             </span>
                             <span className="font-mono-bureau text-[12px] text-[#4F5B70] tabular-nums">
@@ -1222,20 +1222,20 @@ export default function MapLegendPanel({
                       </div>
                       {investmentMegaprojectSummary && (
                         <div className="pt-0.5">
-                          <div className="text-[13px] font-semibold text-[#0C1B33] tabular-nums">
+                          <div className="text-[15px] font-semibold text-[#0C1B33] tabular-nums">
                             {formatAwardedAmount(investmentMegaprojectSummary.totalAnnounced)}
                           </div>
-                          <div className="text-[9px] text-[#4F5B70] leading-snug">
+                          <div className="text-[12px] text-[#4F5B70] leading-snug">
                             {MEGAPROJECT_ANNOUNCED_CAPITAL_LABEL}
                           </div>
                         </div>
                       )}
-                      <p className="text-[9px] text-[#4F5B70] leading-snug">
+                      <p className="text-[12px] text-[#4F5B70] leading-snug">
                         Dot size = announced capital · color = status · year and funder filters do not apply
                       </p>
                       {investmentMegaprojectCitywideNames.length > 0 && (
                         <p
-                          className="text-[9px] text-[#4F5B70] leading-snug cursor-help"
+                          className="text-[12px] text-[#4F5B70] leading-snug cursor-help"
                           title={investmentMegaprojectCitywideNames.join("\n")}
                         >
                           {investmentMegaprojectCitywideNames.length} citywide/multi-site
@@ -1304,7 +1304,7 @@ export default function MapLegendPanel({
                                 />
                               )}
                             </span>
-                            <span className="text-[11px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
+                            <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                               {FUNDER_TYPE_LABELS[type]}
                             </span>
                           </label>
@@ -1343,7 +1343,7 @@ export default function MapLegendPanel({
                                 <span className="block h-2 w-2 bg-[#2563EB]" />
                               ) : null}
                             </span>
-                            <span className="text-[11px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
+                            <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                               {GOVERNMENT_FUNDING_PURPOSE_LABELS[purpose]}
                             </span>
                           </label>
@@ -1372,7 +1372,7 @@ export default function MapLegendPanel({
                               boxShadow: "0 0 0 1px rgba(12,27,51,0.12)",
                             }}
                           />
-                          <span className="text-[10px] text-[#4F5B70] leading-tight">
+                          <span className="text-[13px] text-[#4F5B70] leading-tight">
                             {CAPITAL_CLASS_LABELS[cls]}
                             <span className="text-[#4F5B70]"> · {CAPITAL_CLASS_MONEY_NOUN[cls]}</span>
                           </span>
@@ -1384,7 +1384,7 @@ export default function MapLegendPanel({
 
                 {/* Mode-specific caption / mini legend. */}
                 {investmentViewMode === "dots" && (
-                  <p className="text-[9px] text-[#4F5B70]">Dot size = each record&rsquo;s own capital amount</p>
+                  <p className="text-[12px] text-[#4F5B70]">Dot size = each record&rsquo;s own capital amount</p>
                 )}
 
                 {investmentViewMode === "arcs" && (
@@ -1399,15 +1399,15 @@ export default function MapLegendPanel({
                         className="inline-block h-[2px] w-6 flex-shrink-0 rounded-full"
                         style={{ backgroundColor: FUNDER_TYPE_COLORS.philanthropic }}
                       />
-                      <span className="text-[9px] text-[#4F5B70]">
+                      <span className="text-[12px] text-[#4F5B70]">
                         Arc: funder HQ &rarr; grant recipient
                       </span>
                     </div>
-                    <p className="text-[9px] text-[#4F5B70]">
+                    <p className="text-[12px] text-[#4F5B70]">
                       Only philanthropic grants from a tracked foundation HQ draw an arc — most capital has no HQ arc.
                     </p>
                     {investmentArcMissingHqCount > 0 && (
-                      <p className="text-[9px] text-[#4F5B70]">
+                      <p className="text-[12px] text-[#4F5B70]">
                         {investmentArcMissingHqCount} grant{investmentArcMissingHqCount === 1 ? "" : "s"} without a
                         mapped funder HQ shown as dots
                       </p>
@@ -1444,7 +1444,7 @@ export default function MapLegendPanel({
                         <span key={hex} className="flex-1" style={{ backgroundColor: hex }} />
                       ))}
                     </div>
-                    <p className="text-[9px] text-[#4F5B70]">
+                    <p className="text-[12px] text-[#4F5B70]">
                       {investmentDensityMetric === "records"
                         ? `record count (hex bins, ${HEXAGON_RADIUS_M}m)`
                         : `$ awarded (hex bins, ${HEXAGON_RADIUS_M}m)`}
@@ -1453,10 +1453,10 @@ export default function MapLegendPanel({
                 )}
 
                 {communityInvestmentLoading && (
-                  <p className="text-[9px] text-[#4F5B70]">Loading community investment…</p>
+                  <p className="text-[12px] text-[#4F5B70]">Loading community investment…</p>
                 )}
                 {communityInvestmentError && (
-                  <p className="text-[9px] text-red-600">{communityInvestmentError}</p>
+                  <p className="text-[12px] text-red-600">{communityInvestmentError}</p>
                 )}
 
                 {/* Citywide commitments — records that NEVER plot as dots (intermediary /
@@ -1477,7 +1477,7 @@ export default function MapLegendPanel({
                       Citywide commitments ({investmentCitywide.count})
                     </button>
                     {citywideOpen && (
-                      <p className="text-[9px] text-[#4F5B70] mt-1 leading-relaxed">
+                      <p className="text-[12px] text-[#4F5B70] mt-1 leading-relaxed">
                         {investmentCitywide.count} commitment{investmentCitywide.count === 1 ? "" : "s"} held
                         citywide rather than plotted — intermediary or unmappable grants
                         {investmentCitywide.totalDollars > 0
@@ -1659,7 +1659,7 @@ function ZoneLayerSection({
                         )}
                       </span>
                       <span
-                        className="text-[13px] md:text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight flex-1"
+                        className="text-[15px] md:text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight flex-1"
                         onClick={(e) => {
                           e.preventDefault();
                           onSetExpandedZone(expandedZone === key ? null : key);
@@ -1672,7 +1672,7 @@ function ZoneLayerSection({
                           e.preventDefault();
                           onSetExpandedZone(expandedZone === key ? null : key);
                         }}
-                        className="text-[9px] text-[#2563EB] hover:text-[#2563EB] transition-colors flex-shrink-0"
+                        className="text-[12px] text-[#2563EB] hover:text-[#2563EB] transition-colors flex-shrink-0"
                         title="More info"
                       >
                         {expandedZone === key ? "−" : "?"}
@@ -1681,11 +1681,11 @@ function ZoneLayerSection({
                     {/* Expanded description */}
                     {expandedZone === key && ZONE_DESCRIPTIONS[key] && (
                       <div className="ml-6 pl-0.5 pb-2 border-l-2 border-[#0C1B33]/5">
-                        <p className="text-[10px] text-[#4F5B70] leading-relaxed mt-1 mb-1.5">
+                        <p className="text-[13px] text-[#4F5B70] leading-relaxed mt-1 mb-1.5">
                           {ZONE_DESCRIPTIONS[key]}
                         </p>
                         {meta?.boundaryDisclaimer && (
-                          <p className="text-[10px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1 leading-relaxed mb-1.5">
+                          <p className="text-[13px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1 leading-relaxed mb-1.5">
                             {meta.boundaryDisclaimer}
                           </p>
                         )}
@@ -1727,7 +1727,7 @@ function ZoneLayerSection({
                             )}
                           </span>
                           <span
-                            className="text-[12px] md:text-[13px] text-[#4F5B70] group-hover:text-[#0C1B33]/75 transition-colors leading-tight flex-1"
+                            className="text-[14px] md:text-[13px] text-[#4F5B70] group-hover:text-[#0C1B33]/75 transition-colors leading-tight flex-1"
                             onClick={(e) => {
                               e.preventDefault();
                               onSetExpandedZone(
@@ -1744,7 +1744,7 @@ function ZoneLayerSection({
                                 expandedZone === "nofFundedProjects" ? null : "nofFundedProjects"
                               );
                             }}
-                            className="text-[9px] text-[#2563EB] hover:text-[#2563EB] transition-colors flex-shrink-0"
+                            className="text-[12px] text-[#2563EB] hover:text-[#2563EB] transition-colors flex-shrink-0"
                             title="More info"
                           >
                             {expandedZone === "nofFundedProjects" ? "−" : "?"}
@@ -1752,7 +1752,7 @@ function ZoneLayerSection({
                         </label>
                         {expandedZone === "nofFundedProjects" && ZONE_DESCRIPTIONS.nofFundedProjects && (
                           <div className="ml-5 pl-0.5 pb-2 border-l-2 border-[#0C1B33]/5">
-                            <p className="text-[10px] text-[#4F5B70] leading-relaxed mt-1 mb-1.5">
+                            <p className="text-[13px] text-[#4F5B70] leading-relaxed mt-1 mb-1.5">
                               {ZONE_DESCRIPTIONS.nofFundedProjects}
                             </p>
                             {ZONE_LEARN_MORE.nofFundedProjects && (

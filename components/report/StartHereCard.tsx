@@ -171,10 +171,10 @@ export function StartHereCard({
               return (
                 <li key={i} className="py-2.5 first:pt-0 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="text-[12.5px] text-[#4F5B70] font-medium block">
+                    <span className="text-[15px] text-[#4F5B70] font-medium block">
                       {action.label}
                     </span>
-                    <span className="text-[11px] text-[#4F5B70] block mt-0.5">
+                    <span className="text-[14px] text-[#4F5B70] block mt-0.5">
                       {action.description}
                     </span>
                   </div>
@@ -218,7 +218,7 @@ export function StartHereCard({
             </span>
             <ul className="space-y-2">
               {startHere.evidence.map((item, i) => (
-                <li key={i} className="text-[12px] leading-relaxed text-[#4F5B70]">
+                <li key={i} className="text-[14px] leading-relaxed text-[#4F5B70]">
                   <span>{item.fact}</span>
                   <span className="block text-[13px] text-[#4F5B70] mt-0.5">{item.sourceLabel}</span>
                 </li>

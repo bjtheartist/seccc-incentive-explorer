@@ -287,7 +287,7 @@ export default function ReportZoningMap({
           <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-2">
             Zoning map unavailable
           </span>
-          <p className="text-[12px] text-[#4F5B70] max-w-sm leading-relaxed">
+          <p className="text-[14px] text-[#4F5B70] max-w-sm leading-relaxed">
             The report data still loaded. This browser could not initialize the interactive zoning map.
           </p>
         </div>

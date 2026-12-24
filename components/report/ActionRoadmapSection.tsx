@@ -62,7 +62,7 @@ export function ActionRoadmapSection({
                       </span>
                       {item.preparationCost && <PreparationCostBadge signal={item.preparationCost} />}
                     </div>
-                    <span className="text-[12px] text-[#4F5B70] block mt-0.5">
+                    <span className="text-[14px] text-[#4F5B70] block mt-0.5">
                       {item.description}
                     </span>
                   </div>
@@ -74,7 +74,7 @@ export function ActionRoadmapSection({
                     <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block">
                       {item.contact.role || "Contact"}
                     </span>
-                    <span className="text-[13px] text-[#4F5B70] font-medium block">
+                    <span className="text-[15px] text-[#4F5B70] font-medium block">
                       {item.contact.agency}
                     </span>
                     <div className="flex flex-wrap gap-3">
@@ -108,7 +108,7 @@ export function ActionRoadmapSection({
                     <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-1">
                       What to say
                     </span>
-                    <p className="text-[12px] text-[#4F5B70] italic leading-relaxed">
+                    <p className="text-[14px] text-[#4F5B70] italic leading-relaxed">
                       {item.callScript}
                     </p>
                   </div>
@@ -133,12 +133,12 @@ export function ActionRoadmapSection({
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[13px] text-[#4F5B70] font-medium">
+                    <span className="text-[15px] text-[#4F5B70] font-medium">
                       {item.programName || item.label}
                     </span>
                     {item.preparationCost && <PreparationCostBadge signal={item.preparationCost} />}
                   </div>
-                  <span className="text-[11px] text-[#4F5B70] block mt-0.5">
+                  <span className="text-[14px] text-[#4F5B70] block mt-0.5">
                     {item.description}
                   </span>
                 </div>
