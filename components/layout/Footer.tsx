@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/brand/BrandMark";
-import { DomeDrawing } from "@/components/brand/DomeDrawing";
 import { SiteTourButton } from "@/components/onboarding/SiteTourButton";
 import { AnalyticsChoicesButton } from "@/components/privacy/AnalyticsChoicesBanner";
 
@@ -16,25 +15,16 @@ const QUICK_LINKS = [
   { href: "/faq", label: "FAQ" },
 ];
 
-/** The homepage closes on the 1909 dome over navy; every other page gets a light lakefront strip. */
+const linkClass = "transition-colors text-[#4F5B70] hover:text-[#2563EB]";
+
+/** Pages close on a light lakefront strip, except those that already end on their own drawing. */
 export function Footer() {
   const pathname = usePathname();
-  const home = pathname === "/";
-  // The start page already ends on its own drawing.
-  const strip = pathname !== "/report" && pathname !== "/start";
-  const soft = home ? "text-[#C3CFE6]" : "text-[#4F5B70]";
-  const line = home ? "border-white/20" : "border-[#0C1B33]/15";
-  const linkClass = `transition-colors ${soft} ${home ? "hover:text-white" : "hover:text-[#2563EB]"}`;
+  // The homepage and /start end on the dome; the report ends on its sheet.
+  const strip = pathname !== "/" && pathname !== "/start" && pathname !== "/report";
   return (
-    <footer className={home ? "-mt-px overflow-hidden bg-[#0C1B33] text-white" : "border-t border-[#0C1B33]/15 bg-[#FAF9F6] text-[#0C1B33]"}>
-      {home ? (
-        <>
-          <DomeDrawing tone="navy" />
-          <p className="px-6 pt-4 text-center text-[13px] text-[#93A3C1]">
-            Civic center proposed in the 1909 Plan of Chicago, never built
-          </p>
-        </>
-      ) : strip ? (
+    <footer className="border-t border-[#0C1B33]/15 bg-[#FAF9F6] text-[#0C1B33]">
+      {strip ? (
         <div className="facade-footer-pic">
           {/* Decorative strip, already compressed; next/image adds nothing here. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -53,7 +43,7 @@ export function Footer() {
               <BrandMark />
               Chicago Incentive Explorer
             </div>
-            <p className={`mt-4 max-w-[42ch] text-[15px] leading-relaxed ${soft}`}>
+            <p className="mt-4 max-w-[42ch] text-[15px] leading-relaxed text-[#4F5B70]">
               Helping Chicago businesses discover and access economic
               incentives — from TIF districts and Opportunity Zones to
               Enterprise Zones and beyond.
@@ -73,7 +63,7 @@ export function Footer() {
           </div>
           <div>
             <h3 className="mb-2 text-sm font-medium">Get in Touch</h3>
-            <ul className={`text-[15px] leading-[2] ${soft}`}>
+            <ul className="text-[15px] leading-[2] text-[#4F5B70]">
               <li>
                 <a href="tel:7737211999" className={linkClass}>
                   (773) 721-1999
@@ -83,8 +73,8 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className={`mt-7 grid gap-1.5 border-t pt-5 text-[13px] ${line} ${soft}`}>
-          <p className={`text-[15px] ${home ? "text-white" : "text-[#0C1B33]"}`}>
+        <div className="mt-7 grid gap-1.5 border-t pt-5 text-[13px] border-[#0C1B33]/15 text-[#4F5B70]">
+          <p className="text-[15px] text-[#0C1B33]">
             Built by Billy Ndizeye, in collaboration with the Southeast Chicago Chamber of Commerce
           </p>
           <p>

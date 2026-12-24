@@ -36,7 +36,7 @@ test.describe("Mobile Safari / WebKit smoke", () => {
     await dismissGuides(page);
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Chicago");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("What could your address unlock?");
     await expect(page.locator('[data-tour="address-search"] input')).toBeVisible();
     const horizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,

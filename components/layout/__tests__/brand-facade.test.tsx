@@ -35,12 +35,10 @@ describe("new facade", () => {
     }
   });
 
-  it("closes the homepage on the dome and other pages on the lakefront", () => {
-    expect(footerAt("/")).toContain("/facade/dome-navy.webp");
-    expect(footerAt("/")).toContain("Civic center proposed in the 1909 Plan of Chicago, never built");
-    expect(footerAt("/")).not.toContain("lakefront");
+  it("puts the lakefront strip only on pages without their own closing drawing", () => {
     expect(footerAt("/programs")).toContain("/facade/lakefront-1909.webp");
-    expect(footerAt("/programs")).not.toContain("dome-navy");
+    expect(footerAt("/")).not.toContain("lakefront");
+    expect(footerAt("/start")).not.toContain("lakefront");
   });
 
   it("leads Start with the approved headline and a light ground", () => {

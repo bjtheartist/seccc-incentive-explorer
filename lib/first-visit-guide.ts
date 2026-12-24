@@ -97,12 +97,12 @@ export const SPOTLIGHT_HOME_STEPS: FirstVisitSpotlightStep[] = [
     selector: '[data-tour="project-paths"]',
     title: "Two ways in",
     description:
-      "Check a location or look for commercial space. Either path ends at the same place: a report you can act on.",
+      "Prefer to look around first? Explore the live map or browse every program, then come back with an address.",
     side: "top",
   },
   {
-    key: "sample-addresses",
-    selector: '[data-tour="sample-addresses"]',
+    key: "snapshot-basics",
+    selector: '[data-tour="snapshot-basics"]',
     title: "See a real snapshot first",
     description:
       "Next, the tour opens the report for a sample South Shore address so you can see what you get before entering your own. The examples are demonstrations, not eligibility determinations.",
