@@ -22,10 +22,21 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
   const [open, setOpen] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Each edit, selection or search starts a new request; an older response that
+  // arrives late is dropped, so the list always belongs to the text on screen.
+  const requestRef = useRef(0);
+
+  const cancelPending = useCallback(() => {
+    requestRef.current += 1;
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    setLoading(false);
+  }, []);
 
   // Debounced search
   const doSearch = useCallback(
     async (q: string) => {
+      cancelPending();
+      const request = requestRef.current;
       if (q.length < 3) {
         setResults([]);
         return;
@@ -74,29 +85,33 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
           }
         }
 
+        if (request !== requestRef.current) return;
         setResults(items);
         setOpen(items.length > 0);
       } catch {
-        setResults([]);
+        if (request === requestRef.current) setResults([]);
       } finally {
-        setLoading(false);
+        if (request === requestRef.current) setLoading(false);
       }
     },
-    []
+    [cancelPending]
   );
 
   const handleInput = useCallback(
     (value: string) => {
       setQuery(value);
       onQueryChange?.(value);
-      if (debounceRef.current) clearTimeout(debounceRef.current);
+      cancelPending();
+      setResults([]);
+      setOpen(false);
       debounceRef.current = setTimeout(() => doSearch(value), 400);
     },
-    [doSearch, onQueryChange]
+    [cancelPending, doSearch, onQueryChange]
   );
 
   const handleSelect = useCallback(
     (result: SearchResult) => {
+      cancelPending();
       const selectedLabel = result.label.split(" — ")[0];
       setQuery(selectedLabel);
       onQueryChange?.(selectedLabel);
@@ -104,7 +119,7 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
       setResults([]);
       onResult(result);
     },
-    [onQueryChange, onResult]
+    [cancelPending, onQueryChange, onResult]
   );
 
   const handleKeyDown = useCallback(
@@ -153,6 +168,7 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
             type="button"
             aria-label="Clear search"
             onClick={() => {
+              cancelPending();
               setQuery("");
               onQueryChange?.("");
               setResults([]);

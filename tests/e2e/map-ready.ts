@@ -73,3 +73,17 @@ export async function expectTourStep(
     timeout: 15000,
   });
 }
+
+/**
+ * On a phone the map sits below the page title and search, so the cookie notice
+ * covers its lower half until answered. Answer it, then bring the map into view,
+ * so a tap on the map reaches the map.
+ */
+export async function clearPathToMap(page: Page) {
+  const decline = page.getByRole("button", { name: "Turn off analytics" });
+  await decline.click();
+  await expect(decline).toBeHidden();
+  await page
+    .locator('[data-tour="map-canvas"]')
+    .evaluate((element) => element.scrollIntoView({ block: "end", behavior: "instant" }));
+}

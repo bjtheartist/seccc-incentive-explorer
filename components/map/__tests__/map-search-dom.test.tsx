@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import MapSearch from "../MapSearch";
 
 /**
@@ -71,6 +71,39 @@ describe("MapSearch dropdown — mounted", () => {
   it("shows nothing for a sub-3-character query", async () => {
     render(<MapSearch onResult={() => {}} />);
     await typeQuery("so");
+    expect(screen.queryByText(/South Shore Brew/)).toBeNull();
+  });
+
+  it("Search never selects a result left over from the previous text", async () => {
+    const onResult = vi.fn();
+    render(<MapSearch onResult={onResult} />);
+    await typeQuery("south shore");
+    await waitFor(() => screen.getByText(/South Shore Brew/));
+
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    fireEvent.change(input, { target: { value: "1500 E 87th St" } });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(onResult).not.toHaveBeenCalled();
+    expect(vi.mocked(fetch).mock.calls.at(-1)?.[0]).toContain(encodeURIComponent("1500 E 87th St"));
+  });
+
+  it("drops a slow response for text the visitor has since replaced", async () => {
+    let finishOld: (value: Response) => void = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) => {
+        if (String(url).includes("south")) {
+          return new Promise<Response>((resolve) => { finishOld = resolve; });
+        }
+        return Promise.resolve({ ok: false, json: async () => ({}) } as Response);
+      }),
+    );
+    render(<MapSearch onResult={() => {}} />);
+    await typeQuery("south shore");
+    await typeQuery("1500 E 87th St");
+    finishOld({ ok: true, json: async () => BIZ } as Response);
+    await vi.advanceTimersByTimeAsync(50);
     expect(screen.queryByText(/South Shore Brew/)).toBeNull();
   });
 });
