@@ -103,7 +103,6 @@ export function StartHereCard({
     });
     // Exposure fires once per report+source, by design — matches
     // RefineValuePanel/CapitalPartnerHandoff's ref-guarded shown events.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startHere, report, source]);
 
   if (!startHere) return null;

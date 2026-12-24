@@ -131,7 +131,7 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
     <div
       data-testid="map-search"
       data-tour="map-search"
-      className="absolute top-16 left-3 right-3 md:top-3 md:left-auto md:right-3 z-[60] isolate pointer-events-auto md:w-72"
+      className="relative z-[60] isolate w-full pointer-events-auto"
       onClick={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
     >

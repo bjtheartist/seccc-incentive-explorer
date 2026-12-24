@@ -250,8 +250,8 @@ export function AddressSearch({
             disabled={loading}
             className="min-h-12 w-full sm:w-auto px-5 bg-[#2563EB] text-white font-mono-bureau text-[12px] leading-tight tracking-[0.09em] uppercase hover:bg-[#1d4ed8] disabled:cursor-wait disabled:bg-[#B9CCF5] disabled:text-[#0C1B33] transition-all shrink-0 whitespace-normal"
           >
-            <span className="sm:hidden">Generate Snapshot</span>
-            <span className="hidden sm:inline">Generate Free Location Snapshot</span>
+            {!light && <span className="sm:hidden">Generate Snapshot</span>}
+            <span className={light ? undefined : "hidden sm:inline"}>Generate Free Location Snapshot</span>
           </button>
         </div>
 

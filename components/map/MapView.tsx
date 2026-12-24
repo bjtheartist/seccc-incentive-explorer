@@ -5,7 +5,6 @@ import mapboxgl from "mapbox-gl";
 import type { MapboxOverlay } from "@deck.gl/mapbox";
 import dynamic from "next/dynamic";
 import type { Layer, PickingInfo } from "@deck.gl/core";
-import { Layers } from "lucide-react";
 import { ZONE_COLORS, ZONE_KEYS, ZONE_TILESET_IDS, ZONING_CATEGORIES, VACANT_COLORS } from "@/lib/constants";
 import { OWNER_TYPE_COLORS, presentOwnerTypesInOrder, type OwnerType } from "@/lib/owner-classify";
 import { describeClassCode, describeParcelType } from "@/lib/parcel-classes";
@@ -3336,6 +3335,11 @@ export default function MapView() {
         searchMarkerRef.current.remove();
       }
 
+      // On phones the search sits above the map: bring the map into view.
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        containerRef.current?.scrollIntoView?.({ block: "end", behavior: "smooth" });
+      }
+
       // Fly to location
       map.flyTo({
         center: [result.lon, result.lat],
@@ -4653,7 +4657,7 @@ export default function MapView() {
   ) : null;
 
   return (
-    <div className="relative w-full h-[calc(100vh-68px)] supports-[height:100dvh]:h-[calc(100dvh-68px)] md:h-[clamp(640px,calc(100vh-170px),900px)] min-h-[520px]">
+    <div className="relative w-full h-[max(520px,calc(100svh-150px))] md:h-[clamp(640px,calc(100vh-170px),900px)]">
       {mapFailure && <MapRenderFallback reason={mapFailure} />}
       {/* Map container */}
       <div
@@ -4707,31 +4711,26 @@ export default function MapView() {
         >
           {legendOpen ? "Hide Legend" : "Show Legend"}
         </button>
-        {loaded && <MapTourButton />}
-      </div>
-
-      {/* Mobile control cluster — compact icon buttons (top-right) */}
-      {loaded && (
-        <div className="md:hidden absolute top-32 right-3 z-10 flex flex-col gap-2">
+        {loaded && (
           <button
             onClick={() => { setLegendOpen((o) => !o); setSnapshotOpen(false); }}
             data-tour="map-layer-control"
             aria-label="Map layers"
-            className={`w-11 h-11 flex items-center justify-center rounded-full backdrop-blur border shadow-md transition-colors touch-manipulation ${
-              legendOpen ? "bg-[#2563EB] text-white border-[#2563EB]" : "bg-white/95 text-[#0C1B33] border-[#0C1B33]/10"
-            }`}
+            aria-expanded={legendOpen}
+            className="h-11 touch-manipulation border border-[#0C1B33]/15 bg-white px-5 text-base text-[#0C1B33] md:hidden"
           >
-            <Layers className="w-5 h-5" />
+            Layers
           </button>
-        </div>
-      )}
+        )}
+        {loaded && <MapTourButton />}
+      </div>
 
       {/* Interaction hint */}
       <div data-tour="map-inspect" className="absolute bottom-5 left-[470px] z-10 hidden bg-white px-3.5 py-2.5 text-sm text-[#0C1B33] lg:block">
         Click anywhere for area data &middot; Right-click for zoning
       </div>
       {/* Mobile hint */}
-      <div className="absolute bottom-3 left-3 z-10 backdrop-blur border px-3 py-1.5 font-mono-bureau text-[12px] tracking-[0.06em] md:hidden bg-white/90 text-[#4F5B70] border-[#0C1B33]/10">
+      <div className="absolute bottom-10 left-3 z-10 bg-white px-3 py-2 text-sm text-[#0C1B33] md:hidden">
         Tap the map for area data
       </div>
 
@@ -4968,7 +4967,7 @@ export default function MapView() {
         polygonResults ? (
           <button
             onClick={() => setPolygonPanelOpen(true)}
-            className="absolute top-32 md:top-14 left-3 md:left-auto right-auto md:right-3 z-40 min-h-11 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-2 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors shadow-sm"
+            className="absolute top-16 md:top-14 left-3 md:left-auto right-auto md:right-3 z-40 min-h-11 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-2 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors shadow-sm"
           >
             Area Analysis
           </button>

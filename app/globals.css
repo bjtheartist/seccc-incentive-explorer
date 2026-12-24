@@ -906,5 +906,3 @@ details[open] > .facade-program-summary::after { content: "–"; }
 @media (min-width: 768px) {
   .mapboxgl-map .mapboxgl-ctrl-bottom-left { left: 356px; bottom: 10px; }
 }
-/* The map's address search floats by default; in the page header it fills its slot. */
-#map-search-slot > [data-testid="map-search"] { position: relative; inset: auto; width: 100%; }

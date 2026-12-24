@@ -12,11 +12,10 @@ export default function MapPage() {
           bundle and graphics context initialize, without a second download. */}
       {token && <link rel="preload" as="fetch" crossOrigin="anonymous"
         href={`https://api.mapbox.com/styles/v1/mapbox/light-v11?sdk=js-${mapboxVersion}&access_token=${encodeURIComponent(token)}`} />}
-      {/* Page header. Hidden on mobile so the map lands full-screen directly
-          under the nav (controls stay pinned during use). On desktop the
-          address search docks here once the map is ready; its results drop
-          over the map, so this sits above the map's own buttons (z-40). */}
-      <div className="relative z-[45] hidden bg-[#0C1B33] text-white md:block">
+      {/* Page header, at every width. The address search docks here once the
+          map is ready; its results drop over the map, so this sits above the
+          map's own buttons (z-40). */}
+      <div className="relative z-[45] bg-[#0C1B33] text-white">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-10 gap-y-4 px-6 py-[22px]">
           <div>
             <h1 className="font-editorial text-[32px] leading-tight">
@@ -26,7 +25,7 @@ export default function MapPage() {
               Search any address to find location-linked incentive programs, then explore zones, assets, permits, and neighborhood data across Chicago.
             </p>
           </div>
-          <div id="map-search-slot" className="h-12 min-w-[300px] max-w-[460px] flex-[1_1_340px]" />
+          <div id="map-search-slot" className="h-12 min-w-0 flex-[1_1_100%] md:min-w-[300px] md:max-w-[460px] md:flex-[1_1_340px]" />
         </div>
       </div>
 

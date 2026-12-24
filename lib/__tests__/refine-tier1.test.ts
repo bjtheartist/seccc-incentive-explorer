@@ -167,10 +167,6 @@ describe("the report renderer keeps the shared refine panel", () => {
     "utf8",
   );
   const livePage = readFileSync(join(root, "app/report/page.tsx"), "utf8");
-  const supplementRenderer = readFileSync(
-    join(root, "components/report/PersonaSectionSupplements.tsx"),
-    "utf8",
-  );
 
   it("the renderer renders RefineValuePanel", () => {
     expect(renderer).toContain("RefineValuePanel");
