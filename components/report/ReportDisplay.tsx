@@ -917,6 +917,162 @@ export function ReportDisplay({
       {/* ── Outer wrapper: off-white background ── */}
       <div className={`report-document ${compact ? "bg-transparent py-0 px-0" : "bg-[#EDF0F4] py-4 sm:py-10 px-2 sm:px-6"} print:bg-white print:p-0`}>
         <div className={compact ? "" : "mx-auto flex max-w-[850px] flex-col gap-4 lg:grid lg:max-w-[1172px] lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-9 print:block print:max-w-none"}>
+        {/* ── Action rail (outside the document). First in reading order, right column on desktop. ── */}
+        <div className={`report-actions min-w-0 print:hidden lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1 ${compact ? "hidden" : ""}`}>
+          <div className="facade-rail">
+            <ReportActionButtons
+              report={report}
+              wizardState={reportWizardState}
+              isDrawnAreaReport={isDrawnAreaReport}
+              linkCopied={linkCopied}
+              onDownload={handlePrint}
+              onSave={handleSaveReport}
+              onEmail={handleEmailReportClick}
+              onShare={handleShareReport}
+              afterSave={(
+                <>
+                  <StartPreparationPacketButton
+                    report={report}
+                    wizardState={reportWizardState}
+                    source={`${analyticsSource}_report_actions`}
+                    className="w-full sm:w-auto px-8 py-3.5 shadow-md"
+                  />
+                  {/* Saved-report surface only — section 3.6. /report has
+                      never carried this control; adding it there is a
+                      visible change and a separate decision. */}
+                  {showWatchAreaAction &&
+                    report.metadata?.lat != null &&
+                    report.metadata?.lon != null && (
+                      <WatchAreaButton
+                        lat={report.metadata.lat}
+                        lon={report.metadata.lon}
+                        label={report.metadata?.address || report.title}
+                        callbackUrl={`/map?lat=${report.metadata.lat}&lon=${report.metadata.lon}&label=${encodeURIComponent(report.metadata?.address || report.title)}`}
+                        variant="action"
+                      />
+                    )}
+                </>
+              )}
+              afterEmail={<VacancySpreadsheetCsvCtaButton vacancy={vacancy} />}
+            />
+            {/* The Brief (gate finding 8, spec v2 item 5): a one-page,
+                forwardable summary — only offered on a real persona lens.
+                Matches app/report/page.tsx's own button exactly. */}
+            {showPersonaLens && persona !== DEFAULT_PERSONA && reportWizardState && (
+              <button
+                onClick={() => setBriefState((prev) => ({ ...prev, askOpen: true }))}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                Build My Brief
+              </button>
+            )}
+            {!compact && onCompare && !compareMode && (
+              <button
+                onClick={onCompare}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                Compare Another Address
+              </button>
+            )}
+            {/* Refine intentionally lives only in the top value panel — it
+                previously competed with 8 same-weight buttons here (audit
+                RF5). PR #49's refine_clicked keeps firing from the panel
+                with location "banner"; "action_row" retires with the button. */}
+            <button
+              onClick={onStartOver}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              {isInstantMode ? "New Search" : "Start Over"}
+            </button>
+          </div>
+
+          {shownGuidepostParts.size > 0 && (
+            <nav aria-label="Report sections" className="mt-5 hidden border-t border-[#0C1B33]/15 lg:block">
+              {REPORT_PARTS.filter(({ part }) => shownGuidepostParts.has(part)).map(({ part, label }) => (
+                <a
+                  key={part}
+                  href={`#report-part-${part}`}
+                  className="block border-b border-[#0C1B33]/15 py-2.5 text-[15px] text-[#0C1B33] transition-colors hover:text-[#2563EB]"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )}
+
+          {/* Compare address input */}
+          {compareMode && !compareGeoResult && (
+            <div className="mt-5 mx-auto max-w-md">
+              <label className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-2">
+                Enter a second address to compare
+              </label>
+              <div className="flex gap-2 lg:flex-col">
+                <input
+                  type="text"
+                  value={compareAddressInput || ""}
+                  onChange={(e) => setCompareAddressInput?.(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === "Enter") onCompareGeocode?.(); }}
+                  placeholder="e.g. 200 N LaSalle St, Chicago"
+                  className="min-w-0 flex-1 px-4 py-3 bg-white border border-[#0C1B33]/15 text-[13px] text-[#0C1B33] placeholder:text-[#0C1B33]/25 focus:outline-none focus:border-[#0C1B33]/30 font-mono-bureau"
+                />
+                <button
+                  onClick={onCompareGeocode}
+                  disabled={compareGeocoding || !compareAddressInput?.trim()}
+                  className="flex items-center justify-center px-5 py-3 bg-[#0C1B33] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase hover:bg-[#0C1B33]/80 transition-colors disabled:opacity-30 cursor-pointer"
+                >
+                  {compareGeocoding ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Search className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* R1 finding 1: a failed comparison generation used to say nothing
+              at all. It says so here, and offers the same lookup again — which
+              re-arms the comparison generation effect on the same address. */}
+          {compareMode && comparisonFailed && (
+            <div
+              data-testid="comparison-generation-error"
+              className="mt-5 mx-auto max-w-md border border-[#0C1B33]/15 bg-white px-4 py-3"
+            >
+              <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
+                {REPORT_GENERATION_FAILURE_COPY.comparison.eyebrow}
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#4F5B70]">
+                {REPORT_GENERATION_FAILURE_COPY.comparison.body}
+              </p>
+              <button
+                type="button"
+                onClick={onCompareGeocode}
+                disabled={compareGeocoding}
+                className="mt-3 inline-flex min-h-9 items-center bg-[#2563EB] px-3 py-2 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-40"
+              >
+                {REPORT_GENERATION_FAILURE_COPY.comparison.retryLabel}
+              </button>
+            </div>
+          )}
+
+          {/* Compare loading state */}
+          {compareMode && compareGeoResult && !compareGeoResult && (
+            <div className="mt-5 text-center">
+              <div className="flex gap-1.5 justify-center mb-2">
+                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" />
+                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" style={{ animationDelay: "0.2s" }} />
+                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" style={{ animationDelay: "0.4s" }} />
+              </div>
+              <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
+                Generating comparison report...
+              </p>
+            </div>
+          )}
+        </div>
+
         <div className="min-w-0">
         {/* ── Document ── */}
         <div className="bg-white shadow-[0_40px_90px_-50px_rgba(12,27,51,0.6)] print:shadow-none">
@@ -2081,161 +2237,6 @@ export function ReportDisplay({
 
         </div>
 
-        {/* ── Action rail (outside the document) ── */}
-        <div className={`report-actions order-first min-w-0 print:hidden lg:sticky lg:top-20 lg:order-none ${compact ? "hidden" : ""}`}>
-          <div className="facade-rail">
-            <ReportActionButtons
-              report={report}
-              wizardState={reportWizardState}
-              isDrawnAreaReport={isDrawnAreaReport}
-              linkCopied={linkCopied}
-              onDownload={handlePrint}
-              onSave={handleSaveReport}
-              onEmail={handleEmailReportClick}
-              onShare={handleShareReport}
-              afterSave={(
-                <>
-                  <StartPreparationPacketButton
-                    report={report}
-                    wizardState={reportWizardState}
-                    source={`${analyticsSource}_report_actions`}
-                    className="w-full sm:w-auto px-8 py-3.5 shadow-md"
-                  />
-                  {/* Saved-report surface only — section 3.6. /report has
-                      never carried this control; adding it there is a
-                      visible change and a separate decision. */}
-                  {showWatchAreaAction &&
-                    report.metadata?.lat != null &&
-                    report.metadata?.lon != null && (
-                      <WatchAreaButton
-                        lat={report.metadata.lat}
-                        lon={report.metadata.lon}
-                        label={report.metadata?.address || report.title}
-                        callbackUrl={`/map?lat=${report.metadata.lat}&lon=${report.metadata.lon}&label=${encodeURIComponent(report.metadata?.address || report.title)}`}
-                        variant="action"
-                      />
-                    )}
-                </>
-              )}
-              afterEmail={<VacancySpreadsheetCsvCtaButton vacancy={vacancy} />}
-            />
-            {/* The Brief (gate finding 8, spec v2 item 5): a one-page,
-                forwardable summary — only offered on a real persona lens.
-                Matches app/report/page.tsx's own button exactly. */}
-            {showPersonaLens && persona !== DEFAULT_PERSONA && reportWizardState && (
-              <button
-                onClick={() => setBriefState((prev) => ({ ...prev, askOpen: true }))}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                Build My Brief
-              </button>
-            )}
-            {!compact && onCompare && !compareMode && (
-              <button
-                onClick={onCompare}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                Compare Another Address
-              </button>
-            )}
-            {/* Refine intentionally lives only in the top value panel — it
-                previously competed with 8 same-weight buttons here (audit
-                RF5). PR #49's refine_clicked keeps firing from the panel
-                with location "banner"; "action_row" retires with the button. */}
-            <button
-              onClick={onStartOver}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              {isInstantMode ? "New Search" : "Start Over"}
-            </button>
-          </div>
-
-          {shownGuidepostParts.size > 0 && (
-            <nav aria-label="Report sections" className="mt-5 hidden border-t border-[#0C1B33]/15 lg:block">
-              {REPORT_PARTS.filter(({ part }) => shownGuidepostParts.has(part)).map(({ part, label }) => (
-                <a
-                  key={part}
-                  href={`#report-part-${part}`}
-                  className="block border-b border-[#0C1B33]/15 py-2.5 text-[15px] text-[#0C1B33] transition-colors hover:text-[#2563EB]"
-                >
-                  {label}
-                </a>
-              ))}
-            </nav>
-          )}
-
-          {/* Compare address input */}
-          {compareMode && !compareGeoResult && (
-            <div className="mt-5 mx-auto max-w-md">
-              <label className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-2">
-                Enter a second address to compare
-              </label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={compareAddressInput || ""}
-                  onChange={(e) => setCompareAddressInput?.(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === "Enter") onCompareGeocode?.(); }}
-                  placeholder="e.g. 200 N LaSalle St, Chicago"
-                  className="flex-1 px-4 py-3 bg-white border border-[#0C1B33]/15 text-[13px] text-[#0C1B33] placeholder:text-[#0C1B33]/25 focus:outline-none focus:border-[#0C1B33]/30 font-mono-bureau"
-                />
-                <button
-                  onClick={onCompareGeocode}
-                  disabled={compareGeocoding || !compareAddressInput?.trim()}
-                  className="px-5 py-3 bg-[#0C1B33] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase hover:bg-[#0C1B33]/80 transition-colors disabled:opacity-30 cursor-pointer"
-                >
-                  {compareGeocoding ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : (
-                    <Search className="w-3.5 h-3.5" />
-                  )}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* R1 finding 1: a failed comparison generation used to say nothing
-              at all. It says so here, and offers the same lookup again — which
-              re-arms the comparison generation effect on the same address. */}
-          {compareMode && comparisonFailed && (
-            <div
-              data-testid="comparison-generation-error"
-              className="mt-5 mx-auto max-w-md border border-[#0C1B33]/15 bg-white px-4 py-3"
-            >
-              <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
-                {REPORT_GENERATION_FAILURE_COPY.comparison.eyebrow}
-              </p>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#4F5B70]">
-                {REPORT_GENERATION_FAILURE_COPY.comparison.body}
-              </p>
-              <button
-                type="button"
-                onClick={onCompareGeocode}
-                disabled={compareGeocoding}
-                className="mt-3 inline-flex min-h-9 items-center bg-[#2563EB] px-3 py-2 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-40"
-              >
-                {REPORT_GENERATION_FAILURE_COPY.comparison.retryLabel}
-              </button>
-            </div>
-          )}
-
-          {/* Compare loading state */}
-          {compareMode && compareGeoResult && !compareGeoResult && (
-            <div className="mt-5 text-center">
-              <div className="flex gap-1.5 justify-center mb-2">
-                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" />
-                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" style={{ animationDelay: "0.2s" }} />
-                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" style={{ animationDelay: "0.4s" }} />
-              </div>
-              <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
-                Generating comparison report...
-              </p>
-            </div>
-          )}
-        </div>
         </div>
       </div>
       {/* Download Lead Capture */}

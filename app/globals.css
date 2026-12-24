@@ -809,7 +809,13 @@ body.printing-brief #brief-overlay {
   inset: 0;
   background: linear-gradient(var(--edge, #FAF9F6), transparent 26%, transparent 66%, var(--edge, #FAF9F6));
 }
-.facade-slider { position: relative; overflow: hidden; --pic: clamp(250px, 31vw, 440px); }
+/* --x follows the 56px range thumb, whose centre is inset by half its width. */
+.facade-slider {
+  position: relative;
+  overflow: hidden;
+  --pic: clamp(250px, 31vw, 440px);
+  --x: calc(28px + (100% - 56px) * var(--slide));
+}
 .facade-slider .facade-footer-pic { height: var(--pic); }
 .facade-slider .facade-footer-pic img { object-position: 75% 50%; }
 .facade-slider-today {
@@ -832,6 +838,7 @@ body.printing-brief #brief-overlay {
   appearance: none;
 }
 .facade-slider input[type="range"]::-webkit-slider-thumb { appearance: none; width: 56px; height: var(--pic); }
+.facade-slider input[type="range"]::-moz-range-thumb { width: 56px; height: var(--pic); border: 0; }
 .facade-slider-bar {
   position: absolute;
   top: 0;

@@ -102,7 +102,7 @@ export default function MapMobileSheet({
                 </span>
                 <span
                   className={`mt-1 block text-[13px] leading-snug ${
-                    isActive ? "text-white/75" : "text-[#4F5B70]"
+                    isActive ? "text-white" : "text-[#4F5B70]"
                   }`}
                 >
                   {preset.description}

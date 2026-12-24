@@ -76,7 +76,7 @@ describe("MapView drawn-area vacancy lifecycle wiring", () => {
     expect(source).toContain("detachDrawEscapeHandler?.()");
     expect(source).toContain('onClick={() => setPolygonPanelOpen(true)}');
     expect(source).toContain("Area Analysis");
-    expect(source).toContain("top-32 md:top-14 left-3 md:left-auto right-auto md:right-3 z-50 min-h-11");
+    expect(source).toContain("top-32 md:top-14 left-3 md:left-auto right-auto md:right-3 z-40 min-h-11");
     expect(source).toContain("!polygonPanelOpen && !polygonResults && !countyReliefRecipientsPanel");
   });
 

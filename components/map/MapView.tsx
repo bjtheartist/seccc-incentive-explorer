@@ -4966,7 +4966,7 @@ export default function MapView() {
         polygonResults ? (
           <button
             onClick={() => setPolygonPanelOpen(true)}
-            className="absolute top-32 md:top-14 left-3 md:left-auto right-auto md:right-3 z-50 min-h-11 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-2 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors shadow-sm"
+            className="absolute top-32 md:top-14 left-3 md:left-auto right-auto md:right-3 z-40 min-h-11 bg-white/95 backdrop-blur border border-[#0C1B33]/10 px-3 py-2 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33] hover:text-[#0C1B33] transition-colors shadow-sm"
           >
             Area Analysis
           </button>
@@ -4997,7 +4997,7 @@ export default function MapView() {
           <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase">
             Click or tap to place points — select the first point to finish
           </div>
-          <div className="text-[12px] opacity-70 mt-0.5">
+          <div className="text-[12px] mt-0.5">
             Draw a shape around the area you want to analyze
           </div>
         </div>
@@ -5043,7 +5043,7 @@ export default function MapView() {
         >
           <span className="text-[14px] md:text-[13px]">{drawMode ? "Cancel Draw" : "Draw Area"}</span>
           {!drawMode && (
-            <span className="hidden md:block text-[12px] opacity-50 tracking-[0.1em] mt-0.5">
+            <span className="hidden md:block text-[12px] text-[#4F5B70] tracking-[0.1em] mt-0.5">
               Analyze vacant properties
             </span>
           )}

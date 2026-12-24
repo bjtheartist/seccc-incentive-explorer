@@ -849,7 +849,7 @@ export default function MapLegendPanel({
 
         {permitsVisible && (
           <details className="ml-6 mt-2 border-t border-[#0C1B33]/8 pt-2">
-            <summary className="cursor-pointer font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#0F766E]/70">
+            <summary className="cursor-pointer font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#0F766E]">
               Permit types
             </summary>
             <div className="mt-2 space-y-0.5">

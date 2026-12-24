@@ -223,7 +223,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#475569]/60 mb-1.5">
+            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#475569] mb-1.5">
               Logistics Access
             </div>
             <div className="space-y-1">
@@ -268,7 +268,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#78350F]/60 mb-1.5">
+            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#78350F] mb-1.5">
               Site Signals
             </div>
             <div className="space-y-1">
@@ -479,7 +479,7 @@ export default function MapSnapshotPanel({
         <>
           <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
           <div className="px-[22px] py-3">
-            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#D97706] mb-1.5">
+            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#B45309] mb-1.5">
               Civic Representation
             </div>
             {areaStats.districtsLoading && !areaStats.districts ? (

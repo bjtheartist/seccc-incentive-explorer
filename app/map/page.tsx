@@ -14,8 +14,9 @@ export default function MapPage() {
         href={`https://api.mapbox.com/styles/v1/mapbox/light-v11?sdk=js-${mapboxVersion}&access_token=${encodeURIComponent(token)}`} />}
       {/* Page header. Hidden on mobile so the map lands full-screen directly
           under the nav (controls stay pinned during use). On desktop the
-          address search docks here once the map is ready. */}
-      <div className="relative z-30 hidden bg-[#0C1B33] text-white md:block">
+          address search docks here once the map is ready; its results drop
+          over the map, so this sits above the map's own buttons (z-40). */}
+      <div className="relative z-[45] hidden bg-[#0C1B33] text-white md:block">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-10 gap-y-4 px-6 py-[22px]">
           <div>
             <h1 className="font-editorial text-[32px] leading-tight">
@@ -68,7 +69,7 @@ export default function MapPage() {
               <div className="mb-2 font-mono-bureau text-[12px] tracking-[0.09em] text-[#2563EB]">
                 {item.num}
               </div>
-              <h3 className="mb-1.5 font-editorial text-[22px] leading-tight text-[#0C1B33]">{item.title}</h3>
+              <h2 className="mb-1.5 font-editorial text-[22px] leading-tight text-[#0C1B33]">{item.title}</h2>
               <p className="text-[15px] leading-relaxed text-[#4F5B70]">{item.desc}</p>
             </div>
           ))}

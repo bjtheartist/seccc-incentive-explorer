@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { findBusinessByAddress, findBusinessByName } from "@/lib/business-lookup";
@@ -127,6 +127,8 @@ export function AddressSearch({
     [router, source, campaign]
   );
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const handleLookup = useCallback(
     async (searchQuery?: string, directBusiness?: Business) => {
       const q = searchQuery ?? query;
@@ -235,6 +237,7 @@ export function AddressSearch({
           <div className="flex min-w-0 flex-1 items-center gap-3 w-full px-2 sm:px-0">
             <Search className="w-[18px] h-[18px] text-[#4F5B70] shrink-0" aria-hidden="true" />
             <input
+              ref={inputRef}
               type="text"
               aria-label="Chicago address or business name"
               placeholder="Enter a Chicago address..."
@@ -245,9 +248,9 @@ export function AddressSearch({
             />
           </div>
           <button
-            onClick={() => handleLookup()}
-            disabled={loading || !query.trim()}
-            className="min-h-12 w-full sm:w-auto px-5 bg-[#2563EB] text-white font-mono-bureau text-[12px] leading-tight tracking-[0.09em] uppercase hover:bg-[#1d4ed8] disabled:cursor-not-allowed transition-all shrink-0 whitespace-normal"
+            onClick={() => (query.trim() ? handleLookup() : inputRef.current?.focus())}
+            disabled={loading}
+            className="min-h-12 w-full sm:w-auto px-5 bg-[#2563EB] text-white font-mono-bureau text-[12px] leading-tight tracking-[0.09em] uppercase hover:bg-[#1d4ed8] disabled:cursor-wait disabled:bg-[#B9CCF5] disabled:text-[#0C1B33] transition-all shrink-0 whitespace-normal"
           >
             <span className="sm:hidden">Generate Snapshot</span>
             <span className="hidden sm:inline">Generate Free Location Snapshot</span>

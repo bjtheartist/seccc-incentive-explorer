@@ -160,3 +160,14 @@ describe("AddressSearch — geocode-then-route cutover (F15)", () => {
     expect(String(pushMock.mock.calls[0][0])).toContain("lat=41.90000");
   });
 });
+
+describe("AddressSearch with an empty box", () => {
+  it("puts the cursor in the address box instead of doing nothing", async () => {
+    stubFetch({ "/api/businesses": () => [] });
+    render(<AddressSearch />);
+    const input = await screen.findByPlaceholderText("Enter a Chicago address...");
+    fireEvent.click(screen.getByText("Generate Free Location Snapshot"));
+    expect(document.activeElement).toBe(input);
+    expect(pushMock).not.toHaveBeenCalled();
+  });
+});

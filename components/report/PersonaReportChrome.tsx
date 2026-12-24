@@ -85,7 +85,7 @@ function ReportCoverMap({ report }: { report: GeneratedReport }) {
   const lon = report.metadata?.lon;
   if (failed || !token || lat == null || lon == null) return null;
   return (
-    <div className="relative min-h-[240px] print:hidden">
+    <div className="relative min-h-[240px] sm:w-[44%] sm:shrink-0 print:hidden">
       {/* Already sized for this slot; next/image would proxy the token URL. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -117,9 +117,9 @@ export function PersonaReportHeader({
   return (
     <header
       data-testid="persona-report-header"
-      className={`bg-[#0C1B33] text-white ${compact ? "" : "sm:grid sm:grid-cols-[1.25fr_1fr]"}`}
+      className={`bg-[#0C1B33] text-white ${compact ? "" : "sm:flex"}`}
     >
-      <div className={compact ? "px-4 py-5" : "px-5 py-9 sm:p-11"}>
+      <div className={compact ? "px-4 py-5" : "min-w-0 px-5 py-9 sm:flex-1 sm:p-11"}>
         <p className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#C3CFE6]">
           Location report · {label}
         </p>
