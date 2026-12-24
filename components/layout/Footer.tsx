@@ -23,7 +23,7 @@ export function Footer() {
   const line = home ? "border-white/20" : "border-[#0C1B33]/15";
   const linkClass = `transition-colors ${soft} ${home ? "hover:text-white" : "hover:text-[#2563EB]"}`;
   return (
-    <footer className={home ? "overflow-hidden bg-[#0C1B33] text-white" : "border-t border-[#0C1B33]/15 bg-[#FAF9F6] text-[#0C1B33]"}>
+    <footer className={home ? "-mt-px overflow-hidden bg-[#0C1B33] text-white" : "border-t border-[#0C1B33]/15 bg-[#FAF9F6] text-[#0C1B33]"}>
       {home ? (
         <>
           <DomeDrawing tone="navy" />
