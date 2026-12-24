@@ -354,7 +354,7 @@ export function Header() {
       <div className="mx-auto flex h-[68px] max-w-[1280px] px-6 items-center justify-between">
         <Link href="/" prefetch={pathname === "/map" ? false : null} aria-label="Chicago Incentive Explorer home" className="flex items-center gap-3 group">
           <BrandMark />
-          <span className="font-editorial text-[17px] leading-tight text-[#0C1B33] transition-colors group-hover:text-[#2563EB] sm:text-xl md:hidden lg:inline">
+          <span className="font-editorial text-[17px] leading-tight text-[#0C1B33] transition-colors group-hover:text-[#2563EB] sm:text-xl md:hidden lg:inline print:inline">
             Chicago Incentive Explorer
           </span>
         </Link>

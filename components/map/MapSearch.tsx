@@ -146,7 +146,7 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
           onKeyDown={handleKeyDown}
           onFocus={() => results.length > 0 && setOpen(true)}
           placeholder="Enter an address to explore incentives…"
-          className="w-full h-12 bg-white border border-[#0C1B33]/20 text-[#0C1B33] text-base pl-4 pr-[132px] shadow-lg md:shadow-none placeholder:text-[#677287] focus:outline-none focus:ring-[3px] focus:ring-[#8FB2F5] focus:border-[#2563EB] transition-shadow"
+          className={`${query ? "pr-[132px]" : "pr-[92px]"} w-full h-12 text-ellipsis bg-white border border-[#0C1B33]/20 text-[#0C1B33] text-base pl-4 shadow-lg md:shadow-none placeholder:text-[#677287] focus:outline-none focus:ring-[3px] focus:ring-[#8FB2F5] focus:border-[#2563EB] transition-shadow`}
         />
         {query && (
           <button

@@ -701,6 +701,9 @@ body.printing-brief #brief-overlay {
     opacity: 0.5;
     word-break: break-all;
   }
+  .print-url[href^="tel:"]::after {
+    content: none;
+  }
 
   .print-url svg {
     display: none !important;

@@ -65,7 +65,8 @@ function FactList({ rows }: { rows: FactRow[] }) {
             )}
             {row.note && <span className="block text-sm text-[#4F5B70]">{row.note}</span>}
           </dt>
-          <dd className="max-w-[60%] text-right font-semibold [overflow-wrap:anywhere]">{row.value}</dd>
+          {/* Short values (an amount, a distance) never break; long ones wrap. */}
+          <dd className={`text-right font-semibold ${row.value.length <= 14 ? "shrink-0 whitespace-nowrap" : "max-w-[60%] [overflow-wrap:anywhere]"}`}>{row.value}</dd>
         </div>
       ))}
     </dl>
