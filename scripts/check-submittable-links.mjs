@@ -75,6 +75,34 @@ async function ping(url) {
   }
 }
 
+// A transport failure (status 0: DNS, TLS, reset, timeout) still scores
+// `broken` — nothing answered. But a single dropped connection from a CI
+// runner is not proof a page is gone: innovate-illinois.com answered 202 on
+// some nights and "fetch failed" on others in Dec 2026, failing the job on a
+// page that was up. So a status-0 result gets ONE more try after a short
+// pause before it is recorded. HTTP answers (404, 500, 403…) are never
+// retried — a server that answered has told us what it has to say.
+const RETRY_DELAY_MS = 5000;
+
+/**
+ * @typedef {{ ok: boolean, status: number, finalUrl?: string | null, error?: string | null }} PingResult
+ * @param {string} url
+ * @param {(url: string) => Promise<PingResult>} [pingFn]
+ * @param {number} [delayMs]
+ * @returns {Promise<PingResult>}
+ */
+export async function pingWithRetry(url, pingFn = ping, delayMs = RETRY_DELAY_MS) {
+  const first = await pingFn(url);
+  if (first.status !== 0) return first;
+  await new Promise((r) => setTimeout(r, delayMs));
+  const second = await pingFn(url);
+  if (second.status !== 0) return second;
+  return {
+    ...second,
+    error: `${first.error ?? "transport failure"}; retry: ${second.error ?? "transport failure"}`,
+  };
+}
+
 /** ok | blocked | broken — `blocked` is "we did not find out", never a defect. */
 export function classify({ ok, status }) {
   if (ok) return "ok";
@@ -142,7 +170,7 @@ async function main() {
 
   const results = await Promise.all(
     portals.map(async ({ programId, portal }) => {
-      const r = await ping(portal.url);
+      const r = await pingWithRetry(portal.url);
       const status = classify(r);
       console.log(
         `[${status.padEnd(7)}] portal ${programId} ${portal.language || "en"}  ${
@@ -164,7 +192,7 @@ async function main() {
 
   const sourceResults = await Promise.all(
     sources.map(async ({ programId, field, url }) => {
-      const r = await ping(url);
+      const r = await pingWithRetry(url);
       const status = classify(r);
       console.log(
         `[${status.padEnd(7)}] source ${programId}.${field}  ${r.status}  ${url}`,
