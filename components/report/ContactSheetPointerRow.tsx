@@ -36,13 +36,13 @@ export function ContactSheetPointerRow({
       data-testid="contact-sheet-pointer"
       data-contact-count={count}
       href={`#${CONTACT_SHEET_ANCHOR}`}
-      className="my-3 flex items-center justify-between gap-3 border border-[#D8DDE6] bg-white px-3.5 py-2.5 text-[12.5px] text-[#0C1B33] transition-colors hover:border-[#2563EB]"
+      className="my-3 flex items-center justify-between gap-3 border border-[#D8DDE6] bg-white px-3.5 py-2.5 text-[15px] text-[#0C1B33] transition-colors hover:border-[#2563EB]"
     >
       <span>
         {count} partner{count === 1 ? "" : "s"} can help you route{" "}
         {count === 1 ? "this" : "these"} — see the Contact Sheet
       </span>
-      <span className="font-mono-bureau text-[9px] tracking-[0.1em] uppercase text-[#2563EB]">
+      <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB]">
         Part 03
       </span>
     </a>

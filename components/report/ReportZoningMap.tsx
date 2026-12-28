@@ -252,18 +252,18 @@ export default function ReportZoningMap({
       <div className={`relative w-full ${className}`}>
         <div className="w-full min-h-[420px] bg-[#F0F1EE] border border-[#0C1B33]/10 flex items-center justify-center px-6">
           <div className="max-w-sm text-center">
-            <div className="font-mono-bureau text-[9px] tracking-[0.22em] uppercase text-[#2563EB] mb-3">
+            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-3">
               Location Snapshot
             </div>
             <div className="font-editorial text-2xl text-[#0C1B33] mb-3">
               {address || "Selected Chicago location"}
             </div>
             {hasLocation && (
-              <div className="font-mono-bureau text-[10px] tracking-[0.08em] text-[#0C1B33]/45">
+              <div className="font-mono-bureau text-[12px] tracking-[0.08em] text-[#4F5B70]">
                 {lat?.toFixed(5)}, {lon?.toFixed(5)}
               </div>
             )}
-            <p className="text-sm text-[#0C1B33]/45 leading-relaxed mt-5">
+            <p className="text-sm text-[#4F5B70] leading-relaxed mt-5">
               Add a Mapbox token to render the zoning map. Report data and
               saved-report workflows remain available without it.
             </p>
@@ -284,10 +284,10 @@ export default function ReportZoningMap({
 
       {mapError && (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#F0F1EE] px-6 text-center">
-          <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/35 mb-2">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-2">
             Zoning map unavailable
           </span>
-          <p className="text-[12px] text-[#0C1B33]/55 max-w-sm leading-relaxed">
+          <p className="text-[14px] text-[#4F5B70] max-w-sm leading-relaxed">
             The report data still loaded. This browser could not initialize the interactive zoning map.
           </p>
         </div>
@@ -307,7 +307,7 @@ export default function ReportZoningMap({
               />
             ))}
           </div>
-          <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
             Loading Chicago zoning data
           </span>
         </div>
@@ -322,7 +322,7 @@ export default function ReportZoningMap({
           different ways. */}
       {hoveredZone && (
         <div className="absolute top-3 left-3 z-10 bg-[#0C1B33] text-white px-3 py-2 pointer-events-none max-w-[280px]">
-          <span className="font-mono-bureau text-[11px] tracking-[0.08em] font-bold block">
+          <span className="font-mono-bureau text-[12px] tracking-[0.08em] font-bold block">
             {hoveredZone}
           </span>
         </div>
@@ -331,7 +331,7 @@ export default function ReportZoningMap({
       {/* Legend overlay */}
       {mapLoaded && (
         <div className="absolute bottom-3 left-3 z-10 bg-white/95 backdrop-blur-sm shadow-sm px-3.5 py-3">
-          <div className="font-mono-bureau text-[7px] tracking-[0.25em] uppercase text-[#0C1B33]/35 mb-2.5">
+          <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-2.5">
             Chicago Zoning Districts
           </div>
           <div className="grid grid-cols-2 gap-x-5 gap-y-1.5">
@@ -341,7 +341,7 @@ export default function ReportZoningMap({
                   className="block w-3 h-3 flex-shrink-0"
                   style={{ backgroundColor: cat.color }}
                 />
-                <span className="font-mono-bureau text-[8px] tracking-[0.08em] text-[#0C1B33]/60 whitespace-nowrap">
+                <span className="font-mono-bureau text-[12px] tracking-[0.08em] text-[#4F5B70] whitespace-nowrap">
                   {cat.label}
                 </span>
               </div>
@@ -351,7 +351,7 @@ export default function ReportZoningMap({
                 className="block w-3 h-3 flex-shrink-0"
                 style={{ backgroundColor: OTHER_COLOR }}
               />
-              <span className="font-mono-bureau text-[8px] tracking-[0.08em] text-[#0C1B33]/60 whitespace-nowrap">
+              <span className="font-mono-bureau text-[12px] tracking-[0.08em] text-[#4F5B70] whitespace-nowrap">
                 Other
               </span>
             </div>
@@ -362,7 +362,7 @@ export default function ReportZoningMap({
       {/* Data attribution */}
       {mapLoaded && (
         <div className="absolute bottom-3 right-3 z-10">
-          <span className="font-mono-bureau text-[7px] tracking-[0.1em] text-[#0C1B33]/20">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] text-[#4F5B70]">
             Data: City of Chicago
           </span>
         </div>

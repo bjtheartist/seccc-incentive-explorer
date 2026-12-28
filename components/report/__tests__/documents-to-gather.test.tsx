@@ -8,7 +8,10 @@ import {
   type GeneratedReport,
 } from "@/lib/report-engine";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+});
 
 describe("DocumentsToGather", () => {
   it("shows why each document appears and names the surfaced program that published it", () => {
@@ -44,20 +47,27 @@ describe("DocumentsToGather", () => {
       metadata: { address: "100 E Test St" },
     } as GeneratedReport;
 
-    render(<DocumentsToGather report={report} sectionNumber="07" />);
+    render(<DocumentsToGather report={report} />);
 
-    expect(screen.getByText("Two contractor bids")).toBeTruthy();
-    const packet = screen.getByTestId("document-program-packet") as HTMLDetailsElement;
-    expect(packet.open).toBe(true);
-    const row = screen.getByTestId("document-readiness-row") as HTMLDetailsElement;
-    expect(row.open).toBe(false);
-    fireEvent.click(within(row).getByText("Two contractor bids"));
-    expect(row.open).toBe(true);
-    fireEvent.click(within(row).getByText("Two contractor bids"));
-    expect(row.open).toBe(false);
-    fireEvent.click(packet.querySelector("summary")!);
-    expect(packet.open).toBe(false);
+    const row = screen.getByTestId("document-readiness-row");
+    const box = within(row).getByRole("checkbox", { name: "Two contractor bids" }) as HTMLInputElement;
+    expect(screen.getByText("0 of 1 documents ready")).toBeTruthy();
+    fireEvent.click(box);
+    expect(box.checked).toBe(true);
+    expect(screen.getByText("1 of 1 documents ready")).toBeTruthy();
+
+    // The tick is remembered in this browser for this address.
+    cleanup();
+    render(<DocumentsToGather report={report} />);
+    expect(screen.getByText("1 of 1 documents ready")).toBeTruthy();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Two contractor bids" }));
+    expect(screen.getByText("0 of 1 documents ready")).toBeTruthy();
+
+    // The reason sits behind the cost label until asked for.
     const connection = screen.getByTestId("document-program-connection");
+    expect(connection.closest("[hidden]")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Preparation details for Two contractor bids/ }));
+    expect(connection.closest("[hidden]")).toBeNull();
     expect(within(connection).getByText("Why this is here")).toBeTruthy();
     expect(within(connection).getByText("SBIF Facade Grant")).toBeTruthy();
     expect(within(connection).getByText(/published program record/i)).toBeTruthy();

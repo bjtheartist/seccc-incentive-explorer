@@ -1,7 +1,6 @@
 import MapShell from "@/components/map/MapShell";
 import IncentiveGlance from "@/components/map/IncentiveGlance";
 import { MapSpotlight } from "@/components/onboarding/MapSpotlight";
-import Image from "next/image";
 import { version as mapboxVersion } from "mapbox-gl/package.json";
 
 export default function MapPage() {
@@ -13,43 +12,25 @@ export default function MapPage() {
           bundle and graphics context initialize, without a second download. */}
       {token && <link rel="preload" as="fetch" crossOrigin="anonymous"
         href={`https://api.mapbox.com/styles/v1/mapbox/light-v11?sdk=js-${mapboxVersion}&access_token=${encodeURIComponent(token)}`} />}
-      {/* Page Header — soft blue. Hidden on mobile so the map lands full-screen
-          directly under the nav (controls stay pinned during use). */}
-      <div className="relative border-b border-[#0C1B33]/10 overflow-hidden hidden md:block">
-        <Image src="/chicago-map-hero.png" alt="" fill sizes="100vw" className="object-cover object-center" />
-        <div className="absolute inset-0 bg-[#0C1B33]/80" />
-        <div className="relative z-10 container mx-auto max-w-6xl px-4 md:px-6 py-6 md:py-16">
-          <div className="flex items-center gap-4 mb-3 md:mb-6">
-            <div className="accent-bar-light" />
-            <span className="font-mono-bureau text-[10px] tracking-[0.3em] uppercase text-white/40">
-              Spatial
-            </span>
+      {/* Page header, at every width. The address search docks here once the
+          map is ready; its results drop over the map, so this sits above the
+          map's own buttons (z-40). */}
+      <div className="relative z-[45] bg-[#0C1B33] text-white">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-10 gap-y-4 px-6 py-[22px]">
+          <div>
+            <h1 className="font-editorial text-[32px] leading-tight">
+              Chicago Site Incentive Map
+            </h1>
+            <p className="mt-1 max-w-[66ch] text-sm text-[#CDD6E8]">
+              Search any address to find location-linked incentive programs, then explore zones, assets, permits, and neighborhood data across Chicago.
+            </p>
           </div>
-          <h1 className="font-editorial text-2xl md:text-5xl text-white mb-2 md:mb-4">
-            Chicago Site Incentive Map
-          </h1>
-          <p className="text-white/50 text-sm md:text-base max-w-xl">
-            Search any address to find location-linked incentive programs, then explore zones, assets, permits, and neighborhood data across Chicago.
-          </p>
+          <div id="map-search-slot" className="h-12 min-w-0 flex-[1_1_100%] md:min-w-[300px] md:max-w-[460px] md:flex-[1_1_340px]" />
         </div>
       </div>
 
-      {/* Warm off-white body */}
-      <div className="px-0 md:px-6 py-0 md:py-10 bg-[#FAF9F6]">
-        {/* Secondary heading — desktop only; mobile goes straight to a map-first view */}
-        <div className="max-w-6xl mx-auto hidden md:block">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="accent-bar" />
-            <span className="font-mono-bureau text-[10px] tracking-[0.3em] uppercase text-[#0C1B33]/40">
-              Interactive Explorer
-            </span>
-          </div>
-          <h2 className="font-editorial text-2xl md:text-3xl text-[#0C1B33]/90 mb-6">
-            Chicago Incentive Zones
-          </h2>
-        </div>
-
-        <div className="border-y md:border border-[#0C1B33]/10 overflow-hidden">
+      <div className="bg-[#FAF9F6] pb-6 md:pb-16">
+        <div className="overflow-hidden border-b border-[#0C1B33]/15">
           <MapShell />
         </div>
 
@@ -59,10 +40,10 @@ export default function MapPage() {
             on one page taught nobody where to look. The footer's Site Tour
             (the SITEWIDE tour) and the concierge bubble are different surfaces
             and stay. */}
-        <div className="max-w-6xl mx-auto px-3 md:px-0 pt-6 md:pt-0 pb-6 md:pb-0">
+        <div className="mx-auto max-w-[1168px] px-3 pt-6 md:px-6 md:pt-10">
         <IncentiveGlance />
 
-        <div className="mt-6 grid md:grid-cols-3 gap-0 border border-[#0C1B33]/10 bg-white">
+        <div className="mt-10 grid border-t border-[#0C1B33] md:grid-cols-3">
           {[
             {
               num: "01",
@@ -82,13 +63,13 @@ export default function MapPage() {
           ].map((item, i) => (
             <div
               key={i}
-              className={`p-6 ${i < 2 ? "md:border-r border-[#0C1B33]/10" : ""} ${i > 0 ? "border-t md:border-t-0 border-[#0C1B33]/10" : ""}`}
+              className={`py-[18px] md:pr-[26px] ${i > 0 ? "border-t border-[#0C1B33]/15 md:border-l md:border-t-0 md:pl-[26px]" : ""}`}
             >
-              <div className="font-mono-bureau text-[10px] tracking-[0.3em] text-[#2563EB]/40 mb-3">
+              <div className="mb-2 font-mono-bureau text-[12px] tracking-[0.09em] text-[#2563EB]">
                 {item.num}
               </div>
-              <h3 className="text-sm text-[#0C1B33]/80 mb-2">{item.title}</h3>
-              <p className="text-sm text-[#0C1B33]/50 leading-relaxed">{item.desc}</p>
+              <h2 className="mb-1.5 font-editorial text-[22px] leading-tight text-[#0C1B33]">{item.title}</h2>
+              <p className="text-[15px] leading-relaxed text-[#4F5B70]">{item.desc}</p>
             </div>
           ))}
         </div>

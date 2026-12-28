@@ -165,14 +165,22 @@ function tierBesideDocument(documentName: string): string | null {
   return tiers[0] ?? null;
 }
 
-/** Every row the document readiness section rendered, with its tier. */
+/** The persona checklist says the tier in words; the "All" view prints the sign. */
+const TIER_WORDS = {
+  "?": "Undetermined",
+  "$": "Usually low / no fee",
+  "$$": "May need fees / help",
+  "$$$": "Specialist work",
+} as const;
+
+/** Every row the document readiness section rendered, with its visible tier words. */
 function documentRowTiers(): Array<{ text: string; tiers: string[] }> {
-  const section = screen.getByTestId("documents-to-gather");
-  return Array.from(section.querySelectorAll("li")).map((row) => ({
+  const words: string[] = Object.values(TIER_WORDS);
+  return screen.getAllByTestId("document-readiness-row").map((row) => ({
     text: row.textContent?.slice(0, 60) ?? "",
-    tiers: Array.from(row.querySelectorAll("span[aria-hidden='true']"))
+    tiers: Array.from(row.querySelectorAll("button"))
       .map((node) => node.textContent?.trim() ?? "")
-      .filter((text) => TIER.test(text)),
+      .filter((text) => words.includes(text)),
   }));
 }
 
@@ -183,7 +191,7 @@ function documentRowTiers(): Array<{ text: string; tiers: string[] }> {
 describe.each(["starting", "growing", "supporter"])(
   "persona document readiness carries the preparation-cost tier (%s)",
   (persona) => {
-    it("gives EVERY row in the section exactly one $ / $$ / $$$ / ? tier", () => {
+    it("gives EVERY row in the section exactly one preparation-cost tier, in words", () => {
       renderBoard(persona);
 
       const section = screen.getByTestId("documents-to-gather");
@@ -212,7 +220,8 @@ describe("persona document readiness, program-published documents (supporter)", 
     renderBoard("supporter");
 
     for (const doc of DOCUMENTS) {
-      expect(tierBesideDocument(doc.name), `tier beside "${doc.name}"`).toBe(doc.tier);
+      const row = screen.getByText(doc.name).closest("li")!;
+      expect(row.querySelector("button")?.textContent, `tier beside "${doc.name}"`).toBe(TIER_WORDS[doc.tier]);
     }
   });
 });

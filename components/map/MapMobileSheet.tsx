@@ -44,10 +44,10 @@ export default function MapMobileSheet({
       <div className="px-4 pt-2 pb-3">
         <div data-tour="map-inspect" className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#2563EB]/50">
+            <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB]">
               Map Discovery
             </div>
-            <div className="mt-1 truncate text-[12px] font-medium text-[#0C1B33]/75">
+            <div className="mt-1 truncate text-[14px] font-medium text-[#0C1B33]">
               {snapshotLabel}
             </div>
           </div>
@@ -56,7 +56,7 @@ export default function MapMobileSheet({
             <button
               type="button"
               onClick={() => setIsExpanded((value) => !value)}
-              className="flex h-10 w-10 items-center justify-center border border-[#0C1B33]/12 bg-white text-[#0C1B33]/55 transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+              className="flex h-10 w-10 items-center justify-center border border-[#0C1B33]/12 bg-white text-[#4F5B70] transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB]"
               aria-label={isExpanded ? "Minimize quick filters" : "Show quick filters"}
               title={isExpanded ? "Minimize" : "Quick filters"}
             >
@@ -70,7 +70,7 @@ export default function MapMobileSheet({
             <button
               type="button"
               onClick={advancedAction}
-              className="flex h-10 w-10 items-center justify-center border border-[#0C1B33]/12 bg-white text-[#0C1B33]/55 transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+              className="flex h-10 w-10 items-center justify-center border border-[#0C1B33]/12 bg-white text-[#4F5B70] transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB]"
               aria-label={onShowAdvanced ? "Show advanced map controls" : "Open map legend"}
               title={onShowAdvanced ? "Advanced controls" : "Legend"}
             >
@@ -97,12 +97,12 @@ export default function MapMobileSheet({
                     : "border-[#0C1B33]/12 bg-white text-[#0C1B33] hover:border-[#2563EB]/40"
                 }`}
               >
-                <span className="block font-mono-bureau text-[10px] uppercase tracking-[0.12em]">
+                <span className="block font-mono-bureau text-[12px] uppercase tracking-[0.06em]">
                   {preset.label}
                 </span>
                 <span
-                  className={`mt-1 block text-[10px] leading-snug ${
-                    isActive ? "text-white/75" : "text-[#0C1B33]/45"
+                  className={`mt-1 block text-[13px] leading-snug ${
+                    isActive ? "text-white" : "text-[#4F5B70]"
                   }`}
                 >
                   {preset.description}
@@ -117,7 +117,7 @@ export default function MapMobileSheet({
           type="button"
           onClick={onGenerateSnapshot}
           disabled={isGeneratingSnapshot}
-          className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 bg-[#0C1B33] px-4 py-3 font-mono-bureau text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2563EB] disabled:cursor-not-allowed disabled:bg-[#0C1B33]/45"
+          className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 bg-[#0C1B33] px-4 py-3 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#2563EB] disabled:cursor-not-allowed disabled:bg-[#0C1B33]/45"
         >
           {isGeneratingSnapshot && <Loader2 size={16} strokeWidth={1.8} className="animate-spin" />}
           {isGeneratingSnapshot ? "Generating Snapshot" : "Generate Location Snapshot"}

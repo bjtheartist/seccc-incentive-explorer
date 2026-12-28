@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { waitForMapIdle } from "./map-ready";
+import { clearPathToMap, waitForMapIdle } from "./map-ready";
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
 
@@ -45,6 +45,7 @@ async function openMapOnPhone(page: Page) {
   // exactly what made this flaky under CI runner load: the same pixel
   // sometimes resolves a different geographic point depending on timing.
   await waitForMapIdle(page, 30000);
+  await clearPathToMap(page);
 }
 
 test("tapping the map on a phone opens the location dossier fully below the search bar", async ({

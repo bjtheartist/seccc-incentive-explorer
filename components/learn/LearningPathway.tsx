@@ -449,10 +449,10 @@ export default function LearningPathway() {
         </div>
       </div>
 
-      {/* Sticky module tabs + progress. top-14 clears the site header. */}
+      {/* Sticky module tabs + progress. top-[68px] clears the site header. */}
       <nav
         aria-label="Pathway modules"
-        className="sticky top-14 z-30 border-b border-[#0C1B33]/10 bg-[#FAF9F6]/95 backdrop-blur-md"
+        className="sticky top-[68px] z-30 border-b border-[#0C1B33]/10 bg-[#FAF9F6]/95 backdrop-blur-md"
       >
         <div className="container mx-auto max-w-3xl px-6 py-3 flex items-center gap-4">
           <div className="flex items-center gap-4 overflow-x-auto min-w-0">

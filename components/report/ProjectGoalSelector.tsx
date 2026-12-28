@@ -61,14 +61,14 @@ export function ProjectGoalSelector({
   return (
     <fieldset disabled={disabled}>
       <div className="mb-3 flex items-baseline justify-between gap-4">
-        <legend className="font-mono-bureau text-[10px] uppercase tracking-[0.2em] text-[#0C1B33]/50">
+        <legend className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
           {label}
         </legend>
-        <span className="font-mono-bureau text-[8px] uppercase tracking-[0.14em] text-[#0C1B33]/30">
+        <span className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
           {selectedGoals.length}/{displayCap}{required ? " selected" : ""}
         </span>
       </div>
-      <p className="mb-3 text-[12px] leading-relaxed text-[#0C1B33]/45">
+      <p className="mb-3 text-[14px] leading-relaxed text-[#4F5B70]">
         {helper}
       </p>
 
@@ -83,8 +83,8 @@ export function ProjectGoalSelector({
                 selected
                   ? "border-[#2563EB]/50 bg-[#EFF3FB] text-[#0C1B33]"
                   : unavailable || disabled
-                    ? "cursor-not-allowed border-[#0C1B33]/6 bg-[#0C1B33]/[0.015] text-[#0C1B33]/25"
-                    : "cursor-pointer border-[#0C1B33]/10 bg-white text-[#0C1B33]/55 hover:border-[#0C1B33]/20"
+                    ? "cursor-not-allowed border-[#0C1B33]/6 bg-[#0C1B33]/[0.015] text-[#4F5B70]"
+                    : "cursor-pointer border-[#0C1B33]/10 bg-white text-[#4F5B70] hover:border-[#0C1B33]/20"
               }`}
             >
               <input
@@ -105,7 +105,7 @@ export function ProjectGoalSelector({
               >
                 {selected && <Check className="h-3 w-3" />}
               </span>
-              <span className="text-[12px] font-medium leading-snug">{option.label}</span>
+              <span className="text-[14px] font-medium leading-snug">{option.label}</span>
             </label>
           );
         })}
@@ -113,7 +113,7 @@ export function ProjectGoalSelector({
 
       {selectedGoals.includes("other") && (
         <label className="mt-4 block">
-          <span className="mb-2 block font-mono-bureau text-[9px] uppercase tracking-[0.16em] text-[#0C1B33]/45">
+          <span className="mb-2 block font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
             Describe the other goal
           </span>
           <textarea
@@ -123,16 +123,16 @@ export function ProjectGoalSelector({
             rows={3}
             maxLength={240}
             placeholder="For example: prepare a commercial kitchen for shared use."
-            className="w-full resize-y border border-[#0C1B33]/15 bg-white px-3.5 py-3 text-[13px] leading-relaxed text-[#0C1B33] outline-none placeholder:text-[#0C1B33]/30 focus:border-[#2563EB] disabled:opacity-55"
+            className="w-full resize-y border border-[#0C1B33]/15 bg-white px-3.5 py-3 text-[15px] leading-relaxed text-[#0C1B33] outline-none placeholder:text-[#0C1B33]/30 focus:border-[#2563EB] disabled:opacity-55"
           />
-          <span className="mt-1 block text-right font-mono-bureau text-[8px] text-[#0C1B33]/25">
+          <span className="mt-1 block text-right font-mono-bureau text-[12px] text-[#4F5B70]">
             {customGoal.length}/240
           </span>
         </label>
       )}
 
       {atLimit && (
-        <p className="mt-2 text-[10px] leading-relaxed text-[#0C1B33]/40">
+        <p className="mt-2 text-[13px] leading-relaxed text-[#4F5B70]">
           {displayCap} goal{displayCap === 1 ? "" : "s"} selected. Remove one to choose another.
         </p>
       )}

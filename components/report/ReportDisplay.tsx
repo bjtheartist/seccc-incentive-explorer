@@ -72,9 +72,15 @@ import {
   PreparationCostBadge,
   parseDocumentCostLine,
 } from "@/components/report/PreparationCostBadge";
+import { REPORT_PARTS } from "@/components/report/PersonaReportChrome";
 import { PersonaChips } from "@/components/report/PersonaChips";
-import { applyPersonaLens, guidepostPartForSection, type GuidepostPart } from "@/lib/report-personas";
+import { applyPersonaLens, guidepostPartForSection, visiblePersonaProgramItems, type GuidepostPart } from "@/lib/report-personas";
+import { startHereActionsInOrder } from "@/lib/start-here";
 import { ContactSheet } from "@/components/report/ContactSheet";
+import { DocumentsToGather } from "@/components/report/DocumentsToGather";
+import { SiteStandingFacts } from "@/components/report/SiteStandingFacts";
+import { buildContactSheetRows } from "@/lib/report-contact-sheet";
+import { buildProgramLinkedDocumentsToGather } from "@/lib/report-documents-to-gather";
 import { ContactSheetPointerRow } from "@/components/report/ContactSheetPointerRow";
 import { ProgramCardExtras } from "@/components/report/ProgramCardExtras";
 import { ProgramRoutingCard, ProgramRoutingViewNote } from "@/components/report/ProgramRoutingCard";
@@ -88,7 +94,9 @@ import {
   isRealPersona,
   PersonaAlsoAtAddress,
   PersonaGoalProgram,
-  PersonaExecutiveSummary,
+  PersonaDisclosure,
+  PersonaProgramNames,
+  PersonaSummaryNumbers,
   PersonaGuidepostBand,
   PersonaReportFooter,
   PersonaReportHeader,
@@ -96,8 +104,6 @@ import {
 import {
   PersonaNeighborhoodSupplement,
   PersonaProgramSupplements,
-  personaContactSectionNumber,
-  personaProgramSupplementCount,
 } from "@/components/report/PersonaSectionSupplements";
 import { BriefStageAsk } from "@/components/report/BriefStageAsk";
 import { BriefPage } from "@/components/report/BriefPage";
@@ -182,15 +188,15 @@ function VerdictPartnerStrip({
       className="mb-12 border border-[#0C1B33]/10 bg-[#EFF3FB]/70 px-5 py-4 print:hidden"
     >
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <span className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#2563EB]">
+        <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB]">
           Local support to explore
         </span>
-        <span className="text-[12px] text-[#0C1B33]/50">
+        <span className="text-[14px] text-[#4F5B70]">
           {items.length} organization{items.length !== 1 ? "s" : ""} selected for this location
         </span>
         <a
           href="#your-support-network"
-          className="ml-auto font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/45 hover:text-[#2563EB] transition-colors"
+          className="ml-auto font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] hover:text-[#2563EB] transition-colors"
         >
           See all ↓
         </a>
@@ -204,7 +210,7 @@ function VerdictPartnerStrip({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => onPartnerClick(item)}
-              className="inline-flex items-center gap-1.5 bg-white border border-[#0C1B33]/12 px-3 py-1.5 text-[12px] text-[#0C1B33]/75 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
+              className="inline-flex items-center gap-1.5 bg-white border border-[#0C1B33]/12 px-3 py-1.5 text-[14px] text-[#0C1B33] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
             >
               {item.label}
               <ExternalLink className="w-3 h-3 opacity-40" />
@@ -212,7 +218,7 @@ function VerdictPartnerStrip({
           ) : (
             <span
               key={item.label}
-              className="inline-flex items-center bg-white border border-[#0C1B33]/12 px-3 py-1.5 text-[12px] text-[#0C1B33]/70"
+              className="inline-flex items-center bg-white border border-[#0C1B33]/12 px-3 py-1.5 text-[14px] text-[#0C1B33]"
             >
               {item.label}
             </span>
@@ -456,12 +462,29 @@ export function ReportDisplay({
   );
   const boardPersona = showPersonaLens && isRealPersona(persona) ? persona : null;
   const showPersonaView = boardPersona !== null;
+  // The band leads with the first step this reader's board can back up: one
+  // about a program the lens filtered out would contradict the list below it.
+  const bandReport = useMemo(() => {
+    if (!boardPersona || boardPersona === "looking" || !lensed.startHere) return null;
+    const visible = new Set(visiblePersonaProgramItems(lensed).map((item) => item.programId));
+    const primary = startHereActionsInOrder(lensed.startHere).find(
+      (action) => !action.programId || visible.has(action.programId),
+    );
+    return primary ? { ...lensed, startHere: { ...lensed.startHere, primary } } : null;
+  }, [boardPersona, lensed]);
+  const showStartHereBand = bandReport !== null;
+  const showsDocuments =
+    boardPersona !== null &&
+    boardPersona !== "looking" &&
+    boardPersona !== "developer" &&
+    buildProgramLinkedDocumentsToGather(lensed).length > 0;
+  const startHereHelper = useMemo(() => {
+    const row = buildContactSheetRows(lensed, persona).find((entry) => entry.kind === "organization" && entry.phone);
+    return row?.phone ? { name: row.name, phone: row.phone } : undefined;
+  }, [lensed, persona]);
   // Tracks the last guidepost PART band emitted by the section-render loop
   // below — see the live fork (app/report/page.tsx) for the full rationale.
   let guidepostBandTracker: GuidepostPart | null = boardPersona === "looking" ? 1 : null;
-  // Running count of NUMBERED sections/mounts the persona board has actually
-  // rendered — see the live fork (app/report/page.tsx) for the full rationale.
-  let personaSectionCounter = boardPersona === "looking" ? 1 : 0;
 
   // ── TOC ──
   // Gate finding 19: id-first (see app/report/page.tsx's fuller rationale)
@@ -479,22 +502,27 @@ export function ReportDisplay({
    *  `lensed.sections`). Identical to sectionToAnchor since gate finding
    *  19 (both are id-first); kept as a separate name for readability. */
   const sectionStateKey = (section: ReportSection) => sectionToAnchor(section);
-  const personaProgramsAnchor =
-    lensed.sections?.find(
-      (section) => !section.collapsedByPersona && section.guidepostBucket === "programs",
-    )
-      ? sectionToAnchor(
-          lensed.sections.find(
-            (section) => !section.collapsedByPersona && section.guidepostBucket === "programs",
-          )!,
-        )
-      : "";
 
   // Guidepost band (spec v2 visual law) — see the live fork
   // (app/report/page.tsx) for the full rationale.
-  const renderGuidepostBand = (part: GuidepostPart) => (
-    <PersonaGuidepostBand key={`guidepost-part-${part}`} part={part} />
-  );
+  // Mirrors the bands the section loop below renders, so the section links
+  // (drawn first, in the rail) only point at parts that exist.
+  const shownGuidepostParts = new Set<GuidepostPart>();
+  if (boardPersona) {
+    shownGuidepostParts.add(3);
+    if (boardPersona === "looking") {
+      shownGuidepostParts.add(1);
+      shownGuidepostParts.add(2);
+    }
+    for (const section of lensed.sections ?? []) {
+      if (section.collapsedByPersona || isSupportOrganizationSectionTitle(section.title)) continue;
+      const part = guidepostPartForSection(section, persona);
+      if (part !== null) shownGuidepostParts.add(part);
+    }
+  }
+  const renderGuidepostBand = (part: GuidepostPart) => {
+    return <PersonaGuidepostBand key={`guidepost-part-${part}`} part={part} />;
+  };
 
   // TOC derives from the LENSED report (spec v2 build order item 3): a
   // persona-reordered body with a canonical-order TOC pointed readers at the
@@ -828,15 +856,15 @@ export function ReportDisplay({
   const priorityBadge: Record<string, { label: string; classes: string }> = {
     high: {
       label: "High Priority",
-      classes: "bg-[#0C1B33]/[0.06] text-[#0C1B33]/60 border border-[#0C1B33]/10",
+      classes: "bg-[#0C1B33]/[0.06] text-[#4F5B70] border border-[#0C1B33]/10",
     },
     medium: {
       label: "Medium",
-      classes: "bg-[#0C1B33]/[0.03] text-[#0C1B33]/40 border border-[#0C1B33]/8",
+      classes: "bg-[#0C1B33]/[0.03] text-[#4F5B70] border border-[#0C1B33]/8",
     },
     low: {
       label: "Low",
-      classes: "bg-[#0C1B33]/[0.02] text-[#0C1B33]/30 border border-[#0C1B33]/5",
+      classes: "bg-[#0C1B33]/[0.02] text-[#4F5B70] border border-[#0C1B33]/5",
     },
   };
 
@@ -911,9 +939,172 @@ export function ReportDisplay({
   return (
     <motion.div {...fadeIn}>
       {/* ── Outer wrapper: off-white background ── */}
-      <div className={`report-document ${compact ? "bg-transparent py-0 px-0" : "bg-[#F5F5F0] py-4 sm:py-8 px-2 sm:px-6"} print:bg-white print:p-0`}>
+      <div className={`report-document ${compact ? "bg-transparent py-0 px-0" : "bg-[#EDF0F4] py-4 px-0 min-[721px]:py-10 min-[721px]:px-6"} print:bg-white print:p-0`}>
+        <div className={compact ? "" : "mx-auto flex max-w-[850px] flex-col gap-4 lg:grid lg:max-w-[1172px] lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-9 print:block print:max-w-none"}>
+        {/* ── Action rail (outside the document). First in reading order, right column on desktop. ── */}
+        <div className={`report-actions min-w-0 px-4 print:hidden min-[721px]:px-0 lg:sticky lg:top-[92px] lg:col-start-2 lg:row-start-1 ${compact ? "hidden" : ""}`}>
+          <div className="facade-rail">
+            <ReportActionButtons
+              report={report}
+              wizardState={reportWizardState}
+              isDrawnAreaReport={isDrawnAreaReport}
+              linkCopied={linkCopied}
+              onDownload={handlePrint}
+              onSave={handleSaveReport}
+              onEmail={handleEmailReportClick}
+              onShare={handleShareReport}
+              afterSave={(
+                <>
+                  <StartPreparationPacketButton
+                    report={report}
+                    wizardState={reportWizardState}
+                    source={`${analyticsSource}_report_actions`}
+                    className="w-full sm:w-auto px-8 py-3.5 shadow-md"
+                  />
+                  {/* Saved-report surface only — section 3.6. /report has
+                      never carried this control; adding it there is a
+                      visible change and a separate decision. */}
+                  {showWatchAreaAction &&
+                    report.metadata?.lat != null &&
+                    report.metadata?.lon != null && (
+                      <WatchAreaButton
+                        lat={report.metadata.lat}
+                        lon={report.metadata.lon}
+                        label={report.metadata?.address || report.title}
+                        callbackUrl={`/map?lat=${report.metadata.lat}&lon=${report.metadata.lon}&label=${encodeURIComponent(report.metadata?.address || report.title)}`}
+                        variant="action"
+                      />
+                    )}
+                </>
+              )}
+              afterEmail={<VacancySpreadsheetCsvCtaButton vacancy={vacancy} />}
+              // The Brief: a one-page, forwardable summary, on a real persona lens only.
+              afterShare={
+                showPersonaLens && persona !== DEFAULT_PERSONA && reportWizardState && (
+              <button
+                onClick={() => setBriefState((prev) => ({ ...prev, askOpen: true }))}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                Build My Brief
+              </button>
+            )
+              }
+            />
+            {!compact && onCompare && !compareMode && (
+              <button
+                onClick={onCompare}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                Compare Another Address
+              </button>
+            )}
+            {/* Refine intentionally lives only in the top value panel — it
+                previously competed with 8 same-weight buttons here (audit
+                RF5). PR #49's refine_clicked keeps firing from the panel
+                with location "banner"; "action_row" retires with the button. */}
+            <button
+              onClick={onStartOver}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              {isInstantMode ? "New Search" : "Start Over"}
+            </button>
+          </div>
+
+          {shownGuidepostParts.size > 0 && (
+            <nav aria-label="Report sections" className="mt-5 hidden border-t border-[#0C1B33]/15 lg:block">
+              {[
+                ...(showStartHereBand ? [{ href: "#start-here", label: "Start here" }] : []),
+                ...REPORT_PARTS.filter(({ part }) => part < 3 && shownGuidepostParts.has(part)).map(({ part, label }) => ({ href: `#report-part-${part}`, label })),
+                ...(showsDocuments ? [{ href: "#document-readiness", label: "Document readiness" }] : []),
+                ...REPORT_PARTS.filter(({ part }) => part === 3 && shownGuidepostParts.has(part)).map(({ part, label }) => ({ href: `#report-part-${part}`, label })),
+              ].map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="block border-b border-[#0C1B33]/15 py-2.5 text-[15px] text-[#0C1B33] transition-colors hover:text-[#2563EB]"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )}
+
+          {/* Compare address input */}
+          {compareMode && !compareGeoResult && (
+            <div className="mt-5 mx-auto max-w-md">
+              <label className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-2">
+                Enter a second address to compare
+              </label>
+              <div className="flex gap-2 lg:flex-col">
+                <input
+                  type="text"
+                  value={compareAddressInput || ""}
+                  onChange={(e) => setCompareAddressInput?.(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === "Enter") onCompareGeocode?.(); }}
+                  placeholder="e.g. 200 N LaSalle St, Chicago"
+                  className="min-w-0 flex-1 px-4 py-3 bg-white border border-[#0C1B33]/15 text-[13px] text-[#0C1B33] placeholder:text-[#0C1B33]/25 focus:outline-none focus:border-[#0C1B33]/30 font-mono-bureau"
+                />
+                <button
+                  onClick={onCompareGeocode}
+                  disabled={compareGeocoding || !compareAddressInput?.trim()}
+                  className="flex items-center justify-center px-5 py-3 bg-[#0C1B33] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase hover:bg-[#0C1B33]/80 transition-colors disabled:opacity-30 cursor-pointer"
+                >
+                  {compareGeocoding ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Search className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* R1 finding 1: a failed comparison generation used to say nothing
+              at all. It says so here, and offers the same lookup again — which
+              re-arms the comparison generation effect on the same address. */}
+          {compareMode && comparisonFailed && (
+            <div
+              data-testid="comparison-generation-error"
+              className="mt-5 mx-auto max-w-md border border-[#0C1B33]/15 bg-white px-4 py-3"
+            >
+              <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
+                {REPORT_GENERATION_FAILURE_COPY.comparison.eyebrow}
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#4F5B70]">
+                {REPORT_GENERATION_FAILURE_COPY.comparison.body}
+              </p>
+              <button
+                type="button"
+                onClick={onCompareGeocode}
+                disabled={compareGeocoding}
+                className="mt-3 inline-flex min-h-9 items-center bg-[#2563EB] px-3 py-2 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-40"
+              >
+                {REPORT_GENERATION_FAILURE_COPY.comparison.retryLabel}
+              </button>
+            </div>
+          )}
+
+          {/* Compare loading state */}
+          {compareMode && compareGeoResult && !compareGeoResult && (
+            <div className="mt-5 text-center">
+              <div className="flex gap-1.5 justify-center mb-2">
+                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" />
+                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" style={{ animationDelay: "0.2s" }} />
+                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" style={{ animationDelay: "0.4s" }} />
+              </div>
+              <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
+                Generating comparison report...
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0">
         {/* ── Document ── */}
-        <div className={`mx-auto ${compact ? "max-w-none" : "max-w-[850px]"} bg-white shadow-xl print:shadow-none`}>
+        <div className="bg-white shadow-[0_40px_90px_-50px_rgba(12,27,51,0.6)] print:shadow-none">
           {/* ── Cover / Header Bar ── */}
           {boardPersona ? (
             <PersonaReportHeader
@@ -923,13 +1114,13 @@ export function ReportDisplay({
               compact={compact}
             />
           ) : (
-          <div className={`report-cover bg-[#0C1B33] ${compact ? "px-4 pt-6 pb-5" : "px-5 sm:px-12 md:px-16 pt-12 pb-10"}`}>
+          <div className={`report-cover bg-[#0C1B33] ${compact ? "px-4 pt-6 pb-5" : "px-5 pb-10 pt-9 sm:px-11 sm:pt-11"}`}>
             {isInstantMode && (
-              <p className="font-mono-bureau text-[9px] tracking-[0.35em] uppercase text-white/50 mb-2">
+              <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#C3CFE6] mb-2">
                 Location Snapshot
               </p>
             )}
-            <p className="font-mono-bureau text-[9px] tracking-[0.35em] uppercase text-white/40 mb-5">
+            <p className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#C3CFE6] mb-5">
               Chicago Site Incentive Map
             </p>
             <h1 className={`font-editorial ${compact ? "text-xl sm:text-2xl" : "text-3xl sm:text-4xl lg:text-[42px]"} text-white leading-tight mb-3`}>
@@ -938,12 +1129,19 @@ export function ReportDisplay({
                 : report.title}
             </h1>
             {report.subtitle && (
-              <p className="text-white/50 text-[15px] leading-relaxed max-w-xl mb-6">
+              <p className="text-[#C3CFE6] text-[15px] leading-relaxed max-w-xl mb-6">
                 {report.subtitle}
               </p>
             )}
             <div className="w-10 h-[3px] bg-white/30" />
           </div>
+          )}
+
+          {boardPersona && (
+            <PersonaSummaryNumbers report={boardPersona === "looking" ? report : lensed} compact={compact} />
+          )}
+          {bandReport && (
+            <StartHereCard report={bandReport} source={analyticsSource} band supportContact={startHereHelper} />
           )}
 
           <DrawnAreaScopeUnavailableBanner scope={vacancySpreadsheetScope} />
@@ -983,7 +1181,7 @@ export function ReportDisplay({
           {showPersonaLens && !showPersonaView && !compact && isFramedPersonaLink && persona !== DEFAULT_PERSONA && (
             <div
               data-testid="framed-persona-notice"
-              className="px-5 sm:px-12 md:px-16 py-2.5 border-b border-[#0C1B33]/8 bg-[#EFF3FB] text-[11px] text-[#0C1B33]/70 flex items-center gap-2 print:hidden"
+              className="px-5 sm:px-11 py-2.5 border-b border-[#0C1B33]/8 bg-[#EFF3FB] text-[14px] text-[#0C1B33] flex items-center gap-2 print:hidden"
             >
               <span>
                 Viewing as <strong className="font-semibold">{personaLabel(persona)}</strong> — the
@@ -992,7 +1190,7 @@ export function ReportDisplay({
               <button
                 type="button"
                 onClick={() => handlePersonaSelect(DEFAULT_PERSONA)}
-                className="font-mono-bureau text-[9px] tracking-[0.1em] uppercase text-[#2563EB] hover:underline cursor-pointer"
+                className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] hover:underline cursor-pointer"
               >
                 Switch to All for everything
               </button>
@@ -1001,39 +1199,39 @@ export function ReportDisplay({
 
           {/* ── Metadata Row ── */}
           {!showPersonaView && (
-          <div className={`report-meta ${compact ? "px-4 py-3" : "px-5 sm:px-12 md:px-16 py-5"} border-b border-[#0C1B33]/8 flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-3`}>
+          <div className={`report-meta ${compact ? "px-4 py-3" : "px-5 sm:px-11 py-5"} border-b border-[#0C1B33]/8 flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-3`}>
             <div>
-              <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-0.5">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-0.5">
                 Date
               </span>
-              <span className="text-[#0C1B33] text-[13px]">
+              <span className="text-[#0C1B33] text-[15px]">
                 {formattedDate}
               </span>
             </div>
             <div>
-              <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-0.5">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-0.5">
                 Report Type
               </span>
-              <span className="text-[#0C1B33] text-[13px]">
+              <span className="text-[#0C1B33] text-[15px]">
                 {reportTypeLabels[report.reportType] || report.reportType}
               </span>
             </div>
             {report.metadata?.address && (
               <div>
-                <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-0.5">
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-0.5">
                   Address
                 </span>
-                <span className="text-[#0C1B33] text-[13px]">
+                <span className="text-[#0C1B33] text-[15px]">
                   {report.metadata.address}
                 </span>
               </div>
             )}
             {report.metadata?.industry && (
               <div>
-                <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-0.5">
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-0.5">
                   Industry
                 </span>
-                <span className="text-[#0C1B33] text-[13px]">
+                <span className="text-[#0C1B33] text-[15px]">
                   {report.metadata.industry}
                 </span>
               </div>
@@ -1044,10 +1242,10 @@ export function ReportDisplay({
               customGoal: report.metadata?.customGoal,
             }).length > 0 && (
               <div>
-                <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-0.5">
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-0.5">
                   Project Goals
                 </span>
-                <span className="text-[#0C1B33] text-[13px]">
+                <span className="text-[#0C1B33] text-[15px]">
                   {selectedProjectGoalLabels({
                     projectGoals: report.metadata?.projectGoals,
                     projectType: report.metadata?.projectType,
@@ -1058,23 +1256,23 @@ export function ReportDisplay({
             )}
             {report.metadata?.corridorLabel && (
               <div>
-                <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-0.5">
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-0.5">
                   Geography
                 </span>
-                <span className="text-[#0C1B33] text-[13px]">
+                <span className="text-[#0C1B33] text-[15px]">
                   {report.metadata.corridorLabel}
                 </span>
               </div>
             )}
             {report.metadata?.zoneClass && (
               <div>
-                <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/30 block mb-0.5">
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-0.5">
                   Zoning
                 </span>
-                <span className="text-[#0C1B33] text-[13px]">
+                <span className="text-[#0C1B33] text-[15px]">
                   {report.metadata.zoneClass}
                   {report.metadata.zoneType && (
-                    <span className="text-[#0C1B33]/40"> ({report.metadata.zoneType})</span>
+                    <span className="text-[#4F5B70]"> ({report.metadata.zoneType})</span>
                   )}
                 </span>
               </div>
@@ -1103,22 +1301,22 @@ export function ReportDisplay({
                 A saved report leaves the support organizations in their
                 section, where they have always been. ── */}
           {elevateSupportNetwork && !showPersonaView && supportItems.length > 0 && !compact && (
-            <div className="px-5 sm:px-12 md:px-16 py-5 border-b border-[#0C1B33]/8 bg-[#FAF9F6]">
+            <div className="px-5 sm:px-11 py-5 border-b border-[#0C1B33]/8 bg-[#FAF9F6]">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="min-w-0">
-                  <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#2563EB]/60 mb-1.5">
+                  <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] mb-1.5">
                     Local support organizations
                   </div>
                   <h2 className="font-editorial text-[22px] text-[#0C1B33] leading-snug">
                     {SUPPORT_ORGANIZATIONS_SECTION_TITLE}
                   </h2>
-                  <p className="text-[#0C1B33]/45 text-[13px] leading-relaxed mt-1.5 max-w-2xl">
+                  <p className="text-[#4F5B70] text-[15px] leading-relaxed mt-1.5 max-w-2xl">
                     {SUPPORT_ORGANIZATIONS_DESCRIPTION}
                   </p>
-                  <p className="text-[#0C1B33]/35 text-[11px] leading-relaxed mt-1.5 max-w-2xl">
+                  <p className="text-[#4F5B70] text-[14px] leading-relaxed mt-1.5 max-w-2xl">
                     {SUPPORT_ORGANIZATIONS_CAPACITY_NOTE}
                   </p>
-                  <p className="font-mono-bureau text-[9px] tracking-[0.08em] text-[#0C1B33]/30 mt-2 truncate">
+                  <p className="font-mono-bureau text-[12px] tracking-[0.08em] text-[#4F5B70] mt-2 truncate">
                     {supportItems.length} selected · {supportItems.slice(0, 3).map((item) => item.label).join(" · ")}
                     {supportItems.length > 3 ? " · more below" : ""}
                   </p>
@@ -1130,7 +1328,7 @@ export function ReportDisplay({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackSupportCtaClick(supportCtaItem)}
-                      className="inline-flex items-center justify-center gap-2 bg-[#0C1B33] text-white font-mono-bureau text-[9px] tracking-[0.14em] uppercase px-4 py-3 hover:bg-[#0C1B33]/80 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 bg-[#0C1B33] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-4 py-3 hover:bg-[#0C1B33]/80 transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       Visit {supportCtaItem.label}
@@ -1138,7 +1336,7 @@ export function ReportDisplay({
                   )}
                   <a
                     href="#your-support-network"
-                    className="inline-flex items-center justify-center gap-2 border border-[#0C1B33]/12 bg-white text-[#0C1B33]/55 font-mono-bureau text-[9px] tracking-[0.14em] uppercase px-4 py-3 hover:border-[#0C1B33]/25 hover:text-[#0C1B33] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 border border-[#0C1B33]/12 bg-white text-[#4F5B70] font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-4 py-3 hover:border-[#0C1B33]/25 hover:text-[#0C1B33] transition-colors"
                   >
                     See all organizations
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1150,8 +1348,8 @@ export function ReportDisplay({
 
           {/* ── Table of Contents ── */}
           {!showPersonaView && tocEntries.length > 0 && (
-            <nav className="px-5 sm:px-12 md:px-16 pt-8 pb-2">
-              <span className="font-mono-bureau text-[8px] tracking-[0.25em] uppercase text-[#0C1B33]/25 block mb-3">
+            <nav className="px-5 sm:px-11 pt-8 pb-2">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-3">
                 Contents
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1">
@@ -1161,10 +1359,10 @@ export function ReportDisplay({
                     href={`#${entry.anchor}`}
                     className="flex items-baseline gap-2 group py-0.5"
                   >
-                    <span className="font-mono-bureau text-[9px] text-[#0C1B33]/15 w-5 text-right flex-shrink-0">
+                    <span className="font-mono-bureau text-[12px] text-[#0C1B33]/15 w-5 text-right flex-shrink-0">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-mono-bureau text-[10px] tracking-[0.05em] text-[#0C1B33]/45 group-hover:text-[#0C1B33] transition-colors">
+                    <span className="font-mono-bureau text-[12px] tracking-[0.05em] text-[#4F5B70] group-hover:text-[#0C1B33] transition-colors">
                       {entry.label}
                     </span>
                   </a>
@@ -1175,7 +1373,7 @@ export function ReportDisplay({
 
           {/* ── Zoning Map ── */}
           {!showPersonaView && report.metadata?.lat != null && report.metadata?.lon != null && (
-            <div className="px-5 sm:px-12 md:px-16 pt-8">
+            <div className="px-5 sm:px-11 pt-8">
               <ReportZoningMap
                 lat={report.metadata.lat}
                 lon={report.metadata.lon}
@@ -1185,16 +1383,9 @@ export function ReportDisplay({
           )}
 
           {/* ── Report Body ── */}
-          <div className={`report-body ${compact ? "px-4 py-8" : "px-5 sm:px-12 md:px-16 py-14"}`}>
-            {showPersonaView && boardPersona && (
-              <>
-                {boardPersona === "looking" && renderGuidepostBand(1)}
-                <PersonaExecutiveSummary
-                  report={boardPersona === "looking" ? report : lensed}
-                  programsAnchor={personaProgramsAnchor}
-                  sectionNumber={boardPersona === "looking" ? "01" : undefined}
-                />
-              </>
+          <div className={`report-body ${compact ? "px-4 py-8" : showPersonaView ? "px-5 pb-11 sm:px-11" : "px-5 sm:px-11 py-14"}`}>
+            {boardPersona === "looking" && (
+              renderGuidepostBand(1)
             )}
             {/* ── Start Here (Phase B of the startHere consolidation): the
                 canonical one-action card, first content block in the body.
@@ -1206,7 +1397,7 @@ export function ReportDisplay({
             {/* ── Overview text ── */}
             {!showPersonaView && report.summary && (
               <div className="mb-12">
-                <p className="text-[#0C1B33]/60 text-[15px] leading-[1.8] max-w-prose">
+                <p className="text-[#4F5B70] text-[15px] leading-[1.8] max-w-prose">
                   {report.summary}
                 </p>
               </div>
@@ -1291,9 +1482,7 @@ export function ReportDisplay({
                 }
                 if (showPersonaView && section.collapsedByPersona) return [];
 
-                const sectionNumber = showPersonaView
-                  ? String(++personaSectionCounter).padStart(2, "0")
-                  : String(sectionIdx + sectionOffset + 1).padStart(2, "0");
+                const sectionNumber = String(sectionIdx + sectionOffset + 1).padStart(2, "0");
                 const sectionKey = sectionStateKey(section);
                 const guidepostPart = showPersonaView
                   ? guidepostPartForSection(section, persona)
@@ -1337,16 +1526,21 @@ export function ReportDisplay({
                 // one thing that genuinely differs between the surfaces —
                 // whether the head is an interactive control — is the only
                 // thing that is written twice.
-                const sectionHeading = (
+                const sectionHeading = showPersonaView ? (
+                  <h3 className="font-editorial text-[22px] leading-tight text-[#0C1B33]">{section.title}</h3>
+                ) : (
                   <>
-                    <span className={showPersonaView ? "font-mono-bureau text-[10px] text-[#2563EB]" : "font-editorial text-[28px] sm:text-[40px] leading-none text-[#0C1B33]/8"}>
+                    <span className="font-editorial text-[28px] sm:text-[40px] leading-none text-[#0C1B33]/8">
                       {sectionNumber}
                     </span>
-                    <h2 className={showPersonaView ? "font-editorial text-[15.5px] font-semibold normal-case tracking-normal text-[#0C1B33]" : "font-mono-bureau text-[11px] tracking-[0.2em] uppercase text-[#0C1B33]"}>
+                    <h2 className="font-editorial text-[26px] leading-tight text-[#0C1B33] sm:text-[32px]">
                       {section.title}
                     </h2>
                   </>
                 );
+                // The part heading right above already names these.
+                const hidePersonaHeading =
+                  showPersonaView && (isPersonaProgramSection || section.guidepostBucket === "siteFacts");
 
                 const sectionElement = (
                   <div
@@ -1355,17 +1549,18 @@ export function ReportDisplay({
                     data-persona-section-open={showPersonaView ? sectionOpen : undefined}
                     className={`report-section ${
                       showPersonaView
-                        ? "mb-0 border-b border-[#D8DDE6] py-4"
+                        ? hidePersonaHeading ? "" : "pb-2 pt-6"
                         : sectionOpen
                           ? "mb-14"
                           : "report-section-collapsed mb-6"
                     }`}
                   >
-                    {progressiveDisclosure ? (
+                    {hidePersonaHeading ? null : showPersonaView ? (
+                      <div className="mb-3">{sectionHeading}</div>
+                    ) : progressiveDisclosure ? (
                       <button
                         type="button"
                         onClick={() => {
-                          if (showPersonaView) return;
                           setExpandedSections((prev) => ({
                             ...prev,
                             [sectionKey]: !sectionOpen,
@@ -1382,25 +1577,25 @@ export function ReportDisplay({
                           });
                         }}
                         aria-expanded={sectionOpen}
-                        className={`section-head group mb-4 flex w-full items-baseline text-left ${showPersonaView ? "gap-2.5 cursor-default" : "gap-4 cursor-pointer print:cursor-auto"}`}
+                        className="section-head group mb-4 flex w-full items-baseline gap-4 text-left cursor-pointer print:cursor-auto"
                       >
                         {sectionHeading}
-                        {!showPersonaView && <span className="ml-auto font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-[#0C1B33]/30 group-hover:text-[#2563EB] transition-colors print:hidden">
+                        <span className="ml-auto font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] group-hover:text-[#2563EB] transition-colors print:hidden">
                           {sectionOpen
                             ? "Collapse"
                             : `Expand${section.items?.length ? ` · ${section.items.length}` : ""}`}
-                        </span>}
+                        </span>
                       </button>
                     ) : (
                       <>
-                        <div className={`flex items-baseline mb-4 ${showPersonaView ? "gap-2.5" : "gap-4"}`}>
+                        <div className="mb-4 flex items-baseline gap-4">
                           {sectionHeading}
                         </div>
-                        {!showPersonaView && <hr className="border-[#0C1B33]/8 mb-5" />}
+                        <hr className="border-[#0C1B33]/8 mb-5" />
                       </>
                     )}
 	                    {!showPersonaView && section.description && (
-	                      <p className="text-[#0C1B33]/35 text-[13px] leading-relaxed mb-6 max-w-prose">
+	                      <p className="text-[#4F5B70] text-[15px] leading-relaxed mb-6 max-w-prose">
 	                        {section.description}
 	                      </p>
 	                    )}
@@ -1408,7 +1603,7 @@ export function ReportDisplay({
                       isPersonaProgramSection &&
                       visibleSectionItems(section).length === 0 &&
                       section.description && (
-                        <p className="mb-4 max-w-prose text-[12.5px] leading-relaxed text-[#5A6478]">
+                        <p className="mb-4 mt-4 max-w-prose text-[15px] leading-relaxed text-[#4F5B70]">
                           {section.description}
                         </p>
                       )}
@@ -1418,7 +1613,7 @@ export function ReportDisplay({
                         <button
                           type="button"
                           onClick={handleOwnerOperatorExport}
-                          className="inline-flex items-center justify-center gap-2 bg-[#0C1B33] text-white font-mono-bureau text-[9px] tracking-[0.15em] uppercase px-4 py-2.5 hover:bg-[#0C1B33]/80 transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center gap-2 bg-[#0C1B33] text-white font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-4 py-2.5 hover:bg-[#0C1B33]/80 transition-colors cursor-pointer"
                         >
                           <FileText className="w-3.5 h-3.5" />
                           Download Owner / Operator CSV
@@ -1428,13 +1623,13 @@ export function ReportDisplay({
 
 	                    {section.table && section.table.rows.length > 0 && (
 	                      <div className="border border-[#0C1B33]/8 overflow-x-auto mb-8">
-	                        <table className="w-full min-w-[680px] text-left text-[12px]">
+	                        <table className="w-full min-w-[680px] text-left text-[14px]">
 	                          <thead className="bg-[#0C1B33]/[0.03]">
 	                            <tr>
 	                              {section.table.columns.map((column) => (
 	                                <th
 	                                  key={column}
-	                                  className="px-4 py-3 font-mono-bureau text-[8px] tracking-[0.16em] uppercase text-[#0C1B33]/35"
+	                                  className="px-4 py-3 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]"
 	                                >
 	                                  {column}
 	                                </th>
@@ -1449,8 +1644,8 @@ export function ReportDisplay({
 	                                    key={`${rowIndex}-${cellIndex}`}
 	                                    className={`px-4 py-3 align-top ${
 	                                      cellIndex === 0
-	                                        ? "font-medium text-[#0C1B33]/75"
-	                                        : "text-[#0C1B33]/45"
+	                                        ? "font-medium text-[#0C1B33]"
+	                                        : "text-[#4F5B70]"
 	                                    }`}
 	                                  >
 	                                    {cell}
@@ -1524,10 +1719,10 @@ export function ReportDisplay({
                     {sectionMatchesIdOrTitle(section, SECTION_IDS.incentiveZoneCoverage, "Incentive Zone Coverage & Program Interactions") && report.stackingAnalysis && (
                       <div className="mb-8">
                         <div className="mb-6 border-l-2 border-[#2563EB]/25 pl-4">
-                          <span className="font-mono-bureau text-[9px] uppercase tracking-[0.15em] text-[#0C1B33]/35">
+                          <span className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                             Mapped zone coverage
                           </span>
-                          <p className="mt-1 text-[13px] text-[#0C1B33]/60">
+                          <p className="mt-1 text-[15px] text-[#4F5B70]">
                             {report.stackingAnalysis.zoneCount} incentive zone{report.stackingAnalysis.zoneCount === 1 ? "" : "s"} intersect this address.
                           </p>
                         </div>
@@ -1535,35 +1730,35 @@ export function ReportDisplay({
                         {/* Program interaction table */}
                         {(report.stackingAnalysis.combinations.length > 0 || report.stackingAnalysis.rules.length > 0) && (
                           <div className="border border-[#0C1B33]/8 overflow-hidden">
-                            <table className="w-full text-[12px]">
+                            <table className="w-full text-[14px]">
                               <thead>
                                 <tr className="bg-[#0C1B33]/[0.03]">
-                                  <th className="text-left font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-[#0C1B33]/40 px-4 py-2.5">Programs</th>
-                                  <th className="text-left font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-[#0C1B33]/40 px-4 py-2.5 w-24">Next step</th>
-                                  <th className="text-left font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-[#0C1B33]/40 px-4 py-2.5 hidden sm:table-cell">What to confirm</th>
+                                  <th className="text-left font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] px-4 py-2.5">Programs</th>
+                                  <th className="text-left font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] px-4 py-2.5 w-24">Next step</th>
+                                  <th className="text-left font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] px-4 py-2.5 hidden sm:table-cell">What to confirm</th>
                                 </tr>
                               </thead>
                               <tbody className="divide-y divide-[#0C1B33]/5">
                                 {report.stackingAnalysis.combinations.map((combo, ci) => (
                                   <tr key={`combo-${ci}`}>
-                                    <td className="px-4 py-3 text-[#0C1B33]/70 font-medium">{combo.zones.join(" + ")}</td>
+                                    <td className="px-4 py-3 text-[#0C1B33] font-medium">{combo.zones.join(" + ")}</td>
                                     <td className="px-4 py-3">
-                                      <span className="font-mono-bureau text-[9px] tracking-[0.1em] uppercase text-[#0C1B33]/50 bg-[#0C1B33]/[0.04] px-2 py-0.5">
+                                      <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] bg-[#0C1B33]/[0.04] px-2 py-0.5">
                                         Verify
                                       </span>
                                     </td>
-                                    <td className="px-4 py-3 text-[#0C1B33]/40 hidden sm:table-cell">{combo.benefit}</td>
+                                    <td className="px-4 py-3 text-[#4F5B70] hidden sm:table-cell">{combo.benefit}</td>
                                   </tr>
                                 ))}
                                 {report.stackingAnalysis.rules.map((rule, ri) => (
                                   <tr key={`rule-${ri}`}>
-                                    <td className="px-4 py-3 text-[#0C1B33]/70 font-medium">{rule.programA} + {rule.programB}</td>
+                                    <td className="px-4 py-3 text-[#0C1B33] font-medium">{rule.programA} + {rule.programB}</td>
                                     <td className="px-4 py-3">
-                                      <span className="bg-[#0C1B33]/[0.04] px-2 py-0.5 font-mono-bureau text-[9px] uppercase tracking-[0.1em] text-[#0C1B33]/50">
+                                      <span className="bg-[#0C1B33]/[0.04] px-2 py-0.5 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                                         Verify
                                       </span>
                                     </td>
-                                    <td className="px-4 py-3 text-[#0C1B33]/40 hidden sm:table-cell">{rule.reason}</td>
+                                    <td className="px-4 py-3 text-[#4F5B70] hidden sm:table-cell">{rule.reason}</td>
                                   </tr>
                                 ))}
                               </tbody>
@@ -1576,7 +1771,10 @@ export function ReportDisplay({
                     {isRoutingProgramSection && visibleSectionItems(section).length > 0 && (
                       <ProgramRoutingViewNote />
                     )}
-                    {visibleSectionItems(section).length > 0 && (
+                    {showPersonaView && section.guidepostBucket === "siteFacts" && (
+                      <SiteStandingFacts report={report} title={section.title} items={visibleSectionItems(section)} />
+                    )}
+                    {visibleSectionItems(section).length > 0 && !(showPersonaView && section.guidepostBucket === "siteFacts") && (
                       <div className={isPersonaFactSection ? "grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3" : "space-y-0 divide-y divide-[#0C1B33]/5"}>
                         {visibleSectionItems(section).map((item, itemIdx) => {
                           const reportItem = item as ReportNavigationItem;
@@ -1593,10 +1791,8 @@ export function ReportDisplay({
                           // card. `programId` is set on every ReportItem
                           // programReportItem() builds, regardless of section.
                           const isProgramCardItem = Boolean(item.programId);
-                          const isPersonaProgramSibling =
-                            isPersonaProgramSection && itemIdx > 0;
-                          if (isPersonaProgramSibling && item.programId && !isRoutingProgramSection) {
-                            return <PersonaGoalProgram key={item.programId} item={item} />;
+                          if (isPersonaProgramSection && item.programId && !isRoutingProgramSection) {
+                            return <PersonaGoalProgram key={item.programId} item={item} defaultOpen={itemIdx === 0} />;
                           }
                           // review7 S20 (MEDIUM): the itemProgram/programById
                           // fallback removed — see ReportNavigationLinks.tsx's
@@ -1613,16 +1809,12 @@ export function ReportDisplay({
                           return (
                             <div
                               key={itemIdx}
-                              className={`report-item ${isPersonaFactSection ? "py-1" : "py-5 first:pt-0 sm:py-6"} ${
-                                isPersonaProgramSection && itemIdx === 0
-                                  ? "my-3 border-2 border-[#2563EB] bg-white px-4 sm:px-5"
-                                  : ""
-                              }`}
+                              className={`report-item ${isPersonaFactSection ? "py-1" : "py-5 first:pt-0 sm:py-6"}`}
                             >
                             <div className={`grid grid-cols-1 ${isPersonaFactSection ? "gap-1" : "gap-3"} ${hasSideValue && !isPersonaFactSection ? "sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:gap-x-10" : ""}`}>
                               {/* Left: label */}
                               <div className="flex-1 min-w-0">
-                                <span className={isPersonaFactSection ? "flex flex-wrap items-center gap-2 font-mono-bureau text-[9px] uppercase tracking-[0.14em] text-[#5A6478]" : "flex flex-wrap items-center gap-2 text-[#0C1B33] text-[13px] sm:text-[14px] font-semibold"}>
+                                <span className={isPersonaFactSection ? "flex flex-wrap items-center gap-2 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]" : `flex flex-wrap gap-2 text-[#0C1B33] ${isPersonaProgramSection ? "items-baseline font-editorial text-[21px] leading-snug" : "items-center text-[15px] font-semibold"}`}>
                                   {supportWebsiteUrl ? (
                                     <a
                                       href={supportWebsiteUrl}
@@ -1638,7 +1830,7 @@ export function ReportDisplay({
                                     item.label
                                   )}
                                   {item.level && (
-                                    <span className="font-mono-bureau text-[8px] sm:text-[9px] tracking-[0.15em] uppercase text-[#0C1B33]/25 ml-2 font-normal">
+                                    <span className="font-mono-bureau text-[12px] sm:text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] ml-2 font-normal">
                                       {item.level}
                                     </span>
                                   )}
@@ -1649,13 +1841,13 @@ export function ReportDisplay({
                                     {item.detail.split("\n").map((line, li) => {
                                       const { documentName, programs, cost } = parseDocumentCostLine(line);
                                       return (
-                                        <li key={li} className="flex items-start gap-2 text-[11px] sm:text-[12px] leading-relaxed">
+                                        <li key={li} className="flex items-start gap-2 text-[14px] sm:text-[14px] leading-relaxed">
                                           <span className="text-[#0C1B33]/15 mt-0.5 flex-shrink-0">&bull;</span>
-                                          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[#0C1B33]/55">
+                                          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[#4F5B70]">
                                             <span>{documentName}</span>
                                             {cost && <PreparationCostBadge signal={cost} label="Prep" />}
                                             {programs && (
-                                              <span className="text-[#0C1B33]/25 ml-1.5">— {programs}</span>
+                                              <span className="text-[#4F5B70] ml-1.5">— {programs}</span>
                                             )}
                                           </span>
                                         </li>
@@ -1663,7 +1855,7 @@ export function ReportDisplay({
                                     })}
                                   </ul>
                                 ) : !isPersonaFactSection && !isProgramCardItem && !hasGroupedDetail && item.detail ? (
-                                  <span className={`mt-1.5 block text-[12px] leading-[1.65] text-[#0C1B33]/50 sm:text-[13px] ${isSupportNetworkItem || isDeadlineItem || sectionMatchesIdOrTitle(section, CAPITAL_PARTNER_SECTION_ID, CAPITAL_PARTNER_SECTION_TITLE) ? "whitespace-pre-line" : ""}`}>
+                                  <span className={`mt-1.5 block text-[14px] leading-[1.65] text-[#4F5B70] sm:text-[15px] ${isSupportNetworkItem || isDeadlineItem || sectionMatchesIdOrTitle(section, CAPITAL_PARTNER_SECTION_ID, CAPITAL_PARTNER_SECTION_TITLE) ? "whitespace-pre-line" : ""}`}>
                                     {item.detail}
                                   </span>
                                 ) : null}
@@ -1671,7 +1863,7 @@ export function ReportDisplay({
 
                               {/* Right: value */}
                               {hasSideValue && (
-                                <span className={isPersonaFactSection ? "min-w-0 break-words text-[12.5px] leading-[1.45] text-[#0C1B33]" : "min-w-0 break-words font-mono-bureau text-[11px] leading-[1.7] text-[#0C1B33]/50 sm:text-[12px]"}>
+                                <span className={isPersonaFactSection ? "min-w-0 break-words text-[15px] leading-[1.45] text-[#0C1B33]" : "min-w-0 break-words font-mono-bureau text-[12px] leading-[1.7] text-[#4F5B70] sm:text-[12px]"}>
                                   {item.value}
                                 </span>
                               )}
@@ -1726,7 +1918,7 @@ export function ReportDisplay({
                             {!showPersonaView && !isSupportNetworkItem && (item.matchExplanation || item.url || hasNavigationLinks) && (
                               <Accordion type="single" collapsible className="mt-3 sm:mt-4">
                                 <AccordionItem value="program-review" className="border-none">
-                                  <AccordionTrigger className="py-2 hover:no-underline font-mono-bureau text-[9px] tracking-[0.1em] text-[#0C1B33]/40 uppercase">
+                                  <AccordionTrigger className="py-2 hover:no-underline font-mono-bureau text-[12px] tracking-[0.06em] text-[#4F5B70] uppercase">
                                     Program review details
                                   </AccordionTrigger>
                                   <AccordionContent className="report-eligibility pl-4 border-l border-[#0C1B33]/8 space-y-2">
@@ -1737,7 +1929,7 @@ export function ReportDisplay({
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         onClick={() => trackSectionLinkClick(section, item)}
-                                        className="inline-flex items-center gap-1.5 text-[11px] text-[#0C1B33]/50 hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide print-url"
+                                        className="inline-flex items-center gap-1.5 text-[12px] text-[#4F5B70] hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide print-url"
                                       >
                                         <ExternalLink className="w-3 h-3 flex-shrink-0" />
                                         More information
@@ -1759,6 +1951,7 @@ export function ReportDisplay({
                     {isPersonaProgramSection && personaAlsoSection && (
                       <PersonaAlsoAtAddress items={personaAlsoSection.items} />
                     )}
+                    {isPersonaProgramSection && <PersonaDisclosure />}
                     {sectionMatchesIdOrTitle(section, SECTION_IDS.zoningUseStartingPoint, "Zoning & Use Starting Point") && report.metadata?.zoneClass && (
                       <>
                         {/* Owner ruling A2: every view — the kitchen sink AND
@@ -1806,17 +1999,9 @@ export function ReportDisplay({
                           report={report}
                           lensedReport={lensed}
                           persona={boardPersona}
-                          firstSectionNumber={personaSectionCounter + 1}
                         />
                       )
                     : null;
-                if (isPersonaProgramSection && boardPersona) {
-                  personaSectionCounter += personaProgramSupplementCount(
-                    report,
-                    lensed,
-                    boardPersona,
-                  );
-                }
                 return [band, sectionElement, whoToCall, supplements].filter(Boolean);
               });
             })()}
@@ -1824,25 +2009,23 @@ export function ReportDisplay({
             {boardPersona === "looking" && (
               <>
                 {renderGuidepostBand(2)}
-                <WhatsNotablePanel report={report} sectionNumber="03" />
+                <PersonaProgramNames report={report} />
+                <PersonaDisclosure />
+                <WhatsNotablePanel report={report} />
                 {renderGuidepostBand(3)}
                 <ExploreByInterestPanel
                   report={report}
                   onSelectPersona={handlePersonaSelect}
-                  sectionNumber="04"
-                  fullPictureSectionNumber="05"
                 />
               </>
             )}
 
             {boardPersona && boardPersona !== "looking" && (
               <>
+                {!shownGuidepostParts.has(2) && <PersonaDisclosure />}
+                {showsDocuments && <DocumentsToGather report={lensed} />}
                 {renderGuidepostBand(3)}
-                <ContactSheet
-                  report={lensed}
-                  persona={boardPersona}
-                  sectionNumber={personaContactSectionNumber(personaSectionCounter)}
-                />
+                <ContactSheet report={lensed} persona={boardPersona} />
               </>
             )}
 
@@ -1875,18 +2058,18 @@ export function ReportDisplay({
                           {/* Content */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start sm:items-center gap-2 sm:gap-3 mb-1 flex-wrap">
-                              <span className="text-[#0C1B33] text-[13px] sm:text-[14px] font-semibold">
+                              <span className="text-[#0C1B33] text-[15px] sm:text-[14px] font-semibold">
                                 {action.label}
                               </span>
                               <span
-                                className={`font-mono-bureau text-[8px] tracking-[0.15em] uppercase px-2 py-0.5 rounded-sm ${badge.classes}`}
+                                className={`font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-2 py-0.5 rounded-sm ${badge.classes}`}
                               >
                                 {badge.label}
                               </span>
                               {action.preparationCost && <PreparationCostBadge signal={action.preparationCost} />}
                             </div>
                             {action.description && (
-                              <p className="text-[#0C1B33]/45 text-[13px] leading-relaxed">
+                              <p className="text-[#4F5B70] text-[15px] leading-relaxed">
                                 {action.description}
                               </p>
                             )}
@@ -1903,7 +2086,7 @@ export function ReportDisplay({
                       <span className="font-editorial text-[28px] sm:text-[40px] leading-none text-[#0C1B33]/8">
                         {sectionNumber}
                       </span>
-                      <h2 className="font-mono-bureau text-[11px] tracking-[0.2em] uppercase text-[#0C1B33]">
+                      <h2 className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33]">
                         Recommended Actions · {report.recommendedActions.length}
                       </h2>
                     </summary>
@@ -1916,7 +2099,7 @@ export function ReportDisplay({
                       <span className="font-editorial text-[28px] sm:text-[40px] leading-none text-[#0C1B33]/8">
                         {sectionNumber}
                       </span>
-                      <h2 className="font-mono-bureau text-[11px] tracking-[0.2em] uppercase text-[#0C1B33]">
+                      <h2 className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33]">
                         Recommended Actions
                       </h2>
                     </div>
@@ -1935,25 +2118,25 @@ export function ReportDisplay({
                       (report.sections?.length || 0) + sectionOffset + (report.recommendedActions && report.recommendedActions.length > 0 ? 2 : 1)
                     ).padStart(2, "0")}
                   </span>
-                  <h2 className="font-mono-bureau text-[11px] tracking-[0.2em] uppercase text-[#0C1B33]">
+                  <h2 className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#0C1B33]">
                     Data Sources
                   </h2>
                 </div>
                 <hr className="border-[#0C1B33]/8 mb-5" />
-                <p className="text-[#0C1B33]/35 text-[13px] leading-relaxed mb-5 max-w-prose">
+                <p className="text-[#4F5B70] text-[15px] leading-relaxed mb-5 max-w-prose">
                   This report cites the sources used to show mapped screening signals and location context.
                 </p>
                 <ul className="space-y-3">
                   {report.dataSources.map((src) => (
-                    <li key={src.id} className="text-[13px] leading-relaxed">
-                      <span className="text-[#0C1B33]/70 font-semibold">{src.label}</span>
-                      <span className="text-[#0C1B33]/40"> — {src.description}</span>
+                    <li key={src.id} className="text-[15px] leading-relaxed">
+                      <span className="text-[#0C1B33] font-semibold">{src.label}</span>
+                      <span className="text-[#4F5B70]"> — {src.description}</span>
                       {src.url && (
                         <a
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 ml-2 text-[11px] text-[#0C1B33]/40 hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide print-url"
+                          className="inline-flex items-center gap-1 ml-2 text-[12px] text-[#4F5B70] hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide print-url"
                         >
                           <ExternalLink className="w-2.5 h-2.5" />
                           Link
@@ -1967,59 +2150,59 @@ export function ReportDisplay({
 
             {/* ── Government Resources ── */}
             {!showPersonaView && <div className="mt-16 pt-8 border-t border-[#0C1B33]/8">
-              <span className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 block mb-5">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block mb-5">
                 Government Resources
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div>
-                  <p className="text-[#0C1B33]/70 text-[13px] font-semibold mb-1">City of Chicago</p>
-                  <p className="text-[#0C1B33]/40 text-[12px] leading-relaxed mb-1.5">
+                  <p className="text-[#0C1B33] text-[15px] font-semibold mb-1">City of Chicago</p>
+                  <p className="text-[#4F5B70] text-[14px] leading-relaxed mb-1.5">
                     Dept. of Planning &amp; Development
                   </p>
-                  <p className="text-[#0C1B33]/40 text-[11px] leading-relaxed">
+                  <p className="text-[#4F5B70] text-[14px] leading-relaxed">
                     <a href="tel:+13127444190" className="hover:text-[#0C1B33] transition-colors print-url">(312) 744-4190</a>
                   </p>
                   <a
                     href="https://www.chicago.gov/city/en/depts/dcd.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] text-[#0C1B33]/35 hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide mt-1 print-url"
+                    className="inline-flex items-center gap-1 text-[12px] text-[#4F5B70] hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide mt-1 print-url"
                   >
                     <ExternalLink className="w-2.5 h-2.5" />
                     chicago.gov/dcd
                   </a>
                 </div>
                 <div>
-                  <p className="text-[#0C1B33]/70 text-[13px] font-semibold mb-1">Cook County</p>
-                  <p className="text-[#0C1B33]/40 text-[12px] leading-relaxed mb-1.5">
+                  <p className="text-[#0C1B33] text-[15px] font-semibold mb-1">Cook County</p>
+                  <p className="text-[#4F5B70] text-[14px] leading-relaxed mb-1.5">
                     Bureau of Economic Development
                   </p>
-                  <p className="text-[#0C1B33]/40 text-[11px] leading-relaxed">
+                  <p className="text-[#4F5B70] text-[14px] leading-relaxed">
                     <a href="tel:+13126033070" className="hover:text-[#0C1B33] transition-colors print-url">(312) 603-3070</a>
                   </p>
                   <a
                     href="https://www.cookcountyil.gov/service/economic-development"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] text-[#0C1B33]/35 hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide mt-1 print-url"
+                    className="inline-flex items-center gap-1 text-[12px] text-[#4F5B70] hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide mt-1 print-url"
                   >
                     <ExternalLink className="w-2.5 h-2.5" />
                     cookcountyil.gov
                   </a>
                 </div>
                 <div>
-                  <p className="text-[#0C1B33]/70 text-[13px] font-semibold mb-1">State of Illinois</p>
-                  <p className="text-[#0C1B33]/40 text-[12px] leading-relaxed mb-1.5">
+                  <p className="text-[#0C1B33] text-[15px] font-semibold mb-1">State of Illinois</p>
+                  <p className="text-[#4F5B70] text-[14px] leading-relaxed mb-1.5">
                     Dept. of Commerce &amp; Economic Opportunity
                   </p>
-                  <p className="text-[#0C1B33]/40 text-[11px] leading-relaxed">
+                  <p className="text-[#4F5B70] text-[14px] leading-relaxed">
                     <a href="tel:+12178146732" className="hover:text-[#0C1B33] transition-colors print-url">(217) 814-6732</a>
                   </p>
                   <a
                     href="https://dceo.illinois.gov"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] text-[#0C1B33]/35 hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide mt-1 print-url"
+                    className="inline-flex items-center gap-1 text-[12px] text-[#4F5B70] hover:text-[#0C1B33] transition-colors font-mono-bureau tracking-wide mt-1 print-url"
                   >
                     <ExternalLink className="w-2.5 h-2.5" />
                     dceo.illinois.gov
@@ -2033,11 +2216,11 @@ export function ReportDisplay({
               <PersonaReportFooter report={report} />
             ) : (
             <div className="report-footer mt-8 pt-6 border-t border-dashed border-[#0C1B33]/15">
-              <p className="text-[#0C1B33]/35 text-[12px] leading-relaxed mb-2">
+              <p className="text-[#4F5B70] text-[14px] leading-relaxed mb-2">
                 This report was generated on {formattedDate} by Chicago
                 Incentive Explorer.
               </p>
-              <p className="text-[#0C1B33]/25 text-[11px] leading-relaxed">
+              <p className="text-[#4F5B70] text-[14px] leading-relaxed">
                 Program details, funding rounds, and eligibility rules change over
                 time. This is an informational tool &mdash; confirm eligibility
                 with program administrators.
@@ -2050,7 +2233,7 @@ export function ReportDisplay({
         {/* Persona switching remains available without becoming an extra
             section inside the closed R5 report paper. */}
         {showPersonaLens && showPersonaView && !compact && (
-          <div className="mx-auto mt-4 max-w-[850px] overflow-hidden bg-white shadow-sm print:hidden">
+          <div className="mt-4 overflow-hidden bg-white print:hidden">
             <PersonaChips
               persona={persona}
               onSelect={handlePersonaSelect}
@@ -2059,7 +2242,7 @@ export function ReportDisplay({
             {isFramedPersonaLink && persona !== DEFAULT_PERSONA && (
               <div
                 data-testid="framed-persona-notice"
-                className="flex items-center gap-2 border-t border-[#0C1B33]/8 bg-[#EFF3FB] px-5 py-2.5 text-[11px] text-[#0C1B33]/70 sm:px-12 md:px-16"
+                className="flex items-center gap-2 border-t border-[#0C1B33]/8 bg-[#EFF3FB] px-5 py-2.5 text-[14px] text-[#0C1B33] sm:px-11"
               >
                 <span>
                   Viewing as <strong className="font-semibold">{personaLabel(persona)}</strong> — the
@@ -2068,7 +2251,7 @@ export function ReportDisplay({
                 <button
                   type="button"
                   onClick={() => handlePersonaSelect(DEFAULT_PERSONA)}
-                  className="cursor-pointer font-mono-bureau text-[9px] uppercase tracking-[0.1em] text-[#2563EB] hover:underline"
+                  className="cursor-pointer font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#2563EB] hover:underline"
                 >
                   Switch to All for everything
                 </button>
@@ -2077,146 +2260,8 @@ export function ReportDisplay({
           </div>
         )}
 
-        {/* ── Action Buttons (outside the document) ── */}
-        <div className={`report-actions mx-auto max-w-[850px] print:hidden mt-8 ${compact ? "hidden" : ""}`}>
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3">
-            <ReportActionButtons
-              report={report}
-              wizardState={reportWizardState}
-              isDrawnAreaReport={isDrawnAreaReport}
-              linkCopied={linkCopied}
-              onDownload={handlePrint}
-              onSave={handleSaveReport}
-              onEmail={handleEmailReportClick}
-              onShare={handleShareReport}
-              afterSave={(
-                <>
-                  <StartPreparationPacketButton
-                    report={report}
-                    wizardState={reportWizardState}
-                    source={`${analyticsSource}_report_actions`}
-                    className="w-full sm:w-auto px-8 py-3.5 shadow-md"
-                  />
-                  {/* Saved-report surface only — section 3.6. /report has
-                      never carried this control; adding it there is a
-                      visible change and a separate decision. */}
-                  {showWatchAreaAction &&
-                    report.metadata?.lat != null &&
-                    report.metadata?.lon != null && (
-                      <WatchAreaButton
-                        lat={report.metadata.lat}
-                        lon={report.metadata.lon}
-                        label={report.metadata?.address || report.title}
-                        callbackUrl={`/map?lat=${report.metadata.lat}&lon=${report.metadata.lon}&label=${encodeURIComponent(report.metadata?.address || report.title)}`}
-                        variant="action"
-                      />
-                    )}
-                </>
-              )}
-              afterEmail={<VacancySpreadsheetCsvCtaButton vacancy={vacancy} />}
-            />
-            {/* The Brief (gate finding 8, spec v2 item 5): a one-page,
-                forwardable summary — only offered on a real persona lens.
-                Matches app/report/page.tsx's own button exactly. */}
-            {showPersonaLens && persona !== DEFAULT_PERSONA && reportWizardState && (
-              <button
-                onClick={() => setBriefState((prev) => ({ ...prev, askOpen: true }))}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#0C1B33]/60 font-mono-bureau text-[10px] tracking-[0.15em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                Build My Brief
-              </button>
-            )}
-            {!compact && onCompare && !compareMode && (
-              <button
-                onClick={onCompare}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#0C1B33]/60 font-mono-bureau text-[10px] tracking-[0.15em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                Compare Another Address
-              </button>
-            )}
-            {/* Refine intentionally lives only in the top value panel — it
-                previously competed with 8 same-weight buttons here (audit
-                RF5). PR #49's refine_clicked keeps firing from the panel
-                with location "banner"; "action_row" retires with the button. */}
-            <button
-              onClick={onStartOver}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#0C1B33]/15 text-[#0C1B33]/60 font-mono-bureau text-[10px] tracking-[0.15em] uppercase px-8 py-3.5 hover:border-[#0C1B33]/30 hover:text-[#0C1B33] transition-colors cursor-pointer shadow-md"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              {isInstantMode ? "New Search" : "Start Over"}
-            </button>
-          </div>
+        </div>
 
-          {/* Compare address input */}
-          {compareMode && !compareGeoResult && (
-            <div className="mt-5 mx-auto max-w-md">
-              <label className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 block mb-2">
-                Enter a second address to compare
-              </label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={compareAddressInput || ""}
-                  onChange={(e) => setCompareAddressInput?.(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === "Enter") onCompareGeocode?.(); }}
-                  placeholder="e.g. 200 N LaSalle St, Chicago"
-                  className="flex-1 px-4 py-3 bg-white border border-[#0C1B33]/15 text-[13px] text-[#0C1B33] placeholder:text-[#0C1B33]/25 focus:outline-none focus:border-[#0C1B33]/30 font-mono-bureau"
-                />
-                <button
-                  onClick={onCompareGeocode}
-                  disabled={compareGeocoding || !compareAddressInput?.trim()}
-                  className="px-5 py-3 bg-[#0C1B33] text-white font-mono-bureau text-[10px] tracking-[0.15em] uppercase hover:bg-[#0C1B33]/80 transition-colors disabled:opacity-30 cursor-pointer"
-                >
-                  {compareGeocoding ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : (
-                    <Search className="w-3.5 h-3.5" />
-                  )}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* R1 finding 1: a failed comparison generation used to say nothing
-              at all. It says so here, and offers the same lookup again — which
-              re-arms the comparison generation effect on the same address. */}
-          {compareMode && comparisonFailed && (
-            <div
-              data-testid="comparison-generation-error"
-              className="mt-5 mx-auto max-w-md border border-[#0C1B33]/15 bg-white px-4 py-3"
-            >
-              <p className="font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/45">
-                {REPORT_GENERATION_FAILURE_COPY.comparison.eyebrow}
-              </p>
-              <p className="mt-2 text-[13px] leading-relaxed text-[#0C1B33]/65">
-                {REPORT_GENERATION_FAILURE_COPY.comparison.body}
-              </p>
-              <button
-                type="button"
-                onClick={onCompareGeocode}
-                disabled={compareGeocoding}
-                className="mt-3 inline-flex min-h-9 items-center bg-[#2563EB] px-3 py-2 font-mono-bureau text-[10px] uppercase tracking-[0.13em] text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-40"
-              >
-                {REPORT_GENERATION_FAILURE_COPY.comparison.retryLabel}
-              </button>
-            </div>
-          )}
-
-          {/* Compare loading state */}
-          {compareMode && compareGeoResult && !compareGeoResult && (
-            <div className="mt-5 text-center">
-              <div className="flex gap-1.5 justify-center mb-2">
-                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" />
-                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" style={{ animationDelay: "0.2s" }} />
-                <div className="w-1.5 h-1.5 bg-[#0C1B33]/20 rounded-full animate-pulse" style={{ animationDelay: "0.4s" }} />
-              </div>
-              <p className="font-mono-bureau text-[10px] tracking-[0.15em] uppercase text-[#0C1B33]/30">
-                Generating comparison report...
-              </p>
-            </div>
-          )}
         </div>
       </div>
       {/* Download Lead Capture */}
@@ -2259,14 +2304,14 @@ export function ReportDisplay({
         <div id="brief-overlay" className="fixed inset-0 z-50 overflow-y-auto bg-black/70 p-4">
           <div className="mx-auto flex max-w-[860px] flex-col gap-3 py-6">
             <div className="flex items-center justify-between gap-3 print:hidden">
-              <span className="font-mono-bureau text-[10px] tracking-[0.15em] uppercase text-white">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-white">
                 The Brief
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handleBriefPrint}
-                  className="inline-flex items-center gap-2 bg-[#2563EB] px-4 py-2.5 font-mono-bureau text-[9.5px] tracking-[0.1em] uppercase text-white"
+                  className="inline-flex items-center gap-2 bg-[#2563EB] px-4 py-2.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-white"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   Print (2-up)
@@ -2274,7 +2319,7 @@ export function ReportDisplay({
                 <button
                   type="button"
                   onClick={() => setBriefState((prev) => ({ ...prev, open: false }))}
-                  className="inline-flex items-center gap-2 border border-white/30 px-4 py-2.5 font-mono-bureau text-[9.5px] tracking-[0.1em] uppercase text-white"
+                  className="inline-flex items-center gap-2 border border-white/30 px-4 py-2.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-white"
                 >
                   Close
                 </button>

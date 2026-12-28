@@ -35,23 +35,23 @@ export function ComparisonBar({ label, locationFormatted, cityFormatted, pct }: 
   return (
     <div className="py-4 first:pt-0">
       <div className="flex items-baseline justify-between mb-2">
-        <span className="text-[#0C1B33] text-[13px] font-semibold">{label}</span>
-        <span className="font-mono-bureau text-[10px] text-[#0C1B33]/40">{pct}% of city median</span>
+        <span className="text-[#0C1B33] text-[15px] font-semibold">{label}</span>
+        <span className="font-mono-bureau text-[12px] text-[#4F5B70]">{pct}% of city median</span>
       </div>
       <div className="space-y-1.5">
         <div className="flex items-center gap-3">
-          <span className="font-mono-bureau text-[9px] tracking-[0.1em] text-[#0C1B33]/35 w-14 text-right flex-shrink-0">Location</span>
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] text-[#4F5B70] w-14 text-right flex-shrink-0">Location</span>
           <div className="flex-1 bg-[#0C1B33]/[0.04] h-5 relative">
             <div className="h-full bg-[#0C1B33]/15 transition-all" style={{ width: `${Math.min(barWidth, 100)}%` }} />
           </div>
-          <span className="font-mono-bureau text-[11px] text-[#0C1B33]/70 w-20 flex-shrink-0">{locationFormatted}</span>
+          <span className="font-mono-bureau text-[12px] text-[#0C1B33] w-20 flex-shrink-0">{locationFormatted}</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="font-mono-bureau text-[9px] tracking-[0.1em] text-[#0C1B33]/25 w-14 text-right flex-shrink-0">City</span>
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] text-[#4F5B70] w-14 text-right flex-shrink-0">City</span>
           <div className="flex-1 bg-[#0C1B33]/[0.04] h-5 relative">
             <div className="h-full bg-[#0C1B33]/[0.06] transition-all" style={{ width: `${cityBarWidth}%` }} />
           </div>
-          <span className="font-mono-bureau text-[11px] text-[#0C1B33]/40 w-20 flex-shrink-0">{cityFormatted}</span>
+          <span className="font-mono-bureau text-[12px] text-[#4F5B70] w-20 flex-shrink-0">{cityFormatted}</span>
         </div>
       </div>
     </div>
@@ -80,8 +80,8 @@ const TAG_MODELED = "Modeled / needs verification";
 const TAG_MODELED_ACS = "Modeled from ACS income";
 
 const ECON_TAG_STYLE: Record<string, string> = {
-  [TAG_PUBLIC]: "bg-[#0C1B33]/[0.08] text-[#0C1B33]/70",
-  [TAG_BENCHMARK]: "bg-[#0C1B33]/[0.05] text-[#0C1B33]/55",
+  [TAG_PUBLIC]: "bg-[#0C1B33]/[0.08] text-[#0C1B33]",
+  [TAG_BENCHMARK]: "bg-[#0C1B33]/[0.05] text-[#4F5B70]",
   [TAG_MODELED]: "bg-amber-500/10 text-amber-700",
   [TAG_MODELED_ACS]: "bg-amber-500/10 text-amber-700",
 };
@@ -177,16 +177,16 @@ export function EconomicSignalCards({ economics }: { economics: NeighborhoodEcon
           <Tooltip key={c.label}>
             <TooltipTrigger asChild>
               <div className="bg-white p-3.5 flex flex-col gap-1 cursor-help focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0C1B33]/30" tabIndex={0}>
-                <span className="font-mono-bureau text-[8px] tracking-[0.18em] uppercase text-[#0C1B33]/40">{c.label}</span>
+                <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">{c.label}</span>
                 <span className="text-[#0C1B33] text-[20px] font-semibold leading-tight tabular-nums">{c.value}</span>
-                <span className="text-[#0C1B33]/45 text-[10px] leading-snug">{c.sub}</span>
+                <span className="text-[#4F5B70] text-[13px] leading-snug">{c.sub}</span>
                 {c.formula && (
-                  <span className="font-mono-bureau text-[9px] tracking-[0.02em] text-[#0C1B33]/35 leading-snug mt-0.5">{c.formula}</span>
+                  <span className="font-mono-bureau text-[12px] tracking-[0.02em] text-[#4F5B70] leading-snug mt-0.5">{c.formula}</span>
                 )}
-                <span className={`font-mono-bureau text-[7px] tracking-[0.12em] uppercase px-1.5 py-0.5 mt-1.5 self-start ${ECON_TAG_STYLE[c.tag] ?? ""}`}>{c.tag}</span>
+                <span className={`font-mono-bureau text-[12px] tracking-[0.06em] uppercase px-1.5 py-0.5 mt-1.5 self-start ${ECON_TAG_STYLE[c.tag] ?? ""}`}>{c.tag}</span>
               </div>
             </TooltipTrigger>
-            <TooltipContent side="top" className="max-w-[260px] text-[11px] leading-relaxed">
+            <TooltipContent side="top" className="max-w-[260px] text-[14px] leading-relaxed">
               {c.tip}
             </TooltipContent>
           </Tooltip>
@@ -204,22 +204,22 @@ export function AnchorCards({ anchors }: { anchors: NonNullable<NeighborhoodEcon
         {anchors.map((a) => (
           <div key={a.name} className="border border-[#0C1B33]/8 p-3">
             <div className="min-w-0">
-              <div className="text-[#0C1B33] text-[13px] font-semibold leading-tight">{a.name}</div>
-              {a.type && <div className="text-[#0C1B33]/45 text-[10px] mt-0.5">{a.type}</div>}
+              <div className="text-[#0C1B33] text-[15px] font-semibold leading-tight">{a.name}</div>
+              {a.type && <div className="text-[#4F5B70] text-[13px] mt-0.5">{a.type}</div>}
             </div>
-            {a.rationale && <p className="text-[#0C1B33]/55 text-[11px] leading-relaxed mt-2">{a.rationale}</p>}
+            {a.rationale && <p className="text-[#4F5B70] text-[14px] leading-relaxed mt-2">{a.rationale}</p>}
             {a.multiplierChannels && (
               <div className="mt-3 border-t border-[#0C1B33]/6 pt-2">
-                <div className="font-mono-bureau text-[8px] tracking-[0.16em] uppercase text-[#0C1B33]/30">
+                <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
                   What it may support
                 </div>
-                <p className="text-[#0C1B33]/45 text-[11px] leading-relaxed mt-1">
+                <p className="text-[#4F5B70] text-[14px] leading-relaxed mt-1">
                   {a.multiplierChannels}
                 </p>
               </div>
             )}
             {a.sourceUrls && a.sourceUrls.length > 0 && (
-              <a href={a.sourceUrls[0]} target="_blank" rel="noopener noreferrer" className="inline-block font-mono-bureau text-[9px] tracking-[0.1em] uppercase text-[#0C1B33]/40 hover:text-[#0C1B33]/70 mt-2">Source ↗</a>
+              <a href={a.sourceUrls[0]} target="_blank" rel="noopener noreferrer" className="inline-block font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] hover:text-[#0C1B33]/70 mt-2">Source ↗</a>
             )}
           </div>
         ))}

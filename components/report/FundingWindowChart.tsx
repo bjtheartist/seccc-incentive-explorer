@@ -118,7 +118,7 @@ export function FundingWindowChart({
           );
         })}
       </svg>
-      <p className="mt-1 text-[9px] text-[#0C1B33]/40">
+      <p className="mt-1 text-[12px] text-[#4F5B70]">
         Source: City of Chicago SBIF rollout calendar — hover a bar for details.
       </p>
       {showEmailOffer && <FundingWindowEmailOffer report={report} />}
@@ -194,7 +194,7 @@ function FundingWindowEmailOffer({ report }: { report: GeneratedReport }) {
       className="mt-3 flex flex-col gap-2 border border-[#0C1B33]/10 bg-[#FAF9F6] px-3 py-2.5 print:hidden"
     >
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] leading-relaxed text-[#0C1B33]/70">
+        <p className="text-[14px] leading-relaxed text-[#0C1B33]">
           Want these dates where you won&rsquo;t lose them? We&rsquo;ll email this report,
           including the window dates above, to your inbox right now.
         </p>
@@ -202,13 +202,13 @@ function FundingWindowEmailOffer({ report }: { report: GeneratedReport }) {
           type="button"
           aria-label="Dismiss"
           onClick={() => setDismissed(true)}
-          className="shrink-0 text-[#0C1B33]/35 hover:text-[#0C1B33]"
+          className="shrink-0 text-[#4F5B70] hover:text-[#0C1B33]"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>
       {status === "sent" ? (
-        <p className="flex items-center gap-1.5 text-[11px] font-medium text-[#0C1B33]">
+        <p className="flex items-center gap-1.5 text-[14px] font-medium text-[#0C1B33]">
           <Check className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
           Sent — check your inbox.
         </p>
@@ -221,13 +221,13 @@ function FundingWindowEmailOffer({ report }: { report: GeneratedReport }) {
             onKeyDown={(event) => event.key === "Enter" && handleSend()}
             placeholder="you@business.com"
             disabled={status === "sending"}
-            className="min-w-0 flex-1 border border-[#0C1B33]/15 bg-white px-3 py-2 text-[12px] outline-none placeholder:text-[#0C1B33]/30 focus:border-[#2563EB] disabled:opacity-55"
+            className="min-w-0 flex-1 border border-[#0C1B33]/15 bg-white px-3 py-2 text-[14px] outline-none placeholder:text-[#0C1B33]/30 focus:border-[#2563EB] disabled:opacity-55"
           />
           <button
             type="button"
             onClick={handleSend}
             disabled={!email.includes("@") || status === "sending"}
-            className="flex shrink-0 items-center justify-center gap-1.5 bg-[#2563EB] px-3.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex shrink-0 items-center justify-center gap-1.5 bg-[#2563EB] px-3.5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {status === "sending" ? (
               <>
@@ -244,7 +244,7 @@ function FundingWindowEmailOffer({ report }: { report: GeneratedReport }) {
         </div>
       )}
       {status === "error" && errorMessage && (
-        <p role="alert" className="flex items-start gap-1.5 text-[10.5px] text-red-700">
+        <p role="alert" className="flex items-start gap-1.5 text-[13px] text-red-700">
           <AlertCircle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
           {errorMessage}
         </p>

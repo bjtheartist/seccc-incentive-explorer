@@ -14,7 +14,7 @@ export function StaleFactsNote({ stale, className = "" }: { stale?: boolean; cla
     <div
       role="note"
       data-testid="stale-parcel-facts-note"
-      className={`border border-[#B45309]/40 bg-[#FEF3C7]/60 p-2 text-[10px] leading-relaxed text-[#78350F] ${className}`.trim()}
+      className={`border border-[#B45309]/40 bg-[#FEF3C7]/60 p-2 text-[13px] leading-relaxed text-[#78350F] ${className}`.trim()}
     >
       <span className="font-semibold">Data may be stale.</span> {STALE_PARCEL_FACTS_NOTE}
     </div>

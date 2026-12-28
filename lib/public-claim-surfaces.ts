@@ -197,6 +197,12 @@ export const PUBLIC_CLAIM_SURFACES: readonly PublicClaimSurface[] = [
     files: ["components/report/PersonaReportChrome.tsx"],
   },
   {
+    id: "site-standing-facts",
+    description: "Persona-board site facts and nearest access points beside the NOF grants funded within 1/2 mile. Public-record names, amounts, and straight-line distances only, with a proximity caveat; no eligibility claim.",
+    contracts: ["reviewed-copy"],
+    files: ["components/report/SiteStandingFacts.tsx"],
+  },
+  {
     id: "persona-report-supplements",
     description: "Board-positioned persona charts and document-readiness sections, sourced from the canonical report and filtered to the visible lens.",
     contracts: ["PublicProgramView", "reviewed-copy"],

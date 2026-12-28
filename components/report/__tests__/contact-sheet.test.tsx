@@ -57,7 +57,7 @@ describe("ContactSheet", () => {
       },
     } as unknown as GeneratedReport;
 
-    render(<ContactSheet report={report} persona="developer" sectionNumber="09" />);
+    render(<ContactSheet report={report} persona="developer" />);
 
     const financial = screen.getByTestId("contact-sheet-financing");
     const programs = screen.getByTestId("contact-sheet-program");

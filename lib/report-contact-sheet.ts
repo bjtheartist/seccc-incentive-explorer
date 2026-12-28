@@ -21,6 +21,10 @@ export interface ContactSheetRow {
   name: string;
   /** Phone, email, or a short "org type" line — whatever the source item published. */
   detail?: string;
+  /** Published phone number, when the source row carries one. */
+  phone?: string;
+  /** The organization's own published services line. */
+  services?: string;
   url?: string;
   whyLine: string;
   kind: "program" | "organization" | "financing";
@@ -76,6 +80,15 @@ function itemContactDetail(item: ReportItem): string | undefined {
   return item.sourceLabel?.trim() || item.detail?.split("\n")[0]?.trim() || undefined;
 }
 
+/** Phone numbers reach support rows only as a "Phone: …" source label. */
+function itemPhone(item: ReportItem): string | undefined {
+  return item.sourceLabel?.match(/^Phone:\s*(.+)$/i)?.[1].trim() || undefined;
+}
+
+function itemServices(item: ReportItem): string | undefined {
+  return item.detail?.match(/Published support services:\s*([^\n]+)/i)?.[1].trim() || undefined;
+}
+
 const MAX_PROGRAM_CONTACTS = 3;
 const MAX_ORG_CONTACTS = 3;
 
@@ -106,6 +119,7 @@ export function buildContactSheetRows(
     addRow({
       name: capitalPrimary.name,
       detail: capitalPrimary.phone || capitalPrimary.contactEmail || undefined,
+      phone: capitalPrimary.phone || undefined,
       url: capitalPrimary.intakeUrl || capitalPrimary.website,
       whyLine: capitalPrimary.reason,
       kind: "financing",
@@ -156,6 +170,8 @@ export function buildContactSheetRows(
       const added = addRow({
         name: item.label,
         detail: itemContactDetail(item),
+        phone: itemPhone(item),
+        services: itemServices(item),
         url: item.url || item.sourceUrl,
         whyLine,
         kind: "organization",

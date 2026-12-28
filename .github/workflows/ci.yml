@@ -1,10 +1,28 @@
 name: CI
 
+# One full round per update, on the pull request. Merging does not repeat it:
+# Vercel deploys main without waiting for this workflow, so a second round
+# only re-ran what had just passed. Check the live site after a merge instead.
+#
+# The exception is data. GitHub does not start this workflow on pull requests
+# opened by its own bot (data-refresh.yml, zoning-source-refresh.yml), so
+# for those the run on main is the only full round they get.
+#
+# "Run workflow" on the Actions tab runs the full round on main when needed.
 on:
   pull_request:
   push:
     branches:
       - main
+    paths:
+      - "data/**"
+      - "public/data/**"
+  workflow_dispatch:
+
+# A new push to a pull request replaces the run for the previous push.
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
@@ -27,9 +45,9 @@ jobs:
 
       # Read-only gate: the committed input manifest must still describe the
       # files on disk. A stale manifest is what broke the 2026-09-02 monthly
-      # refresh (fixed by #260); running it here means it can never merge, or
-      # sit on main, unnoticed. .github/workflows/manifest-drift.yml runs the
-      # same script weekly against main.
+      # refresh (fixed by #260); running it here stops one from merging.
+      # .github/workflows/manifest-drift.yml runs the same script weekly
+      # against main.
       - name: Verify the investment input manifest
         run: npm run data:manifest:verify
 
@@ -41,11 +59,10 @@ jobs:
       - name: Extension tests
         run: npm --prefix extension ci && npm --prefix extension test
 
+      # No build here: e2e and browser-smoke each build the same code with the
+      # same command, and Vercel builds it again.
       - name: Typecheck
         run: npx tsc --noEmit
-
-      - name: Build
-        run: npm run build -- --webpack
 
   e2e:
     runs-on: ubuntu-24.04

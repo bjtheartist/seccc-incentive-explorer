@@ -33,10 +33,10 @@ export function ProgramsMatchedHere({
       data-testid="programs-matched-here"
       className="mt-3 border-t border-[#0C1B33]/8 pt-3"
     >
-      <span className="font-mono-bureau text-[9px] tracking-[0.14em] uppercase text-[#0C1B33]/45">
+      <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70]">
         Programs matched here
       </span>
-      <p className="mt-1 text-[12.5px] leading-relaxed text-[#0C1B33]">
+      <p className="mt-1 text-[15px] leading-relaxed text-[#0C1B33]">
         {names.map((program, index) => (
           <span key={program.programId}>
             {index > 0 && " · "}
@@ -45,7 +45,7 @@ export function ProgramsMatchedHere({
             </a>
           </span>
         ))}{" "}
-        <span className="text-[#0C1B33]/45">— details below</span>
+        <span className="text-[#4F5B70]">— details below</span>
       </p>
     </div>
   );

@@ -183,7 +183,7 @@ describe("MapLegendPanel zoning interactions", () => {
     });
     expect(screen.getByTestId("active-preset").textContent).toBe("none");
 
-    fireEvent.click(screen.getAllByRole("button", { name: "City" })[0]);
+    fireEvent.click(document.querySelector('[data-preset-id="city"]')!);
     expect(screen.getByTestId("active-preset").textContent).toBe("city");
     fireEvent.click(screen.getByRole("checkbox", { name: /^Residential/ }));
     expect(screen.getByTestId("active-preset").textContent).toBe("none");

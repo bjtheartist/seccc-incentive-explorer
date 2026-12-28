@@ -1,13 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-/**
- * review9 gate finding F8 — HomePageClient had no test file at all, so the
- * sunset of the third hero intent card (/qualify — "Answer Program Fit
- * Questions") was a pure regression risk with nothing pinning the
- * surviving two-card contract. Minimal render coverage only: the two
- * surviving cards' copy, and the absence of the removed card/link.
- */
+/** The homepage opens the way /start does, stays on light grounds, and ends on the dome. */
 
 // Drop framer-motion-only props (initial/animate/whileInView/etc.) —
 // renderToStaticMarkup never runs effects anyway, so they're inert. Only
@@ -46,6 +40,7 @@ vi.mock("framer-motion", () => ({
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
 }));
 
 vi.mock("next/image", () => ({
@@ -58,6 +53,8 @@ vi.mock("@/components/lookup/AddressSearch", () => ({
   AddressSearch: () => <div data-testid="stub-address-search" />,
 }));
 
+import { StartPageClient } from "@/components/start/StartPageClient";
+import { SPOTLIGHT_HOME_STEPS } from "@/lib/first-visit-guide";
 import { HomePageClient } from "../HomePageClient";
 
 function render() {
@@ -74,17 +71,39 @@ function render() {
   );
 }
 
-describe("HomePageClient — hero intent cards (gate finding F8)", () => {
+describe("HomePageClient", () => {
   const html = render();
+  const text = html.replace(/<[^>]+>/g, "");
 
-  it("renders the two surviving cards", () => {
-    expect(html).toContain("Check an Address");
-    expect(html).toContain("Find Commercial Space");
+  it("opens with the same words as /start", () => {
+    const start = renderToStaticMarkup(<StartPageClient />).replace(/<[^>]+>/g, "");
+    const opening = text.slice(0, text.indexOf("Browse Programs"));
+    expect(opening).toContain("Free funding lookup for Chicago businesses");
+    expect(opening).toContain("What could your address unlock?");
+    expect(start.startsWith(opening)).toBe(true);
   });
 
-  it("never renders the sunset program-fit card or an /qualify link", () => {
-    expect(html).not.toContain("Answer Program Fit Questions");
-    expect(html).not.toContain("Program Fit Questions");
+  it("drops the green-dot count line and the one-address section", () => {
+    expect(text).not.toContain("community areas · free");
+    expect(text).not.toContain("The full picture.");
+    expect(html).not.toContain("bg-emerald");
+  });
+
+  it("explains what each coverage number counts", () => {
+    expect(text).toContain("What you can look up here");
+    expect(text).toContain("24Incentive programsGrants, loans, tax breaks");
+    expect(text).toContain("12Community areasEvery official Chicago community area");
+  });
+
+  it("has exactly one target for every homepage tour stop", () => {
+    for (const step of SPOTLIGHT_HOME_STEPS) {
+      const attribute = step.selector.slice(1, -1);
+      expect(html.split(attribute).length - 1, step.key).toBe(1);
+    }
+  });
+
+  it("ends on the cream dome and never links to the sunset quiz", () => {
+    expect(html).toContain("/facade/dome-paper.webp");
     expect(html).not.toContain('href="/qualify"');
   });
 });

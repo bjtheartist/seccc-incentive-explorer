@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import { Search, X, MapPin } from "lucide-react";
+import { X, MapPin } from "lucide-react";
 
 interface SearchResult {
   lat: number;
@@ -22,10 +22,21 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
   const [open, setOpen] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Each edit, selection or search starts a new request; an older response that
+  // arrives late is dropped, so the list always belongs to the text on screen.
+  const requestRef = useRef(0);
+
+  const cancelPending = useCallback(() => {
+    requestRef.current += 1;
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    setLoading(false);
+  }, []);
 
   // Debounced search
   const doSearch = useCallback(
     async (q: string) => {
+      cancelPending();
+      const request = requestRef.current;
       if (q.length < 3) {
         setResults([]);
         return;
@@ -74,29 +85,33 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
           }
         }
 
+        if (request !== requestRef.current) return;
         setResults(items);
         setOpen(items.length > 0);
       } catch {
-        setResults([]);
+        if (request === requestRef.current) setResults([]);
       } finally {
-        setLoading(false);
+        if (request === requestRef.current) setLoading(false);
       }
     },
-    []
+    [cancelPending]
   );
 
   const handleInput = useCallback(
     (value: string) => {
       setQuery(value);
       onQueryChange?.(value);
-      if (debounceRef.current) clearTimeout(debounceRef.current);
+      cancelPending();
+      setResults([]);
+      setOpen(false);
       debounceRef.current = setTimeout(() => doSearch(value), 400);
     },
-    [doSearch, onQueryChange]
+    [cancelPending, doSearch, onQueryChange]
   );
 
   const handleSelect = useCallback(
     (result: SearchResult) => {
+      cancelPending();
       const selectedLabel = result.label.split(" — ")[0];
       setQuery(selectedLabel);
       onQueryChange?.(selectedLabel);
@@ -104,7 +119,7 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
       setResults([]);
       onResult(result);
     },
-    [onQueryChange, onResult]
+    [cancelPending, onQueryChange, onResult]
   );
 
   const handleKeyDown = useCallback(
@@ -131,7 +146,7 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
     <div
       data-testid="map-search"
       data-tour="map-search"
-      className="absolute top-16 left-3 right-3 md:top-3 md:left-auto md:right-3 z-[60] isolate pointer-events-auto md:w-72"
+      className="relative z-[60] isolate w-full pointer-events-auto"
       onClick={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
     >
@@ -140,32 +155,45 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
         <input
           ref={inputRef}
           type="text"
+          aria-label="Search an address or business"
           value={query}
           onChange={(e) => handleInput(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={() => results.length > 0 && setOpen(true)}
           placeholder="Enter an address to explore incentives…"
-          className="w-full h-12 md:h-9 bg-white md:bg-white/95 backdrop-blur border border-[#0C1B33]/10 text-[#0C1B33] text-[14px] md:text-[12px] pl-10 md:pl-8 pr-9 md:pr-8 rounded-full md:rounded-none shadow-lg md:shadow-none font-mono-bureau tracking-wide placeholder:text-[#0C1B33]/35 placeholder:normal-case focus:outline-none focus:ring-1 focus:ring-[#2563EB]/40 focus:border-[#2563EB]/40 transition-colors"
+          className={`${query ? "pr-[132px]" : "pr-[92px]"} w-full h-12 text-ellipsis bg-white border border-[#0C1B33]/20 text-[#0C1B33] text-base pl-4 shadow-lg md:shadow-none placeholder:text-[#677287] focus:outline-none focus:ring-[3px] focus:ring-[#8FB2F5] focus:border-[#2563EB] transition-shadow`}
         />
-        <Search className="absolute left-3.5 md:left-2.5 top-3.5 md:top-2.5 w-4 h-4 md:w-3.5 md:h-3.5 text-[#0C1B33]/35" />
-
         {query && (
           <button
             type="button"
+            aria-label="Clear search"
             onClick={() => {
+              cancelPending();
               setQuery("");
               onQueryChange?.("");
               setResults([]);
               setOpen(false);
             }}
-            className="absolute right-3.5 md:right-2.5 top-4 md:top-2.5 text-[#0C1B33]/30 hover:text-[#0C1B33]/60"
+            className="absolute right-[84px] top-0 grid h-12 w-11 place-items-center text-[#4F5B70] hover:text-[#0C1B33]"
           >
-            <X className="w-4 h-4 md:w-3.5 md:h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         )}
 
+        <button
+          type="button"
+          onClick={() => {
+            if (results.length > 0) handleSelect(results[0]);
+            else if (query.trim()) void doSearch(query);
+            else inputRef.current?.focus();
+          }}
+          className="absolute right-0 top-0 h-12 w-[84px] bg-[#2563EB] font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#1d4ed8]"
+        >
+          Search
+        </button>
+
         {loading && (
-          <div className="absolute right-3.5 md:right-2.5 top-5 md:top-3 flex gap-0.5">
+          <div className="absolute right-[126px] top-[22px] flex gap-0.5">
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
@@ -183,7 +211,7 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
       {open && results.length > 0 && (
         <div
           data-testid="map-search-results"
-          className="relative z-[70] mt-1 bg-white/95 backdrop-blur border border-[#0C1B33]/10 shadow-lg overflow-hidden pointer-events-auto"
+          className="relative z-[70] mt-1 bg-white border border-[#0C1B33]/15 shadow-lg overflow-hidden pointer-events-auto"
         >
           {results.map((r, i) => (
             <button
@@ -192,12 +220,12 @@ export default function MapSearch({ onResult, onQueryChange }: MapSearchProps) {
               onClick={() => handleSelect(r)}
               className="w-full flex items-start gap-2 px-3 py-2.5 text-left hover:bg-[#EFF3FB] border-b border-[#0C1B33]/5 last:border-b-0 transition-colors pointer-events-auto touch-manipulation"
             >
-              <MapPin className="w-3 h-3 mt-0.5 flex-shrink-0 text-[#2563EB]/50" />
+              <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#2563EB]" />
               <div className="min-w-0">
-                <div className="text-[11px] text-[#0C1B33]/70 truncate leading-tight">
+                <div className="text-[15px] text-[#0C1B33] truncate leading-tight">
                   {r.label}
                 </div>
-                <div className="font-mono-bureau text-[9px] tracking-[0.1em] uppercase text-[#0C1B33]/30 mt-0.5">
+                <div className="text-[13px] text-[#4F5B70] mt-0.5">
                   {r.type === "business" ? "Business" : "Address"}
                 </div>
               </div>

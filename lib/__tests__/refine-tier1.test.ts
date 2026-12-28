@@ -167,10 +167,6 @@ describe("the report renderer keeps the shared refine panel", () => {
     "utf8",
   );
   const livePage = readFileSync(join(root, "app/report/page.tsx"), "utf8");
-  const supplementRenderer = readFileSync(
-    join(root, "components/report/PersonaSectionSupplements.tsx"),
-    "utf8",
-  );
 
   it("the renderer renders RefineValuePanel", () => {
     expect(renderer).toContain("RefineValuePanel");
@@ -267,21 +263,13 @@ describe("the report renderer keeps the shared refine panel", () => {
     for (const fork of [renderer]) {
       expect(fork).toContain("import { ContactSheet }");
       expect(fork).toContain('boardPersona && boardPersona !== "looking" && (');
-      // The Contact Sheet numbers itself off the render loop's OWN running
-      // counter, never off the persona identity — a per-persona constant goes
-      // stale whenever a data-dependent section (financing, the charts, the
-      // document list) is absent, which is how the live board came to number
-      // 01 → 02 → 03 → 05.
-      expect(fork).toContain(
-        "sectionNumber={personaContactSectionNumber(personaSectionCounter)}",
-      );
-      expect(fork).not.toContain("personaContactSectionNumber(boardPersona)");
+      expect(fork).toContain("<ContactSheet report={lensed} persona={boardPersona} />");
     }
   });
 
-  it("the renderer feeds the shared executive-summary panel the lensed report (strict cards first, disclosure fill handled by the shared panel)", () => {
+  it("the renderer feeds the shared summary numbers the lensed report", () => {
     for (const fork of [renderer]) {
-      expect(fork).toContain("PersonaExecutiveSummary");
+      expect(fork).toContain("<PersonaSummaryNumbers");
       expect(fork).toContain('report={boardPersona === "looking" ? report : lensed}');
     }
   });
@@ -321,8 +309,8 @@ describe("the report renderer keeps the shared refine panel", () => {
       expect(fork).toContain("PersonaProgramSupplements");
       expect(fork).toContain("lensedReport={lensed}");
     }
-    expect(supplementRenderer.match(/<DocumentsToGather report=\{lensedReport\}/g)).toHaveLength(2);
-    expect(supplementRenderer).not.toContain("<DocumentsToGather report={report}");
+    expect(renderer.match(/<DocumentsToGather report=\{lensed\}/g)).toHaveLength(1);
+    expect(renderer).not.toContain("<DocumentsToGather report={report}");
   });
 
   it("the renderer mounts charts only through the shared supplements at their blessed board positions", () => {
@@ -425,11 +413,8 @@ describe("the report renderer keeps the shared refine panel", () => {
 
   it("the renderer renders the looking board in its exact three-part sequence with no contact sheet", () => {
     for (const fork of [renderer]) {
-      expect(fork).toContain('boardPersona === "looking" && renderGuidepostBand(1)');
       expect(fork).toContain('boardPersona === "looking" && (');
-      expect(fork).toContain('<WhatsNotablePanel report={report} sectionNumber="03" />');
-      expect(fork).toContain('sectionNumber="04"');
-      expect(fork).toContain('fullPictureSectionNumber="05"');
+      expect(fork).toContain("<WhatsNotablePanel report={report} />");
       expect(fork).toContain('boardPersona && boardPersona !== "looking" && (');
     }
   });

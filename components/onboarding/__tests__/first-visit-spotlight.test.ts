@@ -7,7 +7,7 @@ import {
 } from "@/lib/first-visit-guide";
 
 const homepageSource = readFileSync(
-  new URL("../../home/HomePageClient.tsx", import.meta.url),
+  new URL("../../start/AddressOpening.tsx", import.meta.url),
   "utf8",
 );
 const reportPageSource = readFileSync(

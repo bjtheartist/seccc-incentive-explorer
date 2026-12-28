@@ -11,7 +11,6 @@ import {
   ZONE_LEARN_MORE,
   ZONE_META,
   LEVELS,
-  LEVEL_COLORS,
   ZONING_CATEGORIES,
   ZONING_CODE_DESCRIPTIONS,
   VACANT_COLORS,
@@ -333,62 +332,20 @@ export default function MapLegendPanel({
   };
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 md:bottom-auto md:top-12 md:left-3 md:right-auto z-20 md:z-10 bg-white/98 md:bg-white/95 backdrop-blur border-t md:border border-[#0C1B33]/10 md:w-72 max-h-[60vh] md:max-h-[calc(100vh-280px)] overflow-y-auto rounded-t-xl md:rounded-none shadow-lg md:shadow-none">
+    <div className="absolute bottom-0 left-0 right-0 md:bottom-auto md:top-16 md:left-5 md:right-auto z-20 md:z-10 bg-white md:w-80 max-h-[60vh] md:max-h-[calc(100vh-280px)] overflow-y-auto rounded-t-xl md:rounded-none shadow-lg md:shadow-[0_20px_50px_-20px_rgba(12,27,51,0.5)]">
       {/* Mobile drag handle + close */}
       <div className="md:hidden flex flex-col items-center pt-2 pb-1">
         <div className="w-10 h-1 bg-[#0C1B33]/15 rounded-full mb-2" />
         <button
           onClick={() => onClose()}
-          className="absolute top-3 right-3 text-[#0C1B33]/40 hover:text-[#0C1B33]/70 text-lg leading-none"
+          className="absolute top-3 right-3 text-[#4F5B70] hover:text-[#0C1B33]/70 text-lg leading-none"
         >
           &times;
         </button>
       </div>
 
-      {/* Presets */}
-      <div data-tour="map-presets" className="px-4 pt-2 md:pt-4 pb-3">
-        <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#2563EB]/50 mb-2">
-          Quick Presets
-        </div>
-        <div className="flex flex-wrap gap-1.5 md:gap-1">
-          {MAP_PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              // data-preset-id + aria-pressed are the chip's identity and
-              // state in the DOM: the map tour reads them to flip one preset
-              // live and hand the original back, and a screen reader gets the
-              // toggle state it was previously only signalled by colour.
-              data-preset-id={preset.id}
-              aria-pressed={activePreset === preset.id}
-              onClick={() => onApplyPreset(preset.id)}
-              className={`px-2.5 py-1.5 md:px-2 md:py-1 font-mono-bureau text-[10px] md:text-[8px] tracking-[0.08em] uppercase border transition-colors ${
-                activePreset === preset.id
-                  ? "bg-[#2563EB] text-white border-[#2563EB]"
-                  : "bg-white text-[#0C1B33]/50 border-[#0C1B33]/12 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
-              }`}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-        {/* Inspect Zoning button */}
-        <button
-          onClick={() => onSetInspectMode((v) => !v)}
-          className={`mt-2 w-full px-2 py-2 md:py-1.5 font-mono-bureau text-[10px] md:text-[8px] tracking-[0.1em] uppercase border transition-colors ${
-            inspectMode
-              ? "bg-[#059669] text-white border-[#059669]"
-              : "bg-white text-[#059669]/60 border-[#059669]/20 hover:border-[#059669]/40 hover:text-[#059669]"
-          }`}
-        >
-          {inspectMode ? "Exit Inspect Zoning" : "Inspect Zoning (tap)"}
-        </button>
-      </div>
-
-      {/* Divider */}
-      <div className="mx-4 h-px bg-[#0C1B33]/8" />
-
       {zoneLoading.length > 0 && (
-        <p role="status" className="px-3 py-2 text-xs text-[#0C1B33]/60">
+        <p role="status" className="px-3 py-2 text-xs text-[#4F5B70]">
           Loading {zoneLoading.map((key) => ZONE_LABELS[key]).join(", ")}…
         </p>
       )}
@@ -406,14 +363,58 @@ export default function MapLegendPanel({
         zoneLayerPresets={zoneLayerPresets}
         activeZonePresetId={activeZonePresetId}
         onApplyZonePreset={handleApplyZonePreset}
+        vacancyActive={activePreset === "vacancy"}
+        onApplyVacancy={() => onApplyPreset("vacancy")}
       />
 
       {/* Divider */}
-      <div className="mx-4 h-px bg-[#0C1B33]/8" />
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
+
+      {/* Presets */}
+      <div data-tour="map-presets" className="px-[22px] py-4">
+        <div className="mb-2 text-sm font-semibold text-[#0C1B33]">
+          Quick Presets
+        </div>
+        <div className="flex flex-wrap gap-1.5 md:gap-1">
+          {MAP_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              // data-preset-id + aria-pressed are the chip's identity and
+              // state in the DOM: the map tour reads them to flip one preset
+              // live and hand the original back, and a screen reader gets the
+              // toggle state it was previously only signalled by colour.
+              data-preset-id={preset.id}
+              aria-pressed={activePreset === preset.id}
+              onClick={() => onApplyPreset(preset.id)}
+              className={`px-2.5 py-1.5 text-[13px] border transition-colors ${
+                activePreset === preset.id
+                  ? "bg-[#2563EB] text-white border-[#2563EB]"
+                  : "bg-white text-[#4F5B70] border-[#0C1B33]/12 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+              }`}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+        {/* Inspect Zoning button */}
+        <button
+          onClick={() => onSetInspectMode((v) => !v)}
+          className={`mt-2 w-full px-2 py-2 text-sm border transition-colors ${
+            inspectMode
+              ? "bg-[#059669] text-white border-[#059669]"
+              : "bg-white text-[#047857] border-[#059669]/20 hover:border-[#059669]/40 hover:text-[#059669]"
+          }`}
+        >
+          {inspectMode ? "Exit Inspect Zoning" : "Inspect Zoning (tap)"}
+        </button>
+      </div>
+
+      {/* Divider */}
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
 
       {/* Vacant Properties */}
-      <div className="px-4 pt-3 pb-2">
-        <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#DC2626]/50 mb-3">
+      <div className="px-[22px] pt-3 pb-2">
+        <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#DC2626] mb-3">
           Vacant Properties
         </div>
         <div className="space-y-0.5">
@@ -446,26 +447,26 @@ export default function MapLegendPanel({
                   />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 {label}
               </span>
             </label>
           ))}
         </div>
-        <p className="text-[9px] text-[#0C1B33]/35 mt-1.5 ml-6">
+        <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6">
           Source-attributed public vacancy records · Coverage varies · Clusters at low zoom
         </p>
 
         {/* Owner Type Filter */}
         {Object.values(vacantVisible).some(Boolean) && (
           <div className="mt-3 ml-6">
-            <label className="block text-[9px] font-mono-bureau tracking-[0.15em] uppercase text-[#0C1B33]/40 mb-1">
+            <label className="block text-[12px] font-mono-bureau tracking-[0.06em] uppercase text-[#4F5B70] mb-1">
               Filter by Owner
             </label>
             <select
               value={ownerFilter}
               onChange={(e) => onSetOwnerFilter(e.target.value as OwnerType | "all")}
-              className="w-full text-[11px] px-2 py-1.5 rounded border border-[#0C1B33]/15 bg-white text-[#0C1B33] focus:outline-none focus:border-[#2563EB]/50 transition-colors"
+              className="w-full text-[14px] px-2 py-1.5 rounded border border-[#0C1B33]/15 bg-white text-[#0C1B33] focus:outline-none focus:border-[#2563EB]/50 transition-colors"
             >
               <option value="all">All Owners</option>
               {(Object.entries(OWNER_TYPE_LABELS) as [OwnerType, string][])
@@ -479,18 +480,18 @@ export default function MapLegendPanel({
       </div>
 
       {/* Divider */}
-      <div className="mx-4 h-px bg-[#0C1B33]/8" />
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
 
       {/* Zoning Districts */}
-      <div className="px-4 pt-3 pb-2">
+      <div className="px-[22px] pt-3 pb-2">
         <div className="flex items-center justify-between mb-3">
-          <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#059669]/50">
+          <div className="text-sm font-semibold text-[#0C1B33]">
             Chicago Zoning Districts
           </div>
           <button
             onClick={onToggleAllZoning}
             disabled={zoningLayerStatus !== "available"}
-            className="font-mono-bureau text-[8px] tracking-[0.1em] uppercase text-[#059669]/40 hover:text-[#059669] transition-colors disabled:cursor-not-allowed disabled:text-[#0C1B33]/20"
+            className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#047857] hover:text-[#059669] transition-colors disabled:cursor-not-allowed disabled:text-[#0C1B33]/20"
           >
             {Object.values(zoningVisible).some(Boolean) ? "Hide all" : "Show all"}
           </button>
@@ -504,11 +505,11 @@ export default function MapLegendPanel({
             <div>
               <div
                 id="map-zoning-filter-heading"
-                className="font-mono-bureau text-[8px] uppercase tracking-[0.14em] text-[#0C1B33]/55"
+                className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]"
               >
                 Focus zoning overlay
               </div>
-              <p className="mt-1 text-[9px] leading-relaxed text-[#0C1B33]/45">
+              <p className="mt-1 text-[12px] leading-relaxed text-[#4F5B70]">
                 Choose a family, district type, then an exact published code.
               </p>
             </div>
@@ -516,7 +517,7 @@ export default function MapLegendPanel({
               <button
                 type="button"
                 onClick={() => onSetZoningFamilyFilter("")}
-                className="shrink-0 font-mono-bureau text-[8px] uppercase tracking-[0.08em] text-[#059669]/60 hover:text-[#059669]"
+                className="shrink-0 font-mono-bureau text-[12px] uppercase tracking-[0.08em] text-[#047857] hover:text-[#059669]"
               >
                 Clear
               </button>
@@ -525,7 +526,7 @@ export default function MapLegendPanel({
 
           <div className="mt-2.5 space-y-2">
             <label htmlFor="map-zoning-family-filter" className="block">
-              <span className="mb-1 block font-mono-bureau text-[8px] uppercase tracking-[0.1em] text-[#0C1B33]/45">
+              <span className="mb-1 block font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                 Zoning family
               </span>
               <select
@@ -534,7 +535,7 @@ export default function MapLegendPanel({
             disabled={zoningLayerStatus !== "available" || zoningFamilyOptions.length === 0}
                 aria-describedby="map-zoning-filter-disclaimer"
                 onChange={(event) => onSetZoningFamilyFilter(event.target.value)}
-                className="w-full min-w-0 border border-[#0C1B33]/15 bg-white px-2 py-2 text-base text-[#0C1B33] focus-visible:border-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/30 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-[#F7F8FA] disabled:text-[#0C1B33]/35 md:text-[10px]"
+                className="w-full min-w-0 border border-[#0C1B33]/15 bg-white px-2 py-2 text-base text-[#0C1B33] focus-visible:border-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/30 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-[#F7F8FA] disabled:text-[#0C1B33]/35 md:text-[13px]"
               >
                 <option value="">Manual family visibility</option>
                 {zoningFamilyOptions.map((option) => (
@@ -546,7 +547,7 @@ export default function MapLegendPanel({
             </label>
 
             <label htmlFor="map-zoning-type-filter" className="block">
-              <span className="mb-1 block font-mono-bureau text-[8px] uppercase tracking-[0.1em] text-[#0C1B33]/45">
+              <span className="mb-1 block font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                 District type
               </span>
               <select
@@ -559,7 +560,7 @@ export default function MapLegendPanel({
                 }
                 aria-describedby="map-zoning-filter-disclaimer"
                 onChange={(event) => onSetZoningDistrictTypeFilter(event.target.value)}
-                className="w-full min-w-0 border border-[#0C1B33]/15 bg-white px-2 py-2 text-base text-[#0C1B33] focus-visible:border-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/30 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-[#F7F8FA] disabled:text-[#0C1B33]/35 md:text-[10px]"
+                className="w-full min-w-0 border border-[#0C1B33]/15 bg-white px-2 py-2 text-base text-[#0C1B33] focus-visible:border-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/30 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-[#F7F8FA] disabled:text-[#0C1B33]/35 md:text-[13px]"
               >
                 <option value="">All district types</option>
                 {zoningDistrictTypeOptions.map((option) => (
@@ -571,7 +572,7 @@ export default function MapLegendPanel({
             </label>
 
             <label htmlFor="map-zoning-exact-filter" className="block">
-              <span className="mb-1 block font-mono-bureau text-[8px] uppercase tracking-[0.1em] text-[#0C1B33]/45">
+              <span className="mb-1 block font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                 Exact published code
               </span>
               <select
@@ -585,7 +586,7 @@ export default function MapLegendPanel({
                 }
                 aria-describedby="map-zoning-filter-disclaimer"
                 onChange={(event) => onSetZoningExactCodeFilter(event.target.value)}
-                className="w-full min-w-0 border border-[#0C1B33]/15 bg-white px-2 py-2 text-base text-[#0C1B33] focus-visible:border-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/30 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-[#F7F8FA] disabled:text-[#0C1B33]/35 md:text-[10px]"
+                className="w-full min-w-0 border border-[#0C1B33]/15 bg-white px-2 py-2 text-base text-[#0C1B33] focus-visible:border-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/30 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-[#F7F8FA] disabled:text-[#0C1B33]/35 md:text-[13px]"
               >
                 <option value="">
                   {zoningTypeRequiresOrdinanceLookup
@@ -602,25 +603,25 @@ export default function MapLegendPanel({
           </div>
 
           {zoningTypeRequiresOrdinanceLookup ? (
-            <p className="mt-2 text-[9px] leading-relaxed text-[#B45309]">
+            <p className="mt-2 text-[12px] leading-relaxed text-[#B45309]">
               PD and PMD numbers point to site-specific ordinances. Select the type here, then click
               a district to inspect its published designation. Confirm the governing ordinance with
               the City before relying on it.
             </p>
           ) : null}
           {zoningLayerStatus === "loading" ? (
-            <p className="mt-2 text-[9px] leading-relaxed text-[#0C1B33]/45">
+            <p className="mt-2 text-[12px] leading-relaxed text-[#4F5B70]">
               Published district choices will appear when the zoning layer finishes loading.
             </p>
           ) : null}
           {zoningLayerStatus === "unavailable" ? (
-            <p className="mt-2 text-[9px] leading-relaxed text-[#B45309]" role="status">
+            <p className="mt-2 text-[12px] leading-relaxed text-[#B45309]" role="status">
               Published zoning districts are temporarily unavailable. Reload the map to retry.
             </p>
           ) : null}
           <p
             id="map-zoning-filter-disclaimer"
-            className="mt-2 text-[9px] leading-relaxed text-[#0C1B33]/45"
+            className="mt-2 text-[12px] leading-relaxed text-[#4F5B70]"
           >
             This highlights mapped districts by their published designation. It does not determine
             whether a particular use is permitted; verify the ordinance and site-specific rules
@@ -631,7 +632,7 @@ export default function MapLegendPanel({
           </p>
         </div>
 
-        <div className="mb-1 font-mono-bureau text-[8px] uppercase tracking-[0.12em] text-[#0C1B33]/35">
+        <div className="mb-1 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
           Manual family visibility
         </div>
         <div className="space-y-0.5">
@@ -667,7 +668,7 @@ export default function MapLegendPanel({
                   />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 {cat.label}
               </span>
             </label>
@@ -677,7 +678,7 @@ export default function MapLegendPanel({
         {/* Collapsible zoning code reference */}
         <button
           onClick={() => onSetZoningRefOpen((v) => !v)}
-          className="flex items-center gap-1.5 mt-3 mb-1 font-mono-bureau text-[8px] tracking-[0.12em] uppercase text-[#059669]/50 hover:text-[#059669] transition-colors"
+          className="flex items-center gap-1.5 mt-3 mb-1 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#047857] hover:text-[#059669] transition-colors"
         >
           <svg
             className={`w-2.5 h-2.5 transition-transform ${zoningRefOpen ? "rotate-90" : ""}`}
@@ -698,16 +699,16 @@ export default function MapLegendPanel({
                 return (
                   <div key={cat.key}>
                     <div
-                      className="text-[9px] font-semibold mb-0.5"
+                      className="text-[12px] font-semibold mb-0.5"
                       style={{ color: cat.color }}
                     >
                       {cat.label}
                     </div>
-                    <div className="text-[9px] text-[#0C1B33]/50 leading-relaxed">
-                      <span className="font-mono-bureau text-[8px] text-[#0C1B33]/70">PD #</span> — Planned Development (site-specific zoning for large projects)
+                    <div className="text-[12px] text-[#4F5B70] leading-relaxed">
+                      <span className="font-mono-bureau text-[12px] text-[#0C1B33]">PD #</span> — Planned Development (site-specific zoning for large projects)
                     </div>
-                    <div className="text-[9px] text-[#0C1B33]/50 leading-relaxed">
-                      <span className="font-mono-bureau text-[8px] text-[#0C1B33]/70">PMD #</span> — Planned Manufacturing District (protected industrial areas)
+                    <div className="text-[12px] text-[#4F5B70] leading-relaxed">
+                      <span className="font-mono-bureau text-[12px] text-[#0C1B33]">PMD #</span> — Planned Manufacturing District (protected industrial areas)
                     </div>
                   </div>
                 );
@@ -716,7 +717,7 @@ export default function MapLegendPanel({
               return (
                 <div key={cat.key}>
                   <div
-                    className="text-[9px] font-semibold mb-0.5"
+                    className="text-[12px] font-semibold mb-0.5"
                     style={{ color: cat.color }}
                   >
                     {cat.label}
@@ -724,9 +725,9 @@ export default function MapLegendPanel({
                   {codes.map(([code, desc]) => (
                     <div
                       key={code}
-                      className="text-[9px] text-[#0C1B33]/50 leading-relaxed"
+                      className="text-[12px] text-[#4F5B70] leading-relaxed"
                     >
-                      <span className="font-mono-bureau text-[8px] text-[#0C1B33]/70">
+                      <span className="font-mono-bureau text-[12px] text-[#0C1B33]">
                         {code}
                       </span>{" "}
                       — {desc.replace(/^.*?\(/, "(").replace(/\)$/, ")") !== desc
@@ -742,11 +743,11 @@ export default function MapLegendPanel({
       </div>
 
       {/* Divider */}
-      <div className="mx-4 h-px bg-[#0C1B33]/8" />
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
 
       {/* Community Assets */}
-      <div className="px-4 pt-3 pb-2">
-        <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#059669]/50 mb-3">
+      <div className="px-[22px] pt-3 pb-2">
+        <div className="mb-3 text-sm font-semibold text-[#0C1B33]">
           Community Assets
         </div>
         <div className="space-y-1">
@@ -777,7 +778,7 @@ export default function MapLegendPanel({
                   />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 {cfg.label}
               </span>
             </label>
@@ -786,11 +787,11 @@ export default function MapLegendPanel({
       </div>
 
       {/* Divider */}
-      <div className="mx-4 h-px bg-[#0C1B33]/8" />
+      <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
 
       {/* Parcels & Property */}
-      <div className="px-4 pt-3 pb-3">
-        <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#7C3AED]/50 mb-3">
+      <div className="px-[22px] pt-3 pb-3">
+        <div className="mb-3 text-sm font-semibold text-[#0C1B33]">
           Parcels &amp; Property
         </div>
         <label className="flex items-center gap-2.5 py-1 cursor-pointer group">
@@ -811,11 +812,11 @@ export default function MapLegendPanel({
               <span className="w-2 h-2 block" style={{ backgroundColor: "#7C3AED" }} />
             )}
           </span>
-          <span className="text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight">
+          <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
             Parcels
           </span>
         </label>
-        <p className="text-[9px] text-[#0C1B33]/35 mt-1 ml-6">
+        <p className="text-[12px] text-[#4F5B70] mt-1 ml-6">
           Lot boundaries visible at zoom 15+
         </p>
 
@@ -839,17 +840,17 @@ export default function MapLegendPanel({
               <span className="block h-2 w-2 rounded-full bg-[#0F766E]" />
             )}
           </span>
-          <span className="text-[11px] leading-tight text-[#0C1B33]/70 transition-colors group-hover:text-[#0C1B33]">
+          <span className="text-[14px] leading-tight text-[#0C1B33] transition-colors group-hover:text-[#0C1B33]">
             Building permits
           </span>
         </label>
-        <p className="ml-6 mt-1 text-[9px] leading-relaxed text-[#0C1B33]/35">
+        <p className="ml-6 mt-1 text-[12px] leading-relaxed text-[#4F5B70]">
           City permit filings since 2015 · visible at zoom 12+
         </p>
 
         {permitsVisible && (
           <details className="ml-6 mt-2 border-t border-[#0C1B33]/8 pt-2">
-            <summary className="cursor-pointer font-mono-bureau text-[8px] uppercase tracking-[0.12em] text-[#0F766E]/70">
+            <summary className="cursor-pointer font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#0F766E]">
               Permit types
             </summary>
             <div className="mt-2 space-y-0.5">
@@ -869,13 +870,13 @@ export default function MapLegendPanel({
                     }
                     className="mt-0.5 h-3 w-3 flex-shrink-0 accent-[#0F766E]"
                   />
-                  <span className="text-[10px] leading-snug text-[#0C1B33]/55 transition-colors group-hover:text-[#0C1B33]/80">
+                  <span className="text-[13px] leading-snug text-[#4F5B70] transition-colors group-hover:text-[#0C1B33]/80">
                     {permitType.label}
                   </span>
                 </label>
               ))}
             </div>
-            <p className="mt-2 text-[9px] leading-relaxed text-[#0C1B33]/35">
+            <p className="mt-2 text-[12px] leading-relaxed text-[#4F5B70]">
               Filings indicate permit activity, not completed construction. Verify status with the City.
             </p>
           </details>
@@ -884,7 +885,7 @@ export default function MapLegendPanel({
         {/* Collapsible class code reference */}
         <button
           onClick={() => onSetClassRefOpen((v) => !v)}
-          className="flex items-center gap-1.5 mt-3 mb-1 font-mono-bureau text-[8px] tracking-[0.12em] uppercase text-[#7C3AED]/50 hover:text-[#7C3AED] transition-colors"
+          className="flex items-center gap-1.5 mt-3 mb-1 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#7C3AED] hover:text-[#7C3AED] transition-colors"
         >
           <svg
             className={`w-2.5 h-2.5 transition-transform ${classRefOpen ? "rotate-90" : ""}`}
@@ -910,7 +911,7 @@ export default function MapLegendPanel({
               return (
                 <div key={group.prefix}>
                   <div
-                    className="text-[9px] font-semibold mb-0.5"
+                    className="text-[12px] font-semibold mb-0.5"
                     style={{ color: group.color }}
                   >
                     {group.label}
@@ -918,9 +919,9 @@ export default function MapLegendPanel({
                   {codes.map(([code, desc]) => (
                     <div
                       key={code}
-                      className="text-[9px] text-[#0C1B33]/50 leading-relaxed"
+                      className="text-[12px] text-[#4F5B70] leading-relaxed"
                     >
-                      <span className="font-mono-bureau text-[8px] text-[#0C1B33]/70">
+                      <span className="font-mono-bureau text-[12px] text-[#0C1B33]">
                         {code}
                       </span>{" "}
                       — {desc}
@@ -936,11 +937,11 @@ export default function MapLegendPanel({
       {/* ADMIN — Ownership clusters (Owner Files, gated on adminSessionActive; PRs #65/#67/#68) */}
       {adminSessionActive && (
         <>
-          <div className="mx-4 h-px bg-[#0C1B33]/8" />
-          <div className="px-4 pt-3 pb-3">
+          <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
+          <div className="px-[22px] pt-3 pb-3">
             <div className="mb-3 flex items-center gap-1.5">
               <Lock className="h-2.5 w-2.5 text-[#B45309]" aria-hidden="true" />
-              <span className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#B45309]">
+              <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#B45309]">
                 Admin
               </span>
             </div>
@@ -962,11 +963,11 @@ export default function MapLegendPanel({
                   <span className="w-2 h-2 rounded-full block" style={{ backgroundColor: "#7C3AED" }} />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 Ownership clusters
               </span>
             </label>
-            <p className="text-[9px] text-[#0C1B33]/35 mt-1.5 ml-6">
+            <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6">
               Owner Files pilot ZIPs · admin-only, never shown to public visitors
             </p>
             {ownerClustersVisible && ownerClustersPresentTypes.length > 0 && (
@@ -977,7 +978,7 @@ export default function MapLegendPanel({
                       className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
                       style={{ backgroundColor: OWNER_TYPE_COLORS[type] }}
                     />
-                    <span className="text-[10px] text-[#0C1B33]/60 leading-tight">
+                    <span className="text-[13px] text-[#4F5B70] leading-tight">
                       {OWNER_TYPE_LABELS[type]}
                     </span>
                   </div>
@@ -985,21 +986,21 @@ export default function MapLegendPanel({
               </div>
             )}
             {ownerClustersVisible && (
-              <p className="text-[9px] text-[#0C1B33]/35 mt-1.5 ml-6">
+              <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6">
                 Dot size = vacant parcels in cluster
               </p>
             )}
             {ownerClustersLoading && (
-              <p className="text-[9px] text-[#0C1B33]/40 mt-1.5 ml-6">Loading ownership clusters…</p>
+              <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6">Loading ownership clusters…</p>
             )}
             {ownerClustersError && (
-              <p className="text-[9px] text-red-600 mt-1.5 ml-6">{ownerClustersError}</p>
+              <p className="text-[12px] text-red-600 mt-1.5 ml-6">{ownerClustersError}</p>
             )}
           </div>
 
           {/* Community investment — public + private dollars sited citywide (gated on adminSessionActive) */}
-          <div className="mx-4 h-px bg-[#0C1B33]/8" />
-          <div className="px-4 pt-3 pb-3">
+          <div className="mx-[22px] h-px bg-[#0C1B33]/8" />
+          <div className="px-[22px] pt-3 pb-3">
             <label className="flex items-center gap-2.5 py-1 cursor-pointer group">
               <input
                 type="checkbox"
@@ -1018,11 +1019,11 @@ export default function MapLegendPanel({
                   <span className="w-2 h-2 rounded-full block" style={{ backgroundColor: "#2563EB" }} />
                 )}
               </span>
-              <span className="text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight">
+              <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                 Community investment
               </span>
             </label>
-            <p className="text-[9px] text-[#0C1B33]/35 mt-1.5 ml-6 leading-relaxed">
+            <p className="text-[12px] text-[#4F5B70] mt-1.5 ml-6 leading-relaxed">
               <span className="block">Public + philanthropic capital · optional major-development layer</span>
               <span className="block">Admin-only · never shown to public visitors</span>
             </p>
@@ -1033,7 +1034,7 @@ export default function MapLegendPanel({
                     Dots (default, mapbox circles) · Arcs (deck.gl philanthropic
                     HQ→recipient) · Density (deck.gl $ hex bins). */}
                 <div>
-                  <div className="font-mono-bureau text-[8px] tracking-[0.15em] uppercase text-[#0C1B33]/40 mb-1.5">
+                  <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
                     View
                   </div>
                   <div
@@ -1049,7 +1050,7 @@ export default function MapLegendPanel({
                           type="button"
                           aria-pressed={active}
                           onClick={() => onSetInvestmentViewMode(mode)}
-                          className="h-8 border-r border-[#2563EB]/20 last:border-r-0 font-mono-bureau text-[8px] tracking-[0.08em] uppercase px-2 transition-colors"
+                          className="h-8 border-r border-[#2563EB]/20 last:border-r-0 font-mono-bureau text-[12px] tracking-[0.08em] uppercase px-2 transition-colors"
                           style={{
                             color: active ? "#fff" : "#2563EB",
                             backgroundColor: active ? "#2563EB" : "transparent",
@@ -1065,13 +1066,13 @@ export default function MapLegendPanel({
                 {/* Independent overlay: unlike the base view selector, this can
                     be combined with Dots, Arcs, or Density. */}
                 <div className="border-t border-[#0C1B33]/8 pt-3">
-                  <div className="font-mono-bureau text-[8px] tracking-[0.15em] uppercase text-[#0C1B33]/40 mb-1.5">
+                  <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
                     Additional layers
                   </div>
                   <div className="space-y-2 border-b border-[#0C1B33]/8 pb-3 mb-2">
                     {(["capital_project", "programmatic"] as const).map((purpose) => (
                       <div key={purpose} className="space-y-1.5">
-                        <div className="font-mono-bureau text-[8px] uppercase tracking-[0.12em] text-[#0C1B33]/45">
+                        <div className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                           {GOVERNMENT_FUNDING_PURPOSE_LABELS[purpose]}
                         </div>
                         {PUBLIC_INVESTMENT_OVERLAYS.filter(
@@ -1129,19 +1130,19 @@ export default function MapLegendPanel({
                                 />
                               </span>
                               <span className="min-w-0">
-                                <span className="block text-[11px] font-medium text-[#0C1B33]/75 group-hover:text-[#0C1B33] transition-colors">
+                                <span className="block text-[14px] font-medium text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors">
                                   {overlay.label}
                                 </span>
-                                <span className="block text-[9px] text-[#0C1B33]/40 leading-relaxed">
+                                <span className="block text-[12px] text-[#4F5B70] leading-relaxed">
                                   {overlay.description}
                                 </span>
                                 {checked && (
-                                  <span className="mt-1 block font-mono-bureau text-[8px] uppercase tracking-[0.08em] text-[#0C1B33]/45">
+                                  <span className="mt-1 block font-mono-bureau text-[12px] uppercase tracking-[0.08em] text-[#4F5B70]">
                                     {countLabel}
                                   </span>
                                 )}
                                 {checked && unfilteredRemainderCaption && (
-                                  <span className="mt-0.5 block text-[8px] italic leading-relaxed text-[#0C1B33]/35">
+                                  <span className="mt-0.5 block text-[12px] italic leading-relaxed text-[#4F5B70]">
                                     {unfilteredRemainderCaption}
                                   </span>
                                 )}
@@ -1152,12 +1153,12 @@ export default function MapLegendPanel({
                       </div>
                     ))}
                     <div className="space-y-1">
-                      <div className="font-mono-bureau text-[8px] uppercase tracking-[0.12em] text-[#0C1B33]/45">
+                      <div className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
                         Arts funding
                       </div>
                       <Link
                         href="/investment#illinois-arts-awards"
-                        className="block text-[9px] leading-relaxed text-[#2563EB] hover:underline"
+                        className="block text-[12px] leading-relaxed text-[#2563EB] hover:underline"
                       >
                         City-level Illinois Arts Council awards are not mapped →
                       </Link>
@@ -1188,17 +1189,17 @@ export default function MapLegendPanel({
                       />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[11px] font-medium text-[#0C1B33]/75 group-hover:text-[#0C1B33] transition-colors">
+                      <span className="block text-[14px] font-medium text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors">
                         Megaprojects
                       </span>
-                      <span className="block text-[9px] text-[#0C1B33]/40 leading-snug">
+                      <span className="block text-[12px] text-[#4F5B70] leading-snug">
                         Major private developments
                       </span>
                     </span>
                   </label>
                   {investmentMegaprojectsVisible && (
                     <div className="mt-2.5 space-y-2 border-l-2 border-[#2563EB]/15 pl-3">
-                      <div className="font-mono-bureau text-[9px] tracking-[0.08em] uppercase text-[#0C1B33]/55">
+                      <div className="font-mono-bureau text-[12px] tracking-[0.08em] uppercase text-[#4F5B70]">
                         Major developments
                         {investmentMegaprojectSummary
                           ? ` (${investmentMegaprojectSummary.plottedCount} plotted)`
@@ -1211,10 +1212,10 @@ export default function MapLegendPanel({
                               className="w-3 h-3 rounded-full flex-shrink-0"
                               style={{ backgroundColor: MEGAPROJECT_STATUS_GROUP_COLORS[group] }}
                             />
-                            <span className="text-[11px] text-[#0C1B33]/70 leading-tight flex-1">
+                            <span className="text-[14px] text-[#0C1B33] leading-tight flex-1">
                               {MEGAPROJECT_STATUS_GROUP_LABELS[group]}
                             </span>
-                            <span className="font-mono-bureau text-[10px] text-[#0C1B33]/45 tabular-nums">
+                            <span className="font-mono-bureau text-[12px] text-[#4F5B70] tabular-nums">
                               {investmentMegaprojectSummary?.groupCounts[group] ?? 0}
                             </span>
                           </div>
@@ -1222,20 +1223,20 @@ export default function MapLegendPanel({
                       </div>
                       {investmentMegaprojectSummary && (
                         <div className="pt-0.5">
-                          <div className="text-[13px] font-semibold text-[#0C1B33] tabular-nums">
+                          <div className="text-[15px] font-semibold text-[#0C1B33] tabular-nums">
                             {formatAwardedAmount(investmentMegaprojectSummary.totalAnnounced)}
                           </div>
-                          <div className="text-[9px] text-[#0C1B33]/40 leading-snug">
+                          <div className="text-[12px] text-[#4F5B70] leading-snug">
                             {MEGAPROJECT_ANNOUNCED_CAPITAL_LABEL}
                           </div>
                         </div>
                       )}
-                      <p className="text-[9px] text-[#0C1B33]/35 leading-snug">
+                      <p className="text-[12px] text-[#4F5B70] leading-snug">
                         Dot size = announced capital · color = status · year and funder filters do not apply
                       </p>
                       {investmentMegaprojectCitywideNames.length > 0 && (
                         <p
-                          className="text-[9px] text-[#0C1B33]/40 leading-snug cursor-help"
+                          className="text-[12px] text-[#4F5B70] leading-snug cursor-help"
                           title={investmentMegaprojectCitywideNames.join("\n")}
                         >
                           {investmentMegaprojectCitywideNames.length} citywide/multi-site
@@ -1249,7 +1250,7 @@ export default function MapLegendPanel({
 
                 {/* Year-range chips — client-side filter over the plotted points */}
                 <div>
-                  <div className="font-mono-bureau text-[8px] tracking-[0.15em] uppercase text-[#0C1B33]/40 mb-1.5">
+                  <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
                     Year
                   </div>
                   <div className="flex flex-wrap gap-1">
@@ -1259,7 +1260,7 @@ export default function MapLegendPanel({
                         <button
                           key={range.id}
                           onClick={() => onSetInvestmentYearRange(range.id)}
-                          className="font-mono-bureau text-[8px] tracking-[0.08em] uppercase px-2 py-1 rounded-full border transition-colors"
+                          className="font-mono-bureau text-[12px] tracking-[0.08em] uppercase px-2 py-1 rounded-full border transition-colors"
                           style={{
                             color: active ? "#fff" : "#2563EB",
                             backgroundColor: active ? "#2563EB" : "transparent",
@@ -1276,7 +1277,7 @@ export default function MapLegendPanel({
                 {/* Funder-type checkboxes — only for types actually present (doubles as the color key) */}
                 {investmentPresentFunderTypes.length > 0 && (
                   <div>
-                    <div className="font-mono-bureau text-[8px] tracking-[0.15em] uppercase text-[#0C1B33]/40 mb-1.5">
+                    <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
                       Funder type
                     </div>
                     <div className="space-y-0.5">
@@ -1304,7 +1305,7 @@ export default function MapLegendPanel({
                                 />
                               )}
                             </span>
-                            <span className="text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight">
+                            <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                               {FUNDER_TYPE_LABELS[type]}
                             </span>
                           </label>
@@ -1316,7 +1317,7 @@ export default function MapLegendPanel({
 
                 {investmentPresentGovernmentFundingPurposes.length > 0 && (
                   <div>
-                    <div className="font-mono-bureau text-[8px] tracking-[0.15em] uppercase text-[#0C1B33]/40 mb-1.5">
+                    <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
                       Government funding purpose
                     </div>
                     <div className="space-y-0.5">
@@ -1343,7 +1344,7 @@ export default function MapLegendPanel({
                                 <span className="block h-2 w-2 bg-[#2563EB]" />
                               ) : null}
                             </span>
-                            <span className="text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight">
+                            <span className="text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight">
                               {GOVERNMENT_FUNDING_PURPOSE_LABELS[purpose]}
                             </span>
                           </label>
@@ -1358,7 +1359,7 @@ export default function MapLegendPanel({
                     a blue fill). Shown only when a NON-grant class is on the map. */}
                 {investmentPresentCapitalClasses.some((c) => c !== "grant") && (
                   <div>
-                    <div className="font-mono-bureau text-[8px] tracking-[0.15em] uppercase text-[#0C1B33]/40 mb-1.5">
+                    <div className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
                       Capital class · dot outline
                     </div>
                     <div className="space-y-0.5">
@@ -1372,9 +1373,9 @@ export default function MapLegendPanel({
                               boxShadow: "0 0 0 1px rgba(12,27,51,0.12)",
                             }}
                           />
-                          <span className="text-[10px] text-[#0C1B33]/60 leading-tight">
+                          <span className="text-[13px] text-[#4F5B70] leading-tight">
                             {CAPITAL_CLASS_LABELS[cls]}
-                            <span className="text-[#0C1B33]/35"> · {CAPITAL_CLASS_MONEY_NOUN[cls]}</span>
+                            <span className="text-[#4F5B70]"> · {CAPITAL_CLASS_MONEY_NOUN[cls]}</span>
                           </span>
                         </div>
                       ))}
@@ -1384,14 +1385,14 @@ export default function MapLegendPanel({
 
                 {/* Mode-specific caption / mini legend. */}
                 {investmentViewMode === "dots" && (
-                  <p className="text-[9px] text-[#0C1B33]/35">Dot size = each record&rsquo;s own capital amount</p>
+                  <p className="text-[12px] text-[#4F5B70]">Dot size = each record&rsquo;s own capital amount</p>
                 )}
 
                 {investmentViewMode === "arcs" && (
                   <div className="space-y-1.5">
                     {/* Honest label (Sol #4): the arcs mode only draws the tracked
                         foundation HQs, not all capital. */}
-                    <div className="font-mono-bureau text-[9px] tracking-[0.08em] uppercase text-[#0C1B33]/55">
+                    <div className="font-mono-bureau text-[12px] tracking-[0.08em] uppercase text-[#4F5B70]">
                       Foundation flows ({investmentFunderHqCount} tracked HQ{investmentFunderHqCount === 1 ? "" : "s"})
                     </div>
                     <div className="flex items-center gap-2">
@@ -1399,15 +1400,15 @@ export default function MapLegendPanel({
                         className="inline-block h-[2px] w-6 flex-shrink-0 rounded-full"
                         style={{ backgroundColor: FUNDER_TYPE_COLORS.philanthropic }}
                       />
-                      <span className="text-[9px] text-[#0C1B33]/45">
+                      <span className="text-[12px] text-[#4F5B70]">
                         Arc: funder HQ &rarr; grant recipient
                       </span>
                     </div>
-                    <p className="text-[9px] text-[#0C1B33]/35">
+                    <p className="text-[12px] text-[#4F5B70]">
                       Only philanthropic grants from a tracked foundation HQ draw an arc — most capital has no HQ arc.
                     </p>
                     {investmentArcMissingHqCount > 0 && (
-                      <p className="text-[9px] text-[#0C1B33]/35">
+                      <p className="text-[12px] text-[#4F5B70]">
                         {investmentArcMissingHqCount} grant{investmentArcMissingHqCount === 1 ? "" : "s"} without a
                         mapped funder HQ shown as dots
                       </p>
@@ -1427,7 +1428,7 @@ export default function MapLegendPanel({
                             type="button"
                             aria-pressed={active}
                             onClick={() => onSetInvestmentDensityMetric(metric)}
-                            className="flex-1 font-mono-bureau text-[8px] tracking-[0.08em] uppercase px-2 py-1 rounded border transition-colors"
+                            className="flex-1 font-mono-bureau text-[12px] tracking-[0.08em] uppercase px-2 py-1 rounded border transition-colors"
                             style={{
                               color: active ? "#fff" : "#2563EB",
                               backgroundColor: active ? "#2563EB" : "transparent",
@@ -1444,7 +1445,7 @@ export default function MapLegendPanel({
                         <span key={hex} className="flex-1" style={{ backgroundColor: hex }} />
                       ))}
                     </div>
-                    <p className="text-[9px] text-[#0C1B33]/35">
+                    <p className="text-[12px] text-[#4F5B70]">
                       {investmentDensityMetric === "records"
                         ? `record count (hex bins, ${HEXAGON_RADIUS_M}m)`
                         : `$ awarded (hex bins, ${HEXAGON_RADIUS_M}m)`}
@@ -1453,10 +1454,10 @@ export default function MapLegendPanel({
                 )}
 
                 {communityInvestmentLoading && (
-                  <p className="text-[9px] text-[#0C1B33]/40">Loading community investment…</p>
+                  <p className="text-[12px] text-[#4F5B70]">Loading community investment…</p>
                 )}
                 {communityInvestmentError && (
-                  <p className="text-[9px] text-red-600">{communityInvestmentError}</p>
+                  <p className="text-[12px] text-red-600">{communityInvestmentError}</p>
                 )}
 
                 {/* Citywide commitments — records that NEVER plot as dots (intermediary /
@@ -1465,7 +1466,7 @@ export default function MapLegendPanel({
                   <div>
                     <button
                       onClick={() => setCitywideOpen((v) => !v)}
-                      className="flex items-center gap-1.5 font-mono-bureau text-[8px] tracking-[0.12em] uppercase text-[#0C1B33]/45 hover:text-[#0C1B33]/70 transition-colors"
+                      className="flex items-center gap-1.5 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] hover:text-[#0C1B33]/70 transition-colors"
                     >
                       <svg
                         className={`w-2.5 h-2.5 transition-transform ${citywideOpen ? "rotate-90" : ""}`}
@@ -1477,7 +1478,7 @@ export default function MapLegendPanel({
                       Citywide commitments ({investmentCitywide.count})
                     </button>
                     {citywideOpen && (
-                      <p className="text-[9px] text-[#0C1B33]/50 mt-1 leading-relaxed">
+                      <p className="text-[12px] text-[#4F5B70] mt-1 leading-relaxed">
                         {investmentCitywide.count} commitment{investmentCitywide.count === 1 ? "" : "s"} held
                         citywide rather than plotted — intermediary or unmappable grants
                         {investmentCitywide.totalDollars > 0
@@ -1492,7 +1493,7 @@ export default function MapLegendPanel({
                 {/* Cross-nav to the per-community Investment & Impact analysis (admin-only, same gate) */}
                 <Link
                   href="/investment"
-                  className="inline-flex items-center gap-1 font-mono-bureau text-[9px] tracking-[0.12em] uppercase text-[#2563EB] hover:text-[#0C1B33] transition-colors"
+                  className="inline-flex items-center gap-1 font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#2563EB] hover:text-[#0C1B33] transition-colors"
                 >
                   Investment analysis →
                 </Link>
@@ -1517,7 +1518,13 @@ interface ZoneLayerSectionProps {
   zoneLayerPresets: ZoneLayerPresetShape[];
   activeZonePresetId: ZoneLayerPresetId | null;
   onApplyZonePreset: (presetId: ZoneLayerPresetId) => void;
+  vacancyActive: boolean;
+  onApplyVacancy: () => void;
 }
+
+const LENS_BUTTON = "min-h-11 px-2 text-[13px] transition-colors md:min-h-[38px]";
+const LENS_ON = "bg-[#0C1B33] text-white";
+const LENS_OFF = "bg-white text-[#0C1B33] hover:text-[#2563EB]";
 
 function ZoneLayerSection({
   zoneVisible,
@@ -1527,6 +1534,8 @@ function ZoneLayerSection({
   zoneLayerPresets,
   activeZonePresetId,
   onApplyZonePreset,
+  vacancyActive,
+  onApplyVacancy,
 }: ZoneLayerSectionProps) {
   const [activeLevel, setActiveLevel] = useState<ProgramLevel | "All">("All");
   const topLevelZoneKeys = ZONE_KEYS_SORTED.filter((key) => key !== "nofFundedProjects");
@@ -1552,114 +1561,56 @@ function ZoneLayerSection({
   }
 
   return (
-    <div className="px-4 pt-3 pb-2">
-      <div className="font-mono-bureau text-[9px] tracking-[0.25em] uppercase text-[#2563EB]/50 mb-2">
-        Incentive Zones
-      </div>
-
-      {/* Layer groups — one tap selects a whole family of zone layers and
-          clears the rest. The individual checkboxes below stay available. */}
-      {zoneLayerPresets.length > 0 && (
-        <div className="mb-3" role="group" aria-label="Zone layer groups">
-          <div className="font-mono-bureau text-[8px] tracking-[0.2em] uppercase text-[#0C1B33]/35 mb-1.5">
-            Layer Groups
-          </div>
-          <div className="space-y-1">
-            {zoneLayerPresets.map((preset) => {
-              const active = activeZonePresetId === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  aria-pressed={active}
-                  title={preset.description}
-                  onClick={() => onApplyZonePreset(preset.id as ZoneLayerPresetId)}
-                  className={`w-full flex items-center justify-between gap-2 text-left px-2 py-2 md:py-1.5 border transition-colors ${
-                    active
-                      ? "bg-[#2563EB] text-white border-[#2563EB]"
-                      : "bg-white text-[#0C1B33]/55 border-[#0C1B33]/12 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
-                  }`}
-                >
-                  <span className="font-mono-bureau text-[9px] md:text-[8px] tracking-[0.08em] uppercase leading-tight">
-                    {preset.label}
-                  </span>
-                  <span
-                    className={`font-mono-bureau text-[9px] md:text-[8px] tabular-nums flex-shrink-0 ${
-                      active ? "text-white/70" : "text-[#0C1B33]/35"
-                    }`}
-                  >
-                    {preset.zones.length}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
+    <div className="px-[22px] pb-4 pt-[22px]">
+      <h2 className="mb-3.5 font-editorial text-2xl leading-tight text-[#0C1B33]">Incentive Zones</h2>
 
       {/* Gov-level quick filter chips */}
-      <div className="flex flex-wrap gap-1 mb-3">
-        {(["All", ...LEVELS.filter((l) => l !== "Utility")] as const).map((lvl) => {
-          const active = activeLevel === lvl;
-          const color = lvl === "All" ? "#0C1B33" : LEVEL_COLORS[lvl as ProgramLevel];
-          return (
-            <button
-              key={lvl}
-              onClick={() => setActiveLevel(lvl as ProgramLevel | "All")}
-              className="font-mono-bureau text-[8px] tracking-[0.1em] uppercase px-2 py-1 rounded-full border transition-colors"
-              style={{
-                color: active ? "#fff" : color,
-                backgroundColor: active ? color : "transparent",
-                borderColor: active ? color : `${color}40`,
-              }}
-            >
-              {lvl}
-            </button>
-          );
-        })}
+      <div className="mb-2 grid grid-cols-3 gap-px border border-[#0C1B33]/15 bg-[#0C1B33]/15">
+        {(["All", ...LEVELS.filter((l) => l !== "Utility")] as const).map((lvl) => (
+          <button
+            key={lvl}
+            type="button"
+            aria-pressed={activeLevel === lvl}
+            onClick={() => setActiveLevel(lvl as ProgramLevel | "All")}
+            className={`${LENS_BUTTON} ${activeLevel === lvl ? LENS_ON : LENS_OFF}`}
+          >
+            {lvl}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-pressed={vacancyActive}
+          onClick={onApplyVacancy}
+          className={`${LENS_BUTTON} ${vacancyActive ? LENS_ON : LENS_OFF}`}
+        >
+          Vacancy
+        </button>
       </div>
       <div className="space-y-2">
         {sectionsToRender.map(({ level, keys }) => (
           <div key={level}>
             {activeLevel === "All" && (
-              <div
-                className="font-mono-bureau text-[8px] tracking-[0.2em] uppercase mb-1.5 pl-0.5"
-                style={{ color: LEVEL_COLORS[level] }}
-              >
-                {level}
-              </div>
+              <h3 className="mb-1 mt-4 text-sm font-semibold text-[#0C1B33]">{level}</h3>
             )}
             <div className="space-y-0.5">
               {keys.map((key) => {
                 const meta = ZONE_META[key];
-                const levelColor = meta ? LEVEL_COLORS[meta.level] : "#6b7280";
                 return (
-                  <div key={key} style={{ borderLeft: `2px solid ${levelColor}`, paddingLeft: 4 }}>
+                  <div key={key}>
                     <label className="flex items-center gap-2.5 py-2 md:py-1 cursor-pointer group">
                       <input
                         type="checkbox"
                         checked={zoneVisible[key]}
                         onChange={() => onToggleZone(key)}
-                        className="sr-only"
+                        className="h-5 w-5 flex-shrink-0 accent-[#0C1B33] md:h-[17px] md:w-[17px]"
                       />
                       <span
-                        className="w-5 h-5 md:w-3.5 md:h-3.5 border flex-shrink-0 flex items-center justify-center transition-colors"
-                        style={{
-                          borderColor: ZONE_COLORS[key],
-                          backgroundColor: zoneVisible[key]
-                            ? ZONE_COLORS[key] + "30"
-                            : "transparent",
-                        }}
-                      >
-                        {zoneVisible[key] && (
-                          <span
-                            className="w-3 h-3 md:w-2 md:h-2 block"
-                            style={{ backgroundColor: ZONE_COLORS[key] }}
-                          />
-                        )}
-                      </span>
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 flex-shrink-0"
+                        style={{ backgroundColor: ZONE_COLORS[key] }}
+                      />
                       <span
-                        className="text-[13px] md:text-[11px] text-[#0C1B33]/70 group-hover:text-[#0C1B33] transition-colors leading-tight flex-1"
+                        className="text-[15px] md:text-[14px] text-[#0C1B33] group-hover:text-[#0C1B33] transition-colors leading-tight flex-1"
                         onClick={(e) => {
                           e.preventDefault();
                           onSetExpandedZone(expandedZone === key ? null : key);
@@ -1672,7 +1623,7 @@ function ZoneLayerSection({
                           e.preventDefault();
                           onSetExpandedZone(expandedZone === key ? null : key);
                         }}
-                        className="text-[9px] text-[#2563EB]/40 hover:text-[#2563EB] transition-colors flex-shrink-0"
+                        className="text-[12px] text-[#2563EB] hover:text-[#2563EB] transition-colors flex-shrink-0"
                         title="More info"
                       >
                         {expandedZone === key ? "−" : "?"}
@@ -1681,11 +1632,11 @@ function ZoneLayerSection({
                     {/* Expanded description */}
                     {expandedZone === key && ZONE_DESCRIPTIONS[key] && (
                       <div className="ml-6 pl-0.5 pb-2 border-l-2 border-[#0C1B33]/5">
-                        <p className="text-[10px] text-[#0C1B33]/50 leading-relaxed mt-1 mb-1.5">
+                        <p className="text-[13px] text-[#4F5B70] leading-relaxed mt-1 mb-1.5">
                           {ZONE_DESCRIPTIONS[key]}
                         </p>
                         {meta?.boundaryDisclaimer && (
-                          <p className="text-[10px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1 leading-relaxed mb-1.5">
+                          <p className="text-[13px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1 leading-relaxed mb-1.5">
                             {meta.boundaryDisclaimer}
                           </p>
                         )}
@@ -1694,7 +1645,7 @@ function ZoneLayerSection({
                             href={ZONE_LEARN_MORE[key]}
                             target={ZONE_LEARN_MORE[key].startsWith("http") ? "_blank" : undefined}
                             rel={ZONE_LEARN_MORE[key].startsWith("http") ? "noopener noreferrer" : undefined}
-                            className="font-mono-bureau text-[9px] tracking-wide text-[#2563EB]/70 hover:text-[#2563EB] transition-colors"
+                            className="font-mono-bureau text-[12px] tracking-wide text-[#2563EB] hover:text-[#2563EB] transition-colors"
                           >
                             Learn more &rarr;
                           </a>
@@ -1727,7 +1678,7 @@ function ZoneLayerSection({
                             )}
                           </span>
                           <span
-                            className="text-[12px] md:text-[10px] text-[#0C1B33]/55 group-hover:text-[#0C1B33]/75 transition-colors leading-tight flex-1"
+                            className="text-[14px] md:text-[13px] text-[#4F5B70] group-hover:text-[#0C1B33]/75 transition-colors leading-tight flex-1"
                             onClick={(e) => {
                               e.preventDefault();
                               onSetExpandedZone(
@@ -1744,7 +1695,7 @@ function ZoneLayerSection({
                                 expandedZone === "nofFundedProjects" ? null : "nofFundedProjects"
                               );
                             }}
-                            className="text-[9px] text-[#2563EB]/40 hover:text-[#2563EB] transition-colors flex-shrink-0"
+                            className="text-[12px] text-[#2563EB] hover:text-[#2563EB] transition-colors flex-shrink-0"
                             title="More info"
                           >
                             {expandedZone === "nofFundedProjects" ? "−" : "?"}
@@ -1752,7 +1703,7 @@ function ZoneLayerSection({
                         </label>
                         {expandedZone === "nofFundedProjects" && ZONE_DESCRIPTIONS.nofFundedProjects && (
                           <div className="ml-5 pl-0.5 pb-2 border-l-2 border-[#0C1B33]/5">
-                            <p className="text-[10px] text-[#0C1B33]/50 leading-relaxed mt-1 mb-1.5">
+                            <p className="text-[13px] text-[#4F5B70] leading-relaxed mt-1 mb-1.5">
                               {ZONE_DESCRIPTIONS.nofFundedProjects}
                             </p>
                             {ZONE_LEARN_MORE.nofFundedProjects && (
@@ -1760,7 +1711,7 @@ function ZoneLayerSection({
                                 href={ZONE_LEARN_MORE.nofFundedProjects}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-mono-bureau text-[9px] tracking-wide text-[#2563EB]/70 hover:text-[#2563EB] transition-colors"
+                                className="font-mono-bureau text-[12px] tracking-wide text-[#2563EB] hover:text-[#2563EB] transition-colors"
                               >
                                 Learn more &rarr;
                               </a>
@@ -1776,6 +1727,46 @@ function ZoneLayerSection({
           </div>
         ))}
       </div>
+
+      {/* Layer groups — one tap selects a whole family of zone layers and
+          clears the rest. The individual checkboxes below stay available. */}
+      {zoneLayerPresets.length > 0 && (
+        <div className="mt-5" role="group" aria-label="Zone layer groups">
+          <div className="mb-1.5 text-sm font-semibold text-[#0C1B33]">
+            Layer Groups
+          </div>
+          <div className="space-y-1">
+            {zoneLayerPresets.map((preset) => {
+              const active = activeZonePresetId === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  aria-pressed={active}
+                  title={preset.description}
+                  onClick={() => onApplyZonePreset(preset.id as ZoneLayerPresetId)}
+                  className={`w-full flex items-center justify-between gap-2 text-left px-2 py-2 md:py-1.5 border transition-colors ${
+                    active
+                      ? "bg-[#2563EB] text-white border-[#2563EB]"
+                      : "bg-white text-[#4F5B70] border-[#0C1B33]/12 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+                  }`}
+                >
+                  <span className="text-sm leading-tight">
+                    {preset.label}
+                  </span>
+                  <span
+                    className={`font-mono-bureau text-[12px] md:text-[12px] tabular-nums flex-shrink-0 ${
+                      active ? "text-white/70" : "text-[#4F5B70]"
+                    }`}
+                  >
+                    {preset.zones.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

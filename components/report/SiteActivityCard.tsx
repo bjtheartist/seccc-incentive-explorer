@@ -40,7 +40,7 @@ import {
 
 function SourceLine({ source, vintage }: { source: SourceRef; vintage?: string }) {
   return (
-    <p className="mt-1 font-mono-bureau text-[9px] uppercase tracking-[0.12em] text-[#0C1B33]/45">
+    <p className="mt-1 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
       {sourceText(source, vintage)}{" "}
       <a
         href={source.url}
@@ -58,7 +58,7 @@ function SourceLine({ source, vintage }: { source: SourceRef; vintage?: string }
 function Row({ heading, children }: { heading: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-[#0C1B33]/8 px-5 py-3.5 first:border-t-0">
-      <p className="font-mono-bureau text-[9px] uppercase tracking-[0.2em] text-[#0C1B33]/40">
+      <p className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
         {heading}
       </p>
       <div className="mt-1 text-[13.5px] leading-snug text-[#0C1B33]">{children}</div>
@@ -115,7 +115,7 @@ export function SiteActivityCard({
       <div className="border border-[#0C1B33]/10 bg-white">
         <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 pb-1 pt-4">
           <h2 className="text-[15px] font-semibold text-[#0C1B33]">Site activity context</h2>
-          <p className="font-mono-bureau text-[9px] uppercase tracking-[0.15em] text-[#0C1B33]/40">
+          <p className="font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
             {SITE_ACTIVITY_NOTE}
           </p>
         </div>
@@ -128,7 +128,7 @@ export function SiteActivityCard({
               <SourceLine source={sources.aadt} vintage={arterialVintage(arterial)} />
             </>
           ) : (
-            <span className="text-[#0C1B33]/55">{absenceStatement("arterial", radii)}</span>
+            <span className="text-[#4F5B70]">{absenceStatement("arterial", radii)}</span>
           )}
         </Row>
 
@@ -139,13 +139,13 @@ export function SiteActivityCard({
               entries at {nearestRail.name} ({nearestRail.lines.join(", ")};{" "}
               {nearestRail.distanceMi} mi away, {nearestRail.month})
               {nearestRail.priorYearAvgWeekdayEntries != null && (
-                <span className="text-[#0C1B33]/55">
+                <span className="text-[#4F5B70]">
                   {" "}
                   — prior year {formatCount(Math.round(nearestRail.priorYearAvgWeekdayEntries))}
                 </span>
               )}
               {rail.length > 1 && (
-                <span className="text-[#0C1B33]/55">
+                <span className="text-[#4F5B70]">
                   {" "}
                   (+{rail.length - 1} more station{rail.length > 2 ? "s" : ""} within{" "}
                   {radii.railMi} mi)
@@ -154,7 +154,7 @@ export function SiteActivityCard({
               <SourceLine source={sources.rail} vintage={nearestRail.month} />
             </>
           ) : (
-            <span className="text-[#0C1B33]/55">{absenceStatement("rail", radii)}</span>
+            <span className="text-[#4F5B70]">{absenceStatement("rail", radii)}</span>
           )}
         </Row>
 
@@ -167,7 +167,7 @@ export function SiteActivityCard({
               <SourceLine source={sources.catchment} vintage={catchmentVintage(catchment)} />
             </>
           ) : (
-            <span className="text-[#0C1B33]/55">{absenceStatement("catchment", radii)}</span>
+            <span className="text-[#4F5B70]">{absenceStatement("catchment", radii)}</span>
           )}
         </Row>
 
@@ -177,12 +177,12 @@ export function SiteActivityCard({
               <strong>{formatCount(licenses.total)}</strong> active licenses —{" "}
               {licenseCategoryPhrase(licenses)}
               {otherLicenses != null && (
-                <span className="text-[#0C1B33]/55"> (+{otherLicenses} other licensed)</span>
+                <span className="text-[#4F5B70]"> (+{otherLicenses} other licensed)</span>
               )}
               <SourceLine source={sources.licenses} />
             </>
           ) : (
-            <span className="text-[#0C1B33]/55">{absenceStatement("licenses", radii)}</span>
+            <span className="text-[#4F5B70]">{absenceStatement("licenses", radii)}</span>
           )}
         </Row>
 
@@ -190,7 +190,7 @@ export function SiteActivityCard({
           <Row heading="Zoning">
             <strong>{zoningClass}</strong>
             {zoningDescription ? ` (${zoningDescription})` : null}
-            <p className="mt-1 font-mono-bureau text-[9px] uppercase tracking-[0.12em] text-[#0C1B33]/45">
+            <p className="mt-1 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#4F5B70]">
               City of Chicago zoning ordinance · from this report&apos;s zone lookup
             </p>
           </Row>
@@ -201,7 +201,7 @@ export function SiteActivityCard({
             type="button"
             onClick={() => setMethodOpen((v) => !v)}
             aria-expanded={methodOpen}
-            className="flex items-center gap-1.5 font-mono-bureau text-[10px] uppercase tracking-[0.15em] text-[#0C1B33]/70 hover:text-[#0C1B33] print:hidden"
+            className="flex items-center gap-1.5 font-mono-bureau text-[12px] uppercase tracking-[0.06em] text-[#0C1B33] hover:text-[#0C1B33] print:hidden"
           >
             How these numbers are measured
             <ChevronDown
@@ -210,7 +210,7 @@ export function SiteActivityCard({
             />
           </button>
           {methodOpen && (
-            <div className="mt-2 space-y-1.5 text-[12px] leading-relaxed text-[#0C1B33]/70">
+            <div className="mt-2 space-y-1.5 text-[14px] leading-relaxed text-[#0C1B33]">
               <p>
                 Every line above is an un-manipulated figure from the public dataset it names,
                 filtered only by distance from this address: nearest traffic-count station within{" "}

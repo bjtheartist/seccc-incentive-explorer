@@ -113,15 +113,15 @@ export function EmailReportModal({
         <div className="flex items-center justify-between px-6 pt-6 pb-4">
           <div>
             <h3 className="text-sm font-medium text-[#0C1B33]">Email Report</h3>
-            <p className="font-mono-bureau text-[10px] text-[#0C1B33]/40 tracking-wide uppercase">PDF attached</p>
+            <p className="font-mono-bureau text-[12px] text-[#4F5B70] tracking-wide uppercase">PDF attached</p>
           </div>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center hover:bg-[#0C1B33]/5 transition-colors">
-            <span className="text-[#0C1B33]/40 text-lg">&times;</span>
+            <span className="text-[#4F5B70] text-lg">&times;</span>
           </button>
         </div>
         <div className="px-6 pb-6 space-y-4">
           <div>
-            <label className="block font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 mb-2">
+            <label className="block font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-2">
               Recipient Email
             </label>
             <input
@@ -144,7 +144,7 @@ export function EmailReportModal({
           <button
             onClick={handleSend}
             disabled={!email || !email.includes("@") || status === "sending" || status === "sent"}
-            className="w-full flex items-center justify-center gap-2 py-3 bg-[#2563EB] hover:bg-[#1d4ed8] disabled:opacity-40 text-white transition-all font-mono-bureau text-[11px] tracking-wide uppercase"
+            className="w-full flex items-center justify-center gap-2 py-3 bg-[#2563EB] hover:bg-[#1d4ed8] disabled:opacity-40 text-white transition-all font-mono-bureau text-[12px] tracking-wide uppercase"
           >
             {status === "sending" ? (
               <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
@@ -256,17 +256,17 @@ export function DownloadGateModal({
         <div className="flex items-center justify-between px-6 pt-6 pb-2">
           <div>
             <h3 className="text-sm font-medium text-[#0C1B33]">Download Report</h3>
-            <p className="font-mono-bureau text-[10px] text-[#0C1B33]/40 tracking-wide uppercase mt-0.5">
+            <p className="font-mono-bureau text-[12px] text-[#4F5B70] tracking-wide uppercase mt-0.5">
               {allowSkip ? "Share your details, or download right away" : "Enter your details to download"}
             </p>
           </div>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center hover:bg-[#0C1B33]/5 transition-colors">
-            <span className="text-[#0C1B33]/40 text-lg">&times;</span>
+            <span className="text-[#4F5B70] text-lg">&times;</span>
           </button>
         </div>
         <div className="px-6 pb-6 pt-3 space-y-3">
           <div>
-            <label className="block font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 mb-1.5">
+            <label className="block font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
               Name
             </label>
             <input
@@ -280,7 +280,7 @@ export function DownloadGateModal({
             />
           </div>
           <div>
-            <label className="block font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 mb-1.5">
+            <label className="block font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
               Email
             </label>
             <input
@@ -293,7 +293,7 @@ export function DownloadGateModal({
             />
           </div>
           <div>
-            <label className="block font-mono-bureau text-[9px] tracking-[0.2em] uppercase text-[#0C1B33]/30 mb-1.5">
+            <label className="block font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] mb-1.5">
               Zip Code
             </label>
             <input
@@ -320,7 +320,7 @@ export function DownloadGateModal({
             onClick={handleSubmit}
             data-testid="download-gate-submit"
             disabled={!isValid || status === "saving" || status === "done"}
-            className="w-full flex items-center justify-center gap-2 py-3 mt-1 bg-[#0C1B33] hover:bg-[#0C1B33]/80 disabled:opacity-40 text-white transition-all font-mono-bureau text-[11px] tracking-wide uppercase"
+            className="w-full flex items-center justify-center gap-2 py-3 mt-1 bg-[#0C1B33] hover:bg-[#0C1B33]/80 disabled:opacity-40 text-white transition-all font-mono-bureau text-[12px] tracking-wide uppercase"
           >
             {status === "saving" ? (
               <><Loader2 className="w-4 h-4 animate-spin" /> Preparing...</>
@@ -336,12 +336,12 @@ export function DownloadGateModal({
               data-testid="download-gate-skip"
               onClick={handleSkip}
               disabled={status === "saving" || status === "done"}
-              className="w-full text-center font-mono-bureau text-[10px] tracking-wide uppercase text-[#0C1B33]/70 underline underline-offset-4 hover:text-[#0C1B33] disabled:opacity-40 py-1"
+              className="w-full text-center font-mono-bureau text-[12px] tracking-wide uppercase text-[#0C1B33] underline underline-offset-4 hover:text-[#0C1B33] disabled:opacity-40 py-1"
             >
               {status === "error" ? "Try downloading again" : "Download without sharing details"}
             </button>
           )}
-          <p className="text-[9px] text-[#0C1B33]/30 text-center leading-snug">
+          <p className="text-[12px] text-[#4F5B70] text-center leading-snug">
             Your info helps us understand who we&apos;re serving. We won&apos;t spam you.
           </p>
         </div>

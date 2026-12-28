@@ -68,7 +68,7 @@ export function LocationSnapshotPanel({ report: lensed }: { report: GeneratedRep
     <div data-testid="location-snapshot" className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
       {tiles.map((tile) => (
         <div key={tile.label}>
-          <span className="font-mono-bureau text-[8px] tracking-[0.14em] uppercase text-[#0C1B33]/35 block">
+          <span className="font-mono-bureau text-[12px] tracking-[0.06em] uppercase text-[#4F5B70] block">
             {tile.label}
           </span>
           <span className="text-[15px] font-semibold text-[#0C1B33]">{tile.value}</span>
@@ -81,10 +81,8 @@ export function LocationSnapshotPanel({ report: lensed }: { report: GeneratedRep
 /** PART 02 — "What's notable": up to 3 real highlighted facts. */
 export function WhatsNotablePanel({
   report: lensed,
-  sectionNumber,
 }: {
   report: GeneratedReport;
-  sectionNumber?: string;
 }) {
   // The looking board may draw notable facts from the canonical report, but
   // it must obey the same three-program summary boundary as the rest of the
@@ -111,31 +109,23 @@ export function WhatsNotablePanel({
     <div data-testid="whats-notable" className="mt-3 space-y-3">
       {facts.map((fact, index) => (
         <div key={index} className="border-l-2 border-[#2563EB]/30 pl-3">
-          <span className="block text-[13px] font-semibold text-[#0C1B33]">{fact.label}</span>
-          <span className="block text-[11.5px] text-[#0C1B33]/50">{fact.detail}</span>
+          <span className="block text-[15px] font-semibold text-[#0C1B33]">{fact.label}</span>
+          <span className="block text-[14px] text-[#4F5B70]">{fact.detail}</span>
         </div>
       ))}
     </div>
   );
-  return sectionNumber ? (
-    <PersonaReportSection number={sectionNumber} title="What’s notable">
-      {content}
-    </PersonaReportSection>
-  ) : content;
+  return <PersonaReportSection title="What’s notable">{content}</PersonaReportSection>;
 }
 
 /** PART 03 — "Explore by interest" + the full-picture line. */
 export function ExploreByInterestPanel({
   report,
   onSelectPersona,
-  sectionNumber,
-  fullPictureSectionNumber,
 }: {
   report: GeneratedReport;
   /** Same handler the PersonaChips row uses — an in-page lens change. */
   onSelectPersona: (next: PersonaId) => void;
-  sectionNumber?: string;
-  fullPictureSectionNumber?: string;
 }) {
   const interests = (
     <div data-testid="explore-by-interest" className="mt-3">
@@ -145,7 +135,7 @@ export function ExploreByInterestPanel({
             key={option.persona}
             type="button"
             onClick={() => selectPersona(report, option.persona, onSelectPersona)}
-            className="font-mono-bureau text-[10px] tracking-[0.08em] uppercase text-[#0C1B33]/60 border border-[#0C1B33]/15 px-3 py-2 hover:border-[#2563EB]/40 hover:text-[#2563EB] transition-colors cursor-pointer"
+            className="font-mono-bureau text-[12px] tracking-[0.08em] uppercase text-[#4F5B70] border border-[#0C1B33]/15 px-3 py-2 hover:border-[#2563EB]/40 hover:text-[#2563EB] transition-colors cursor-pointer"
           >
             {option.label}
           </button>
@@ -158,21 +148,18 @@ export function ExploreByInterestPanel({
         type="button"
         onClick={() => selectPersona(report, "all", onSelectPersona)}
         data-testid="full-picture-line"
-        className="flex items-center gap-1.5 border border-[#D8DDE6] bg-white px-3.5 py-2.5 text-[12.5px] text-[#5A6478] hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer"
+        className="flex items-center gap-1.5 border border-[#D8DDE6] bg-white px-3.5 py-2.5 text-[15px] text-[#4F5B70] hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer"
       >
         <span aria-hidden="true">&#9656;</span>
         Every program, zone, and detail at this address
       </button>
   );
-  if (!sectionNumber || !fullPictureSectionNumber) {
-    return <div className="space-y-4">{interests}{fullPicture}</div>;
-  }
   return (
     <>
-      <PersonaReportSection number={sectionNumber} title="Explore by interest">
+      <PersonaReportSection title="Explore by interest">
         {interests}
       </PersonaReportSection>
-      <PersonaReportSection number={fullPictureSectionNumber} title="The full picture">
+      <PersonaReportSection title="The full picture">
         {fullPicture}
       </PersonaReportSection>
     </>

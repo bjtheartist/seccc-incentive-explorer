@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandMark } from "@/components/brand/BrandMark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -124,10 +125,10 @@ function DesktopNavGroup({
   };
 
   const tone = active
-    ? "text-[#2563EB] ring-2 ring-[#2563EB]/30 ring-offset-1"
+    ? "text-[#2563EB]"
     : open
-      ? "text-[#0C1B33]/80"
-      : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80";
+      ? "text-[#4F5B70]"
+      : "text-[#4F5B70] hover:text-[#2563EB]";
 
   return (
     <div
@@ -163,7 +164,7 @@ function DesktopNavGroup({
             openThenFocus(-1);
           }
         }}
-        className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono-bureau text-[10px] tracking-[0.2em] uppercase transition-colors cursor-pointer ${tone}`}
+        className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[14px] font-medium transition-colors cursor-pointer ${tone}`}
       >
         {group.label}
         <ChevronDown
@@ -214,17 +215,17 @@ function DesktopNavGroup({
                     onClose();
                   }
                 }}
-                className={`flex items-center justify-between gap-4 px-4 py-3 border-b border-[#0C1B33]/5 last:border-b-0 font-mono-bureau text-[10px] tracking-[0.18em] uppercase transition-colors ${
+                className={`flex items-center justify-between gap-4 px-4 py-3 border-b border-[#0C1B33]/5 last:border-b-0 text-[14px] font-medium transition-colors ${
                   itemActive
                     ? "text-[#2563EB] bg-[#EFF3FB]"
                     : item.muted
-                      ? "bg-[#F7F8FA] text-[#0C1B33]/35 hover:text-[#0C1B33]/55"
-                    : "text-[#0C1B33]/70 hover:text-[#0C1B33] hover:bg-[#EFF3FB]"
+                      ? "bg-[#F7F8FA] text-[#4F5B70] hover:text-[#2563EB]"
+                    : "text-[#4F5B70] hover:text-[#0C1B33] hover:bg-[#EFF3FB]"
                 }`}
               >
                 <span>{item.label}</span>
                 {item.badge ? (
-                  <span className="border border-[#0C1B33]/12 px-1.5 py-0.5 text-[8px] tracking-[0.12em] text-[#0C1B33]/35">
+                  <span className="border border-[#0C1B33]/12 px-1.5 py-0.5 text-[11px] text-[#4F5B70]">
                     {item.badge}
                   </span>
                 ) : null}
@@ -264,8 +265,8 @@ function MobileNavGroup({
         aria-expanded={expanded}
         aria-controls={panelId}
         onClick={onToggle}
-        className={`w-full py-4 font-mono-bureau text-[11px] tracking-[0.2em] uppercase flex items-center gap-4 text-left cursor-pointer ${
-          active ? "text-[#2563EB]" : "text-[#0C1B33]/60"
+        className={`w-full py-4 text-[14px] font-medium flex items-center gap-4 text-left cursor-pointer ${
+          active ? "text-[#2563EB]" : "text-[#4F5B70]"
         }`}
       >
         <span aria-hidden="true" className="text-[#0C1B33]/15 text-[10px]">0{index + 1}</span>
@@ -284,17 +285,17 @@ function MobileNavGroup({
               href={item.href}
               onClick={onNavigate}
               aria-current={itemActive ? "page" : undefined}
-              className={`flex items-center justify-between gap-3 py-2.5 font-mono-bureau text-[10px] tracking-[0.18em] uppercase ${
+              className={`flex items-center justify-between gap-3 py-2.5 text-[14px] font-medium ${
                 itemActive
                   ? "text-[#2563EB]"
                   : item.muted
-                    ? "text-[#0C1B33]/28 hover:text-[#0C1B33]/50"
-                    : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80"
+                    ? "text-[#4F5B70] hover:text-[#2563EB]"
+                    : "text-[#4F5B70] hover:text-[#2563EB]"
               }`}
             >
               <span>{item.label}</span>
               {item.badge ? (
-                <span className="border border-[#0C1B33]/10 px-1.5 py-0.5 text-[8px] tracking-[0.12em]">
+                <span className="border border-[#0C1B33]/10 px-1.5 py-0.5 text-[11px]">
                   {item.badge}
                 </span>
               ) : null}
@@ -350,20 +351,16 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#0C1B33]/10 bg-white/95 backdrop-blur-md">
-      <div className="container mx-auto px-6 h-14 flex items-center justify-between">
-        <Link href="/" prefetch={pathname === "/map" ? false : null} className="flex items-center gap-3 group">
-          <div className="font-mono-bureau text-[10px] tracking-[0.3em] uppercase text-[#0C1B33]/50 border border-[#0C1B33]/20 px-2 py-1 group-hover:text-[#2563EB] group-hover:border-[#2563EB]/40 transition-colors">
-            CSIM
-          </div>
-          <div className="hidden sm:block">
-            <div className="font-mono-bureau text-[11px] tracking-[0.15em] uppercase text-[#0C1B33]/80">
-              Chicago Incentive Explorer
-            </div>
-          </div>
+      <div className="mx-auto flex h-[68px] max-w-[1280px] px-6 items-center justify-between">
+        <Link href="/" prefetch={pathname === "/map" ? false : null} aria-label="Chicago Incentive Explorer home" className="flex items-center gap-3 group">
+          <BrandMark />
+          <span className="font-editorial text-[17px] leading-tight text-[#0C1B33] transition-colors group-hover:text-[#2563EB] sm:text-xl md:hidden lg:inline print:inline">
+            Chicago Incentive Explorer
+          </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav ref={navRef} aria-label="Primary" className="hidden md:flex items-center gap-1">
+        <nav ref={navRef} aria-label="Primary" className="hidden md:flex items-center">
           {NAV_GROUPS.map((group) => (
             <DesktopNavGroup
               key={group.id}
@@ -395,10 +392,10 @@ export function Header() {
           {signedIn && (
             <Link
               href="/workspace"
-              className={`px-3.5 py-2 font-mono-bureau text-[10px] tracking-[0.2em] uppercase transition-colors ${
+              className={`px-3.5 py-2 text-[14px] font-medium transition-colors ${
                 matchesHref(pathname, "/workspace")
-                  ? "text-[#2563EB] ring-2 ring-[#2563EB]/30 ring-offset-1"
-                  : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80"
+                  ? "text-[#2563EB]"
+                  : "text-[#4F5B70] hover:text-[#2563EB]"
               }`}
             >
               Workspace
@@ -407,7 +404,7 @@ export function Header() {
           {signedIn && (
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="px-3.5 py-2 font-mono-bureau text-[10px] tracking-[0.2em] uppercase text-[#0C1B33]/35 hover:text-[#0C1B33]/70 transition-colors cursor-pointer"
+              className="px-3.5 py-2 text-[14px] font-medium text-[#4F5B70] hover:text-[#2563EB] transition-colors cursor-pointer"
             >
               Sign Out
             </button>
@@ -423,9 +420,8 @@ export function Header() {
             // sheet, and a tour stop pointing at a zero-box element is worse
             // than a skipped one.
             data-tour="nav-report"
-            className={`ml-2 px-4 py-1.5 font-mono-bureau text-[10px] tracking-[0.2em] uppercase transition-colors bg-[#2563EB] text-white hover:bg-[#1d4ed8] ${
-              primaryActive ? "ring-2 ring-[#2563EB]/30 ring-offset-1" : ""
-            }`}
+            aria-current={primaryActive ? "page" : undefined}
+            className="ml-3.5 inline-flex min-h-[42px] items-center bg-[#2563EB] px-5 font-mono-bureau text-[12px] uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#1d4ed8]"
           >
             {PRIMARY_ITEM.label}
           </Link>
@@ -440,7 +436,7 @@ export function Header() {
           }}
         >
           <SheetTrigger asChild className="md:hidden">
-            <button data-tour="nav-menu" aria-label="Open menu" className="text-[#0C1B33]/60 hover:text-[#0C1B33] p-2">
+            <button data-tour="nav-menu" aria-label="Open menu" className="text-[#4F5B70] hover:text-[#0C1B33] p-2">
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
           </SheetTrigger>
@@ -451,13 +447,13 @@ export function Header() {
           >
             <SheetTitle className="sr-only">Navigation</SheetTitle>
             <div className="flex items-center justify-between mb-6">
-              <span className="font-mono-bureau text-[10px] tracking-[0.3em] uppercase text-[#0C1B33]/40">
+              <span className="text-[14px] font-medium text-[#4F5B70]">
                 Menu
               </span>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="text-[#0C1B33]/40 hover:text-[#0C1B33]"
+                className="text-[#4F5B70] hover:text-[#0C1B33]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -480,7 +476,7 @@ export function Header() {
               <Link
                 href={PRIMARY_ITEM.href}
                 onClick={() => setOpen(false)}
-                className={`mt-6 px-4 py-3 text-center font-mono-bureau text-[11px] tracking-[0.2em] uppercase bg-[#2563EB] text-white hover:bg-[#1d4ed8] transition-colors ${
+                className={`mt-6 px-4 py-3 text-center font-mono-bureau text-[12px] tracking-[0.09em] uppercase bg-[#2563EB] text-white hover:bg-[#1d4ed8] transition-colors ${
                   primaryActive ? "ring-2 ring-[#2563EB]/30 ring-offset-1" : ""
                 }`}
               >
@@ -491,10 +487,10 @@ export function Header() {
                 <Link
                   href="/workspace"
                   onClick={() => setOpen(false)}
-                  className={`mt-4 py-4 border-t border-[#0C1B33]/5 font-mono-bureau text-[11px] tracking-[0.2em] uppercase ${
+                  className={`mt-4 py-4 border-t border-[#0C1B33]/5 text-[14px] font-medium ${
                     matchesHref(pathname, "/workspace")
                       ? "text-[#2563EB]"
-                      : "text-[#0C1B33]/40 hover:text-[#0C1B33]/80"
+                      : "text-[#4F5B70] hover:text-[#2563EB]"
                   }`}
                 >
                   Workspace
@@ -506,7 +502,7 @@ export function Header() {
                     setOpen(false);
                     signOut({ callbackUrl: "/" });
                   }}
-                  className="py-4 border-t border-[#0C1B33]/5 font-mono-bureau text-[11px] tracking-[0.2em] uppercase text-left text-[#0C1B33]/40 hover:text-[#0C1B33]/80"
+                  className="py-4 border-t border-[#0C1B33]/5 text-[14px] font-medium text-left text-[#4F5B70] hover:text-[#2563EB]"
                 >
                   Sign Out
                 </button>

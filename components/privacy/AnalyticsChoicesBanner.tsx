@@ -155,12 +155,12 @@ export function AnalyticsChoicesBanner() {
   );
 }
 
-export function AnalyticsChoicesButton() {
+export function AnalyticsChoicesButton({ className }: { className: string }) {
   return (
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(ANALYTICS_CHOICES_OPEN_EVENT))}
-      className="font-mono-bureau text-[9px] tracking-[0.15em] uppercase text-white/20 hover:text-white/60 transition-colors"
+      className={className}
     >
       Cookie Choices
     </button>
